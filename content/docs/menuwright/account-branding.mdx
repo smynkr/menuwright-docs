@@ -52,15 +52,19 @@ The **Team** section is owner-only. Add an existing MenuWright account by email 
 
 Members see the restaurant when they sign in and can switch to it from the dashboard. The team list distinguishes native (home-restaurant) users from membership users.
 
+<Callout>
+  Adding someone <strong>new</strong> to the team requires the Pro plan. Anyone already on the team keeps their access on every plan, and their role can still be changed.
+</Callout>
+
 ### Adding a member
 
 The email match is case-insensitive, and the person must already have a MenuWright account. Adding a home-restaurant user updates their role unless that user is the restaurant owner. Adding someone from another home restaurant creates or updates a membership for this restaurant.
 
-Adding the same membership again updates its role rather than creating a duplicate membership.
+Creating a membership for someone not yet on the team requires the Pro plan. On Free or Core, the request is refused and the Team panel shows the upgrade message from the server. Adding the same membership again updates its role rather than creating a duplicate, so changing the role of someone already on the team works on every plan.
 
 ### Removing a member
 
-Remove deletes the membership for the selected restaurant. A native home-restaurant user cannot be removed through this endpoint; MenuWright's current member flow does not delete user accounts.
+Remove deletes the membership for the selected restaurant. Removal works on every plan, but adding the same person back afterwards creates a new membership and requires Pro again. A native home-restaurant user cannot be removed through this endpoint; MenuWright's current member flow does not delete user accounts.
 
 ## Switching restaurants
 
