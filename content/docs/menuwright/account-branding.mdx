@@ -18,7 +18,7 @@ Use **Settings** to manage the restaurant profile, branding, team access, integr
 
 ## Restaurant profile
 
-The **Restaurant Profile** section shows your home restaurant's name and the signed-in email address, even when you are viewing another restaurant.
+The **Restaurant Profile** section shows the active restaurant's name and the signed-in email address. When you are viewing another restaurant, the profile shows that restaurant's name; your email address does not change.
 
 - The email field is read-only.
 - An owner viewing the home restaurant can change the restaurant name.
@@ -33,7 +33,7 @@ The **Branding** section controls the logo and the two colors used by the dashbo
 
 ### Logo
 
-Choose a PNG, JPEG, or SVG logo up to **200 KB**. Raster images are resized for the stored preview; SVG files are stored as SVG data and rendered as an image. You can remove an existing logo without uploading a replacement.
+Choose a PNG, JPEG, or SVG logo up to **200 KB**. Raster images are also capped at **25 megapixels** of decoded canvas, so a small file that declares an oversized image is rejected with a validation error. Raster images are resized for the stored preview; SVG files are stored as SVG data and rendered as an image. Invalid or undecodable image files are rejected rather than saved. You can remove an existing logo without uploading a replacement.
 
 The dashboard uses the saved logo in the navigation area. When no logo is saved, it displays the MenuWright wordmark instead.
 
@@ -69,9 +69,9 @@ If your account can access more than one restaurant, the dashboard header shows 
 - Your home restaurant, with its home role.
 - Any restaurants where you have an active staff or consultant membership.
 
-Choose a restaurant to switch the active context. MenuWright issues fresh access and refresh tokens bound to the selected restaurant, then reloads the app. The selected context scopes tenant-aware requests, but Settings is not fully restaurant-scoped: its Restaurant Profile request still reads your home restaurant. A switched session is checked against the current membership on every request; removing the membership makes that switched access invalid.
+Choose a restaurant to switch the active context. MenuWright issues fresh access and refresh tokens bound to the selected restaurant, then reloads the app. The selected context scopes tenant-aware requests, including the Settings Restaurant Profile, which reports the active restaurant's name. Owner-only controls and your account details remain tied to your account and home restaurant. A switched session is checked against the current membership on every request; removing the membership makes that switched access invalid.
 
-When you switch back to your home restaurant, the home role and owner controls become available again. In a client context, Settings hides team and integration owner controls and makes the restaurant name read-only, while the profile still displays your home restaurant's name.
+When you switch back to your home restaurant, the home role and owner controls become available again. In a client context, Settings hides team and integration owner controls and makes the restaurant name read-only; the profile displays the active client restaurant's name alongside your own email address.
 
 ## Account and integrations
 
