@@ -2,6 +2,5 @@
   "schema_version": 1,
   "project_id": "menuwright-docs",
   "wiki_root": "docs/wiki",
-  "agent_sot": "docs/AGENT_SOT.md",
-  "graphiti_group_id": "menuwright-docs"
+  "agent_sot": "docs/AGENT_SOT.md"
 }
