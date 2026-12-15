@@ -35,12 +35,16 @@ A failed scan returns an error instead of a partial menu. Nothing is persisted a
 
 ### 2. Review the extracted menu
 
-After a successful scan, the page reports the restaurant name, number of extracted items, and number of sections. The extracted-menu view then shows:
+After a successful scan, the page reports the number of extracted items, the number of sections, and — when the photo shows one — the restaurant name. The extracted-menu view then shows:
 
 - Each section name.
 - Each item name.
 - The extracted price, when one is present.
 - A visual prominence score from `0` to `100`, when scoring data is available.
+
+<Callout>
+  MenuWright reads names off the page and never invents one. A photo that doesn't print the restaurant's name — which most menu pages don't — still scans normally: the name is left blank and the success message simply omits it. A section with no printed heading, including a page that continues a section from the previous photo, is scanned as a section named **Menu**.
+</Callout>
 
 The scan is returned with an integrity token. Keep the extracted result in the flow so the recommendation and redesign requests can verify that it was issued for the active restaurant and was not modified.
 
@@ -68,19 +72,21 @@ When a scan and analysis are selected, choose one of the output actions:
 - **Preview redesigned menu** opens an HTML preview in a new tab.
 - **Download PDF** downloads `redesigned-menu.pdf`.
 
-The redesign applies the plan to a copy of the scanned menu sections and renders the result while preserving the scanned layout skeleton. The redesign request is stateless: it does not persist a new scan or claim billing usage.
+The redesign applies the plan to a copy of the scanned menu sections and renders the result while preserving the scanned layout skeleton. When the scanned photo doesn't show a restaurant name, the redesigned menu is titled **Menu**. The redesign request is stateless: it does not persist a new scan or claim billing usage.
 
 If PDF rendering is unavailable, MenuWright returns an honest error and does not send HTML with a `.pdf` extension. Use the HTML preview while the PDF renderer is unavailable.
 
 ## Troubleshooting
 
-| Symptom                                    | What to do                                                                                                                                      |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| The scan is rejected                       | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type.                             |
-| The scan succeeds but no plan is available | Run a menu analysis, then select it in the plan section.                                                                                        |
-| The plan shows no changes                  | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
-| The HTML preview does not open             | Allow popups for the MenuWright site and try the preview again.                                                                                 |
-| PDF generation fails                       | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                          |
+| Symptom                                                 | What to do                                                                                                                                      |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| The scan is rejected                                    | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type.                             |
+| The scan says no menu items were found                  | The photo was read, but it doesn't list any dishes. Upload a photo of a menu page that lists menu items.                                        |
+| The scan says the photo could not be turned into a menu | The photo was read, but its contents could not be used as a menu. Try again; if it happens twice, photograph one menu page at a time.           |
+| The scan succeeds but no plan is available              | Run a menu analysis, then select it in the plan section.                                                                                        |
+| The plan shows no changes                               | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
+| The HTML preview does not open                          | Allow popups for the MenuWright site and try the preview again.                                                                                 |
+| PDF generation fails                                    | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                          |
 
 ## Related
 
