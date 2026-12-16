@@ -29,9 +29,9 @@ Open **Menu Scan** in the dashboard and upload one menu image. The upload accept
 - JPEG
 - WebP
 
-The image must be under **8 MB**. MenuWright checks the declared content type against the actual image format and rejects corrupt, unreadable, or mismatched files before sending them to the vision service. Use a sharp photo or scan with the full menu in frame.
+The image must be under **8 MB**. MenuWright checks the declared content type against the actual image format and rejects corrupt, unreadable, or mismatched files before sending them to the vision service. Use a sharp photo or scan with the full menu in frame. If the menu is too long to read from a single photo, photograph one page or section at a time.
 
-A failed scan returns an error instead of a partial menu. Nothing is persisted and no billing usage is claimed when the scan fails.
+A failed scan returns an error instead of a partial menu, and the message tells you what went wrong: MenuWright's reading service may be temporarily unavailable, the menu may be too long for one photo, or the photo may not have been readable as a menu. Nothing is persisted and no billing usage is claimed when the scan fails.
 
 ### 2. Review the extracted menu
 
@@ -74,13 +74,16 @@ If PDF rendering is unavailable, MenuWright returns an honest error and does not
 
 ## Troubleshooting
 
-| Symptom                                    | What to do                                                                                                                                      |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| The scan is rejected                       | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type.                             |
-| The scan succeeds but no plan is available | Run a menu analysis, then select it in the plan section.                                                                                        |
-| The plan shows no changes                  | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
-| The HTML preview does not open             | Allow popups for the MenuWright site and try the preview again.                                                                                 |
-| PDF generation fails                       | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                          |
+| Symptom                                                   | What to do                                                                                                                                      |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| The scan is rejected                                      | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type.                             |
+| The scan says "Menu reading isn't available right now"    | The reading service is temporarily unavailable — the problem is not with your photo. Wait a few minutes and scan again.                         |
+| The scan says the menu is too long to read from one photo | Photograph one page or section of the menu at a time and scan each photo separately.                                                            |
+| The scan says to try a sharper photo                      | Retake the photo so the menu is sharp and fully in frame, and confirm it meets the upload requirements above.                                   |
+| The scan succeeds but no plan is available                | Run a menu analysis, then select it in the plan section.                                                                                        |
+| The plan shows no changes                                 | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
+| The HTML preview does not open                            | Allow popups for the MenuWright site and try the preview again.                                                                                 |
+| PDF generation fails                                      | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                          |
 
 ## Related
 
