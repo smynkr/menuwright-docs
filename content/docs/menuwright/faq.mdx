@@ -18,11 +18,11 @@ MenuWright still works — it classifies by popularity and revenue. Once items h
 
 ## How are the AI recommendations generated?
 
-MenuWright analyzes your menu matrix and sales data and produces specific, prioritized recommendations — reprice, promote, bundle, or cut — with a projected monthly dollar impact where one can be estimated. The AI layer uses an OpenAI-compatible interface to a primary and fallback provider; generation is a candidate step, and you decide what to act on. Recommendations fail gracefully: if the provider is unreachable, the analysis completes without recommendations rather than blocking.
+MenuWright analyzes your menu matrix and sales data and produces specific, prioritized recommendations — reprice, promote, bundle, or cut. Pricing tests compare the amount guests actually paid (including discounts) with your food costs, and show how many orders would preserve contribution after a small price step. A dollar estimate appears only when your data supports one: missing food costs, missing sales, or bundle math that ignores guests who already order both dishes means MenuWright asks you to check the data instead of projecting a gain. Each dish carries at most one dollar projection, priority ranks the estimated change rather than acting as a confidence score, and estimates are 30-day contribution scenarios — not guaranteed profit. New analyses use this policy; existing saved recommendations are not rewritten. The AI layer uses an OpenAI-compatible interface to a primary and fallback provider; generation is a candidate step, and you decide what to act on. Recommendations fail gracefully: if the provider is unreachable, the analysis completes without recommendations rather than blocking.
 
 ## What is the "observed revenue change" on accepted recommendations?
 
-When you accept a recommendation, MenuWright anchors a closed-loop measurement: it compares the item's average daily revenue in matched calendar windows before and after the action day (the action day itself is excluded). Once both windows have at least 7 days with recorded sales, the recommendation card shows an **observed revenue change** alongside the original projection — for example, "+$380/mo observed" next to "+$410/mo projected."
+When you accept a recommendation, MenuWright anchors a closed-loop measurement: it compares the item's average daily revenue in matched calendar windows before and after the action day (the action day itself is excluded). Once both windows have at least 7 days with recorded sales, the recommendation card shows an **observed revenue change** alongside the original estimate — for example, "+$380/mo observed" next to "+$410/mo estimated contribution change."
 
 The windows use a growing matched calendar span: `span = min(30, days_since_action)`. The comparison stays weekday-mixed unless the span is a whole week, so matching lengths keeps it symmetric but does not by itself remove weekday-mix bias. Averages divide by the calendar span, not by the number of days with records, so sparse sellers aren't inflated.
 
@@ -38,7 +38,7 @@ Every record is scoped to your restaurant, and Square credentials are encrypted 
 
 ## What does each plan include?
 
-Free: 1 analysis per month plus a preview of the single highest-impact AI recommendation. Core ($29/month): unlimited analyses and the complete AI recommendation set with dollar impact. Pro ($99/month): everything in Core plus priority support and early access to new features. All paid plans are flat-rate — no usage meters, no overage. See [billing and plans](/menuwright/billing) for the full contract.
+Free: 1 analysis per month plus a preview of the single highest-impact recommendation. Core ($29/month): unlimited analyses and the complete recommendation set, with dollar estimates where your data supports them. Pro ($99/month): everything in Core plus priority support and early access to new features. All paid plans are flat-rate — no usage meters, no overage. See [billing and plans](/menuwright/billing) for the full contract.
 
 ## Can I cancel anytime?
 
