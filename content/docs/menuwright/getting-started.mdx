@@ -6,7 +6,7 @@ description: Sign up, bring your menu and sales data, and run your first menu
 
 import { FileText, Plug, Settings, Target } from 'lucide-react';
 
-MenuWright classifies every menu item by profitability and popularity, then turns the result into prioritized recommendations — reprice, promote, bundle, or cut — with projected monthly dollar impact. In this guide you'll sign up, load data, and run your first analysis.
+MenuWright classifies every menu item by profitability and popularity, then turns the result into prioritized recommendations — reprice, promote, bundle, or cut — with an estimated monthly contribution change where your sales and costs support one. In this guide you'll sign up, load data, and run your first analysis.
 
 ## Prerequisites
 
@@ -47,35 +47,35 @@ Choose an analysis period and run. MenuWright:
 
 1. Computes menu mix (popularity) and contribution margin (profitability) per item
 2. Places every item in one of four quadrants — **Star**, **Crowd Pleaser**, **Hidden Gem**, or **Leftover**
-3. Generates AI recommendations with projected monthly dollar impact
+3. Generates recommendations with an estimated monthly contribution change where the data supports one
 4. Saves an immutable snapshot so you can track changes over time
 
-Your first analysis is the moment the product earns its keep: you'll see which items are quietly losing you money and exactly what to do about them.
+Your first analysis is the moment the product earns its keep: you'll see which items are quietly losing you money and which change to test first.
 
 ## 6. Act on the recommendations
 
-The dashboard's Recommendations feed lists prioritized actions with their projected impact. Accept or dismiss each one — your decisions feed back into future recommendation quality. When you accept a recommendation, MenuWright begins tracking the item's actual daily revenue before and after the action; once both windows have at least 7 days of recorded sales, the card shows an **observed revenue change** alongside the original projection. See the [FAQ](/menuwright/faq) for what that number does and doesn't mean.
+The dashboard's Recommendations feed lists prioritized actions with their estimated contribution change where one is supported. Accept or dismiss each one, and test one change at a time — your decisions feed back into future recommendation quality. When you accept a recommendation, MenuWright begins tracking the item's actual daily revenue before and after the action; once both windows have at least 7 days of recorded sales, the card shows an **observed revenue change** alongside the original estimate. See the [FAQ](/menuwright/faq) for what that number does and doesn't mean.
 
 ## What you'll see
 
-| Surface             | What it shows                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Menu matrix**     | Interactive scatter plot of popularity × profitability with quadrant shading                           |
-| **Recommendations** | Prioritized AI actions with projected monthly dollar impact, plus observed revenue change after acting |
-| **Insights**        | Bundle opportunities, cannibalization detection, and demand forecasting                                |
-| **Trends**          | Revenue, margin, and classification movement over time                                                 |
-| **Data**            | Menu items, food costs, sync history, and manual sync                                                  |
-| **Settings**        | Restaurant profile, Square connection, and billing                                                     |
+| Surface             | What it shows                                                                                                                            |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Menu matrix**     | Interactive scatter plot of popularity × profitability with quadrant shading                                                             |
+| **Recommendations** | Prioritized actions with an estimated monthly contribution change where the data supports one, plus observed revenue change after acting |
+| **Insights**        | Bundle opportunities, cannibalization detection, and demand forecasting                                                                  |
+| **Trends**          | Revenue, margin, and classification movement over time                                                                                   |
+| **Data**            | Menu items, food costs, sync history, and manual sync                                                                                    |
+| **Settings**        | Restaurant profile, Square connection, and billing                                                                                       |
 
 <ProcessFlow
   accent="#5D3EFB"
-  caption="From sign-up to actionable menu engineering: load sales data, classify every item on the popularity × profitability matrix, and act on dollar-impact recommendations. Square sync currently runs against the sandbox environment."
+  caption="From sign-up to actionable menu engineering: load sales data, classify every item on the popularity × profitability matrix, and act on prioritized recommendations with estimates where your data supports them. Square sync currently runs against the sandbox environment."
   steps={[
   { title: "Create your account", description: "Verify your email and enter the onboarding wizard." },
   { title: "Bring your data", description: "Connect Square, import CSV/Excel sales history, or load sample data." },
   { title: "Review items and costs", description: "Fix category mismatches and enter food costs to drive contribution margins." },
   { title: "Run your first analysis", description: "Classify every item as Star, Crowd Pleaser, Hidden Gem, or Leftover." },
-  { title: "Act on recommendations", description: "Accept or dismiss prioritized actions with projected monthly dollar impact." },
+  { title: "Act on recommendations", description: "Accept or dismiss prioritized actions; dollar estimates appear where your sales and costs support them." },
 ]}
 />
 
