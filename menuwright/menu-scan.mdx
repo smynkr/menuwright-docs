@@ -20,7 +20,9 @@ Open **Menu Scan** in the dashboard and upload one menu image. The upload accept
 - JPEG
 - WebP
 
-The image must be under **8 MB**. MenuWright checks the declared content type against the actual image format and rejects corrupt, unreadable, or mismatched files before sending them to the vision service. Use a sharp photo or scan with the full menu in frame.
+The image limit is **8 MB**, and the page handles phone photos for you: a photo over 8 MB, or a photo saved in HDR or portrait mode (a JPEG that carries a second picture), is redrawn as a plain JPEG of at most 4096 px on the long side before upload, stepping the compression down until it fits. Any other photo is uploaded exactly as it is, and a file of a type the upload does not accept is never converted. MenuWright also checks the declared content type against the actual image format and rejects corrupt, unreadable, or mismatched files before sending them to the vision service.
+
+One page per photo reads best — a wide shot of several pages or boards can miss items or mix up prices. While the scan runs, the page shows **Reading your menu. This usually takes under 30 seconds.**
 
 A failed scan returns an error instead of a partial menu. Nothing is persisted and no billing usage is claimed when the scan fails.
 
@@ -28,7 +30,7 @@ A failed scan returns an error instead of a partial menu. Nothing is persisted a
 
 After a successful scan, the page reports the restaurant name, number of extracted items, and number of sections. The extracted-menu view then shows:
 
-- Each section name.
+- Each section name. A section the menu prints no heading for — a chalkboard's unlabelled groups, or a page that continues a section — is listed without a heading rather than under an invented one.
 - Each item name.
 - The extracted price, when one is present.
 - A visual prominence score from `0` to `100`, when scoring data is available.
@@ -59,7 +61,7 @@ When a scan and analysis are selected, choose one of the output actions:
 - **Preview redesigned menu** opens an HTML preview in a new tab.
 - **Download PDF** downloads `redesigned-menu.pdf`.
 
-The redesign applies the plan to a copy of the scanned menu sections and renders the result while preserving the scanned layout skeleton. The redesign request is stateless: it does not persist a new scan or claim billing usage.
+The redesign applies the plan to a copy of the scanned menu sections and renders the result while preserving the scanned layout skeleton. A section the menu printed no heading for is set apart by a gap instead of a heading. The redesign request is stateless: it does not persist a new scan or claim billing usage.
 
 If PDF rendering is unavailable, MenuWright returns an honest error and does not send HTML with a `.pdf` extension. Use the HTML preview while the PDF renderer is unavailable.
 
@@ -67,7 +69,7 @@ If PDF rendering is unavailable, MenuWright returns an honest error and does not
 
 | Symptom | What to do |
 |---|---|
-| The scan is rejected | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type. |
+| The scan is rejected | Confirm the file is PNG, JPEG, or WebP and is a readable image whose bytes match its declared type. The page shrinks photos over 8 MB for you; a file of an unsupported type is never converted and is rejected as-is. |
 | The scan succeeds but no plan is available | Run a menu analysis, then select it in the plan section. |
 | The plan shows no changes | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
 | The HTML preview does not open | Allow popups for the MenuWright site and try the preview again. |
