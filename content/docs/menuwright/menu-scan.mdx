@@ -13,7 +13,7 @@ keywords:
 
 import { ChartLine, FileText, Target } from 'lucide-react';
 
-Menu Scan turns a photo of a printed menu into structured sections and items. You can then compare the scanned layout with a MenuWright matrix analysis and preview or download a redesigned menu.
+Menu Scan turns a photo of a printed menu into structured sections and items. You can then compare the scanned layout with a MenuWright matrix analysis, match dishes the plan could not tie to your sales data, and preview or download a redesigned menu.
 
 <Callout>
   Menu Scan is a separate flow from a sales import. It reads the menu's visible structure and layout; it does not create sales history or replace a menu analysis.
@@ -42,6 +42,8 @@ After a successful scan, the page reports the restaurant name, number of extract
 - The extracted price, when one is present.
 - A visual prominence score from `0` to `100`, when scoring data is available.
 
+After you build the plan (step 4), each extracted item also carries a label: its matrix classification — **Star**, **Hidden Gem**, **Crowd Pleaser**, or **Leftover** — or **No sales data** when no sales item has that name, or **Listed twice** when the printed name appears more than once on the menu.
+
 The scan is returned with an integrity token. Keep the extracted result in the flow so the recommendation and redesign requests can verify that it was issued for the active restaurant and was not modified.
 
 ### 3. Choose a matrix analysis
@@ -52,14 +54,37 @@ Use the **Matrix analysis to plan against** selector to choose a different analy
 
 ### 4. Review what will change
 
-Select **Show what will change** to request placement recommendations. The server:
+Select **Show what will change** to build the redesign plan. The server:
 
 1. Verifies the scan token for the active restaurant.
 2. Loads the selected analysis's matrix classifications with tenant scoping.
 3. Recomputes prominence from the scan's layout signals.
 4. Builds recommendations for meaningful layout gaps.
 
-Each recommendation shows the menu item, a short summary, and supporting detail. Recommendations are saved as placement recommendations for the selected analysis so they can appear with the existing recommendation and digest surfaces. If the layout already matches the matrix, the page says that there is nothing to change.
+The plan tells you how much of the menu it could read — **Matched X of Y items on this menu to your sales data** — and labels every extracted item (see step 2). Each recommendation shows the menu item, every change the redesigned menu will apply (not only the first), and why. The plan also notes that placement is a nudge, not a forecast: compare the items' orders in your next analysis to see what it did.
+
+**How names are matched**
+
+A scanned dish is matched to a sales item when:
+
+- The names are the same, ignoring case and spacing.
+- The names differ only by accents, punctuation, or "&" versus "and" — and that reading is unambiguous on both sides. "Margherita Pizza" and "Margherita" are the same dish; two dishes that read as the same words are left for you.
+
+A name printed more than once on the scan, or used more than once in your sales data, is never matched — it cannot be attributed to one dish, so it gets no plan. Repeats also keep a look-alike spelling from matching on its own.
+
+**Matching the rest yourself**
+
+Dishes the plan could not find are listed under the plan with a picker of the sales items no scanned dish has claimed. When exactly one sales item plausibly fits a dish, it is offered as a suggestion — MenuWright never applies a suggestion for you. **Use suggestions** pre-fills the offered matches; pick the rest by hand and choose **Update plan** to rebuild the plan with a new match count. The preview and the PDF are built from the same matches as the plan on screen. **Undo my matches** returns to the plan without them. Matches are not remembered between scans — you match them again on the next scan.
+
+**If the plan is empty**
+
+An empty plan says why. If none of the items on this menu matched your sales data, the page says so — and offers the match pickers when there is something to pick. If items matched but none needs moving, the page says that placement advice exists for Hidden Gems that are hard to spot and Leftovers that stand out.
+
+Recommendations are saved as placement recommendations for the selected analysis so they can appear with the existing recommendation and digest surfaces.
+
+<Callout>
+  This rolls out in stages. Until the plan endpoint is deployed on the API, the page falls back to the older recommendations endpoint: no match counts, no match pickers, the older move-to-the-end placement rule, and an empty plan that says it cannot tell whether anything matched.
+</Callout>
 
 ### 5. Preview or download the redesign
 
@@ -68,19 +93,23 @@ When a scan and analysis are selected, choose one of the output actions:
 - **Preview redesigned menu** opens an HTML preview in a new tab.
 - **Download PDF** downloads `redesigned-menu.pdf`.
 
-The redesign applies the plan to a copy of the scanned menu sections and renders the result while preserving the scanned layout skeleton. The redesign request is stateless: it does not persist a new scan or claim billing usage.
+The redesign applies the plan to a copy of the scanned menu sections and renders the result while preserving the scanned layout skeleton, using the same matches you confirmed for the plan. Where a weak seller is demoted, the redesigned menu moves it to the **middle** of its section rather than the end — the first and last places in a list are chosen more than the middle, so the end would promote what the plan means to demote. The move applies in sections of three or more items, only when the middle sits further down than the item already does; if the items being promoted would take the middle places, the demoted item keeps its position and only its other planned changes apply.
+
+The redesign request is stateless: it does not persist a new scan or claim billing usage.
 
 If PDF rendering is unavailable, MenuWright returns an honest error and does not send HTML with a `.pdf` extension. Use the HTML preview while the PDF renderer is unavailable.
 
 ## Troubleshooting
 
-| Symptom                                    | What to do                                                                                                                                      |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| The scan is rejected                       | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type.                             |
-| The scan succeeds but no plan is available | Run a menu analysis, then select it in the plan section.                                                                                        |
-| The plan shows no changes                  | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
-| The HTML preview does not open             | Allow popups for the MenuWright site and try the preview again.                                                                                 |
-| PDF generation fails                       | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                          |
+| Symptom                                    | What to do                                                                                                                                                                                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The scan is rejected                       | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type.                                                                                                                        |
+| The scan succeeds but no plan is available | Run a menu analysis, then select it in the plan section.                                                                                                                                                                                   |
+| The plan shows no changes                  | The page says which case applies: none of the items on this menu matched your sales data, or the matched items need no placement changes. If dishes are listed as not found below the plan, match them to sales items and update the plan. |
+| A dish shows **Listed twice**              | Its printed name appears more than once on the scanned menu (or its name is used more than once in the sales data), so MenuWright cannot tell which dish it is and gives it no plan.                                                       |
+| A dish spelled differently did not match   | Names differing only by case, accents, punctuation, or "&" versus "and" match on their own. For anything else, pick the sales item from the picker below the plan.                                                                         |
+| The HTML preview does not open             | Allow popups for the MenuWright site and try the preview again.                                                                                                                                                                            |
+| PDF generation fails                       | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                                                                                                                     |
 
 ## Related
 
