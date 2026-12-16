@@ -22,15 +22,15 @@ MenuWright analyzes your menu matrix and sales data and produces specific, prior
 
 ## What is the "observed revenue change" on accepted recommendations?
 
-When you accept a recommendation, MenuWright anchors a closed-loop measurement: it compares the item's average daily revenue in matched calendar windows before and after the action day (the action day itself is excluded). Once both windows have at least 7 days with recorded sales, the recommendation card shows an **observed revenue change** alongside the original projection — for example, "+$380/mo observed" next to "+$410/mo projected."
+Accepting a recommendation records your decision, but it does not start measurement. On the accepted card, use **Log menu change** to record what actually changed and the date it went live on the menu. MenuWright then anchors the closed-loop measurement on that recorded change date: it compares matched calendar windows before and after the change day (the change day itself and today are excluded). Once both windows have at least 7 distinct days with recorded daily sales, the card shows an **observed revenue change** alongside the original projection — for example, "+$380/mo observed" next to "+$410/mo projected" — plus the orders before and after the change across the matched windows.
 
-The windows use a growing matched calendar span: `span = min(30, days_since_action)`. The comparison stays weekday-mixed unless the span is a whole week, so matching lengths keeps it symmetric but does not by itself remove weekday-mix bias. Averages divide by the calendar span, not by the number of days with records, so sparse sellers aren't inflated.
+The windows use a growing matched span capped at 30 calendar days on each side: `span = min(30, days_since_change)`. Missing days count as zero, and the revenue movement is normalized to 30 days; order totals cover the actual matched windows. When daily food costs were recorded on every contributing day in both windows, the card also shows the food cost per order before → after and the contribution change over the matched period — otherwise those figures are omitted rather than estimated from today's costs. You can correct the note or date later, and a recorded change stays in your history: it cannot be dismissed or restored away.
 
 <Callout>
   This is an observed before/after revenue change, <strong>not</strong> an attributable impact. An uncontrolled comparison on a single item cannot separate the recommendation's effect from a concurrent price change, promotion, or seasonal shift. The label says "observed revenue change" deliberately.
 </Callout>
 
-The number only appears when the data honestly supports it — if either window has fewer than 7 days with recorded sales, no figure is shown rather than a fabricated one. Negative deltas are included honestly.
+The number only appears when the data honestly supports it — if either window has fewer than 7 days with recorded daily sales, no figure is shown rather than a fabricated one. Negative deltas are included honestly.
 
 ## Is my restaurant's data secure?
 
