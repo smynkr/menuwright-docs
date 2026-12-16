@@ -9,6 +9,7 @@ keywords:
   - prominence
   - layout
   - menu image
+  - menu prices
 ---
 
 import { ChartLine, FileText, Target } from 'lucide-react';
@@ -42,6 +43,12 @@ After a successful scan, the page reports the restaurant name, number of extract
 - The extracted price, when one is present.
 - A visual prominence score from `0` to `100`, when scoring data is available.
 
+When one printed name carries several clearly labelled prices — sizes, portions, serving counts, or price columns — Menu Scan returns one item per price in printed order. Each item repeats the shared name with its own printed qualifier, even when several prices sit on a single line, so a tea line printed with two prices comes back as two complete items instead of a single price for the whole line. Prices are paired only with qualifiers that are actually printed; surcharges, minimum spends, discounts, and crossed-out prices are never treated as serving options.
+
+<Callout>
+  Check each size, serving option, and price against the original menu before comparing or printing. The scan reads a photo, and photos can still be misread.
+</Callout>
+
 The scan is returned with an integrity token. Keep the extracted result in the flow so the recommendation and redesign requests can verify that it was issued for the active restaurant and was not modified.
 
 ### 3. Choose a matrix analysis
@@ -74,13 +81,14 @@ If PDF rendering is unavailable, MenuWright returns an honest error and does not
 
 ## Troubleshooting
 
-| Symptom                                    | What to do                                                                                                                                      |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| The scan is rejected                       | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type.                             |
-| The scan succeeds but no plan is available | Run a menu analysis, then select it in the plan section.                                                                                        |
-| The plan shows no changes                  | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
-| The HTML preview does not open             | Allow popups for the MenuWright site and try the preview again.                                                                                 |
-| PDF generation fails                       | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                          |
+| Symptom                                                           | What to do                                                                                                                                                                                         |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The scan is rejected                                              | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type.                                                                                |
+| A printed size or price is missing or wrong in the extracted menu | Compare the extracted items against the original photo. Menu Scan returns one item per labelled price, but photos can still be misread — verify every size and price before comparing or printing. |
+| The scan succeeds but no plan is available                        | Run a menu analysis, then select it in the plan section.                                                                                                                                           |
+| The plan shows no changes                                         | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis.                                                    |
+| The HTML preview does not open                                    | Allow popups for the MenuWright site and try the preview again.                                                                                                                                    |
+| PDF generation fails                                              | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                                                                             |
 
 ## Related
 

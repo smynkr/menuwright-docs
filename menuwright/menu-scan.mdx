@@ -1,7 +1,7 @@
 ---
 title: "Menu Scan and redesign"
 description: "Upload a menu photo, review the extracted structure, and generate a matrix-informed layout redesign."
-keywords: ["menu scan", "menu photo", "redesign", "prominence", "layout", "menu image"]
+keywords: ["menu scan", "menu photo", "redesign", "prominence", "layout", "menu image", "menu prices"]
 ---
 
 Menu Scan turns a photo of a printed menu into structured sections and items. You can then compare the scanned layout with a MenuWright matrix analysis and preview or download a redesigned menu.
@@ -32,6 +32,12 @@ After a successful scan, the page reports the restaurant name, number of extract
 - Each item name.
 - The extracted price, when one is present.
 - A visual prominence score from `0` to `100`, when scoring data is available.
+
+When one printed name carries several clearly labelled prices — sizes, portions, serving counts, or price columns — Menu Scan returns one item per price in printed order. Each item repeats the shared name with its own printed qualifier, even when several prices sit on a single line, so a tea line printed with two prices comes back as two complete items instead of a single price for the whole line. Prices are paired only with qualifiers that are actually printed; surcharges, minimum spends, discounts, and crossed-out prices are never treated as serving options.
+
+<Note>
+Check each size, serving option, and price against the original menu before comparing or printing. The scan reads a photo, and photos can still be misread.
+</Note>
 
 The scan is returned with an integrity token. Keep the extracted result in the flow so the recommendation and redesign requests can verify that it was issued for the active restaurant and was not modified.
 
@@ -68,6 +74,7 @@ If PDF rendering is unavailable, MenuWright returns an honest error and does not
 | Symptom | What to do |
 |---|---|
 | The scan is rejected | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type. |
+| A printed size or price is missing or wrong in the extracted menu | Compare the extracted items against the original photo. Menu Scan returns one item per labelled price, but photos can still be misread — verify every size and price before comparing or printing. |
 | The scan succeeds but no plan is available | Run a menu analysis, then select it in the plan section. |
 | The plan shows no changes | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
 | The HTML preview does not open | Allow popups for the MenuWright site and try the preview again. |
