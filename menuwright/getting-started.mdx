@@ -28,7 +28,7 @@ The onboarding wizard offers three paths:
 | **Import CSV/Excel** | Upload sales history with columns for item name, date, quantity sold, and gross revenue; optionally include food costs. See the [CSV import guide](/menuwright/csv-import). |
 | **Sample data** | Load a realistic demo restaurant instantly — useful for exploring the workflow before connecting real data. |
 
-You can switch paths later from the dashboard's Data section.
+You can switch paths later from the dashboard's Menu & Sales section.
 
 ## 3. Review your menu items
 
@@ -51,17 +51,18 @@ Your first analysis is the moment the product earns its keep: you'll see which i
 
 ## 6. Act on the recommendations
 
-The dashboard's Recommendations feed lists prioritized actions with their projected impact. Accept or dismiss each one — your decisions feed back into future recommendation quality. When you accept a recommendation, MenuWright begins tracking the item's actual daily revenue before and after the action; once both windows have at least 7 days of recorded sales, the card shows an **observed revenue change** alongside the original projection. See the [FAQ](/menuwright/faq) for what that number does and doesn't mean.
+The dashboard's Opportunities page lists prioritized actions with their projected impact. Accept or dismiss each one — your decisions feed back into future recommendation quality. Accepting records your decision; to start tracking results, log what actually changed and the date it went live on the accepted card. MenuWright then compares the item's daily sales in matched windows before and after that recorded change date; once both windows have at least 7 days of recorded daily sales, the card shows an **observed revenue change** alongside the original projection. See the [FAQ](/menuwright/faq) for what that number does and doesn't mean.
 
 ## What you'll see
 
 | Surface | What it shows |
 |---|---|
-| **Menu matrix** | Interactive scatter plot of popularity × profitability with quadrant shading |
-| **Recommendations** | Prioritized AI actions with projected monthly dollar impact, plus observed revenue change after acting |
-| **Insights** | Bundle opportunities, cannibalization detection, and demand forecasting |
-| **Trends** | Revenue, margin, and classification movement over time |
-| **Data** | Menu items, food costs, sync history, and manual sync |
+| **Overview** | Menu matrix: interactive scatter plot of popularity × profitability with quadrant shading, plus a dish-level price test |
+| **Opportunities** | Prioritized AI actions with projected monthly dollar impact, plus observed revenue change after a recorded menu change |
+| **Menu Insights** | Bundle opportunities, cannibalization detection, and demand forecasting |
+| **Performance** | Revenue, margin, and classification movement over time |
+| **Menu & Sales** | Menu items, food costs, sync history, and manual sync |
+| **Menu Design** | Scan a menu photo or PDF page, match dishes to sales, and review a redesigned layout before printing |
 | **Settings** | Restaurant profile, Square connection, and billing |
 
 <ProcessFlow
@@ -72,7 +73,7 @@ The dashboard's Recommendations feed lists prioritized actions with their projec
     { title: "Bring your data", description: "Connect Square, import CSV/Excel sales history, or load sample data." },
     { title: "Review items and costs", description: "Fix category mismatches and enter food costs to drive contribution margins." },
     { title: "Run your first analysis", description: "Classify every item as Star, Crowd Pleaser, Hidden Gem, or Leftover." },
-    { title: "Act on recommendations", description: "Accept or dismiss prioritized actions with projected monthly dollar impact." },
+    { title: "Act on recommendations", description: "Accept or dismiss prioritized actions, then log the date a change goes live to track observed results." },
   ]}
 />
 

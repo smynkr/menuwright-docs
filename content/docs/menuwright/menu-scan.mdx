@@ -1,11 +1,14 @@
 ---
-title: Menu Scan and redesign
-description: Upload a menu photo, review the extracted structure, and generate a
-  matrix-informed layout redesign.
+title: Menu Design
+description: Upload a menu photo or PDF page, review the extracted structure,
+  choose the edits to apply, and generate a redesigned, print-ready menu.
 keywords:
+  - menu design
   - menu scan
   - menu photo
+  - pdf
   - redesign
+  - menu styles
   - prominence
   - layout
   - menu image
@@ -13,23 +16,28 @@ keywords:
 
 import { ChartLine, FileText, Target } from 'lucide-react';
 
-Menu Scan turns a photo of a printed menu into structured sections and items. You can then compare the scanned layout with a MenuWright matrix analysis and preview or download a redesigned menu.
+Menu Design — previously called Menu Scan — turns a photo of a printed menu, or a single page from a PDF, into structured sections and items. You can then compare the scanned layout with a MenuWright matrix analysis, choose which suggested edits to apply, and preview or download a redesigned menu.
 
 <Callout>
-  Menu Scan is a separate flow from a sales import. It reads the menu's visible structure and layout; it does not create sales history or replace a menu analysis.
+  Menu Design is a separate flow from a sales import. It reads the menu's visible structure and layout; it does not create sales history or replace a menu analysis.
 </Callout>
 
 ## The flow
 
-### 1. Upload a menu photo
+### 1. Upload a menu photo or PDF
 
-Open **Menu Scan** in the dashboard and upload one menu image. The upload accepts:
+Open **Menu Design** in the dashboard and upload one menu image or PDF. The upload accepts:
 
 - PNG
 - JPEG
 - WebP
+- PDF (one page at a time)
 
-The image must be under **8 MB**. MenuWright checks the declared content type against the actual image format and rejects corrupt, unreadable, or mismatched files before sending them to the vision service. Use a sharp photo or scan with the full menu in frame.
+Photos must be under **8 MB** and PDFs under **24 MB**. For a photo, MenuWright checks the declared content type against the actual image format and rejects corrupt, unreadable, or mismatched files before sending them to the vision service.
+
+For a PDF, pick the page after uploading. The page is rendered to an image in your browser, and only that page's image is uploaded — the full PDF never leaves your device. Scan additional pages separately if you need more than one.
+
+Use a sharp photo or scan with the full menu in frame.
 
 A failed scan returns an error instead of a partial menu. Nothing is persisted and no billing usage is claimed when the scan fails.
 
@@ -46,7 +54,7 @@ The scan is returned with an integrity token. Keep the extracted result in the f
 
 ### 3. Choose a matrix analysis
 
-The redesign plan needs an analysis because it compares the scanned layout with the item's matrix classification. Menu Scan loads the restaurant's analyses and selects the latest completed analysis by default; if none is completed, it uses the first available analysis.
+The redesign plan needs an analysis because it compares the scanned layout with the item's matrix classification. Menu Design loads the restaurant's analyses and selects the latest completed analysis by default; if none is completed, it uses the first available analysis.
 
 Use the **Matrix analysis to plan against** selector to choose a different analysis. If the restaurant has no analysis yet, the selector says **No analysis yet** and the plan cannot be built until you run one.
 
@@ -59,28 +67,40 @@ Select **Show what will change** to request placement recommendations. The serve
 3. Recomputes prominence from the scan's layout signals.
 4. Builds recommendations for meaningful layout gaps.
 
-Each recommendation shows the menu item, a short summary, and supporting detail. Recommendations are saved as placement recommendations for the selected analysis so they can appear with the existing recommendation and digest surfaces. If the layout already matches the matrix, the page says that there is nothing to change.
+Each recommendation lists its individual edits, each with a checkbox. Every edit starts checked; uncheck one to leave that part of the layout alone, and clear every checkbox to keep the item layout unchanged. If you preview or download without building the plan, all suggested edits apply.
 
-### 5. Preview or download the redesign
+Each recommendation also shows the menu item, a short summary, and supporting detail. Recommendations are saved as placement recommendations for the selected analysis so they can appear with the existing recommendation and digest surfaces. If the layout already matches the matrix, the page says that there is nothing to change.
 
-When a scan and analysis are selected, choose one of the output actions:
+### 5. Choose a style, compare, and print
 
+Under **Design & print**, pick a menu style:
+
+- **Original structure** — a layout proof that preserves the scanned skeleton: sections, columns, and photo positions.
+- Six fixed guest styles — **Trattoria**, **Bistro**, **Modern**, **Steakhouse**, **Café**, and **Cantina** — re-typeset the menu with dish names, prices, and sections. Guest styles omit the photo slots.
+
+Then choose an output action:
+
+- **Compare layouts** shows your original page beside the redesigned preview on the same page.
 - **Preview redesigned menu** opens an HTML preview in a new tab.
 - **Download PDF** downloads `redesigned-menu.pdf`.
 
-The redesign applies the plan to a copy of the scanned menu sections and renders the result while preserving the scanned layout skeleton. The redesign request is stateless: it does not persist a new scan or claim billing usage.
+Only the edits you selected are applied to the result. Verify the scan against the original page and check every price before printing.
 
-If PDF rendering is unavailable, MenuWright returns an honest error and does not send HTML with a `.pdf` extension. Use the HTML preview while the PDF renderer is unavailable.
+The redesign request is stateless: it does not persist a new scan or claim billing usage.
+
+If PDF rendering is unavailable, MenuWright returns an honest error and does not send HTML with a `.pdf` extension. Use the HTML preview or **Compare layouts** while the PDF renderer is unavailable.
 
 ## Troubleshooting
 
-| Symptom                                    | What to do                                                                                                                                      |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| The scan is rejected                       | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type.                             |
-| The scan succeeds but no plan is available | Run a menu analysis, then select it in the plan section.                                                                                        |
-| The plan shows no changes                  | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
-| The HTML preview does not open             | Allow popups for the MenuWright site and try the preview again.                                                                                 |
-| PDF generation fails                       | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                          |
+| Symptom                                     | What to do                                                                                                                                      |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| The scan is rejected                        | Confirm a photo is PNG, JPEG, or WebP under 8 MB whose bytes match its declared type, or a PDF under 24 MB with a valid page selected.          |
+| The page number is rejected                 | Pick a page from 1 to the PDF's page count; only the selected page is uploaded.                                                                 |
+| The scan succeeds but no plan is available  | Run a menu analysis, then select it in the plan section.                                                                                        |
+| The plan shows no changes                   | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
+| The redesign fails with "Menu plan changed" | The analysis or scan changed after the plan was built. Reopen **Show what will change** to rebuild the plan, then preview or download again.    |
+| The HTML preview does not open              | Allow popups for the MenuWright site and try the preview again.                                                                                 |
+| PDF generation fails                        | Use the HTML preview; the PDF renderer may be temporarily unavailable.                                                                          |
 
 ## Related
 
