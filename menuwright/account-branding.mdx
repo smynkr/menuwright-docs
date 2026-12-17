@@ -8,14 +8,26 @@ Use **Settings** to manage the restaurant profile, branding, team access, integr
 
 ## Restaurant profile
 
-The **Restaurant Profile** section shows your home restaurant's name and the signed-in email address, even when you are viewing another restaurant.
+The **Restaurant Profile** section shows the name and time zone of the restaurant you are viewing, together with the signed-in account's email address.
 
 - The email field is read-only.
 - An owner viewing the home restaurant can change the restaurant name.
 - The name must not be blank after trimming.
-- The name field is editable only for an owner in the home restaurant. In every other context—including staff or consultant access and a switched client restaurant—it is read-only, with a note that only the restaurant owner can change it.
+- The restaurant name and time zone are editable only for an owner in the home restaurant. In every other context—including staff or consultant access and a switched client restaurant—they are read-only, with a note that only the restaurant owner can change them.
 
-Save the new name to update the profile. Settings shows a success or error toast for the request.
+The server applies the same rule to the save request itself: only the owner of the active restaurant can save the profile, and a save sent from a switched client restaurant—by a stale tab or a direct API call—is refused, leaving both restaurants unchanged.
+
+### Time zone
+
+Each restaurant runs on an IANA time zone such as `America/Chicago`. It sets the local 8 AM hour when report emails go out, the date carried by the monthly PDF report, and the midnight at which Square sales are split into days.
+
+The zone defaults to **America/New_York**. At signup, MenuWright records the signing-in device's zone as the starting value; restaurants created before the field existed keep Eastern time until their owner changes it.
+
+- The select lists the US zones first, named the way owners say them—Eastern (New York), Central (Chicago), Mountain (Denver), Arizona (Phoenix), Alaska (Anchorage), Hawaii (Honolulu)—followed by every zone the browser lists.
+- When this device is set to a different zone, Settings offers a **Use it** shortcut for that zone.
+- A zone the server does not recognize is rejected with an error, and the saved value is left unchanged.
+
+Save the restaurant name or time zone to update the profile. Settings shows a success or error toast for each request.
 
 ## Branding
 
@@ -59,9 +71,9 @@ If your account can access more than one restaurant, the dashboard header shows 
 - Your home restaurant, with its home role.
 - Any restaurants where you have an active staff or consultant membership.
 
-Choose a restaurant to switch the active context. MenuWright issues fresh access and refresh tokens bound to the selected restaurant, then reloads the app. The selected context scopes tenant-aware requests, but Settings is not fully restaurant-scoped: its Restaurant Profile request still reads your home restaurant. A switched session is checked against the current membership on every request; removing the membership makes that switched access invalid.
+Choose a restaurant to switch the active context. MenuWright issues fresh access and refresh tokens bound to the selected restaurant, then reloads the app. The selected context scopes tenant-aware requests, and the Settings Restaurant Profile request reads the restaurant you are viewing; saving from a client context is refused, so it can no longer change your home restaurant. A switched session is checked against the current membership on every request; removing the membership makes that switched access invalid.
 
-When you switch back to your home restaurant, the home role and owner controls become available again. In a client context, Settings hides team and integration owner controls and makes the restaurant name read-only, while the profile still displays your home restaurant's name.
+When you switch back to your home restaurant, the home role and owner controls become available again. In a client context, Settings hides team and integration owner controls and makes the restaurant name and time zone read-only, and the profile shows the client restaurant's name rather than your home restaurant's.
 
 ## Account and integrations
 
