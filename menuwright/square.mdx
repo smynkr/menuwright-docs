@@ -44,6 +44,10 @@ The exchange runs under your signed-in session, so connected tokens always bind 
 | **Schedule** | Daily sync via Celery beat at 04:00 UTC |
 | **Sync history** | Every import is logged with source, records imported, and status |
 
+<Note>
+  Sales count what was ordered. Square records an itemized refund as a separate return order rather than editing the original, so a refund changes neither an item's quantity sold nor its revenue in MenuWright — expect small differences if you reconcile these figures against Square's net settlement totals. Order lines with an unusable quantity or money amount are skipped and logged rather than failing the whole sync, so one bad line costs that line and nothing else.
+</Note>
+
 ## Limitations
 
 - **Sandbox-only today.** Production Square app review is the long pole for real restaurants; the OAuth flow itself is implemented and tested against sandbox.
