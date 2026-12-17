@@ -18,11 +18,11 @@ MenuWright still works — it classifies by popularity and revenue. Once items h
 
 ## How are the AI recommendations generated?
 
-MenuWright analyzes your menu matrix and sales data and produces specific, prioritized recommendations — reprice, promote, bundle, or cut — with a projected monthly dollar impact where one can be estimated. The AI layer uses an OpenAI-compatible interface to a primary and fallback provider; generation is a candidate step, and you decide what to act on. Recommendations fail gracefully: if the provider is unreachable, the analysis completes without recommendations rather than blocking.
+MenuWright analyzes your menu matrix and sales data and produces specific, prioritized recommendations — reprice, promote, bundle, or cut — with a projected monthly dollar impact where one can be estimated. Each card also shows the evidence behind the suggestion: the item's sold units and per-unit margin in the original analysis period, an evidence-confidence label, and what to verify before acting. For promotion and bundle recommendations, an editable break-even calculator starts from those analysis numbers — your inputs stay in the browser and nothing is saved. For a bundle you supply the paired-order count from receipts, because separate dish totals cannot show how often guests order both items. The AI layer uses an OpenAI-compatible interface to a primary and fallback provider; generation is a candidate step, and you decide what to act on. Recommendations fail gracefully: if the provider is unreachable, the analysis completes without recommendations rather than blocking.
 
 ## What is the "observed revenue change" on accepted recommendations?
 
-When you accept a recommendation, MenuWright anchors a closed-loop measurement: it compares the item's average daily revenue in matched calendar windows before and after the action day (the action day itself is excluded). Once both windows have at least 7 days with recorded sales, the recommendation card shows an **observed revenue change** alongside the original projection — for example, "+$380/mo observed" next to "+$410/mo projected."
+When you accept a recommendation and log the date it went live, MenuWright anchors a closed-loop measurement: it compares the item's average daily revenue in matched calendar windows before and after the action day (the action day itself is excluded). Once both windows have at least 7 days with recorded sales, the recommendation card shows an **observed revenue change** alongside the original projection — for example, "+$380/mo observed" next to "+$410/mo projected."
 
 The windows use a growing matched calendar span: `span = min(30, days_since_action)`. The comparison stays weekday-mixed unless the span is a whole week, so matching lengths keeps it symmetric but does not by itself remove weekday-mix bias. Averages divide by the calendar span, not by the number of days with records, so sparse sellers aren't inflated.
 
@@ -30,7 +30,17 @@ The windows use a growing matched calendar span: `span = min(30, days_since_acti
   This is an observed before/after revenue change, <strong>not</strong> an attributable impact. An uncontrolled comparison on a single item cannot separate the recommendation's effect from a concurrent price change, promotion, or seasonal shift. The label says "observed revenue change" deliberately.
 </Callout>
 
-The number only appears when the data honestly supports it — if either window has fewer than 7 days with recorded sales, no figure is shown rather than a fabricated one. Negative deltas are included honestly.
+The number only appears when the data honestly supports it — if either window has fewer than 7 days with recorded sales, no figure is shown rather than a fabricated one. Negative deltas are included honestly. This dish comparison is one of two measurements on a logged change — the card also shows a whole-menu follow-up, described next.
+
+## What is the whole-menu follow-up on a logged change?
+
+The card also compares the entire menu — not just the linked dish — over cumulative 30, 60, and 90-day windows on each side of the logged change date, with the change day and today excluded. Each 30-day block needs sales reported on at least 21 dates on both sides before figures appear; until then the card shows how many days remain, or says the import is too sparse to compare. That coverage rule tolerates some closed days, but it can exclude businesses with short weeks and cannot detect a partially imported date. Averages use reported dates only, so a missing upload never becomes a zero-sales day, and the comparison spans every dish in your daily records, including inactive and removed-from-sale items. A logged change stays visible across later analyses on every plan, so the follow-up keeps building as new sales arrive.
+
+Each checkpoint reports units, revenue, and contribution per reported day. Contribution appears only when recorded food costs are present and positive on every row in both periods — otherwise it is suppressed rather than estimated.
+
+<Callout type="warn">
+  These checkpoints overlap: the 30-, 60-, and 90-day views cover the same sales, and multiple logged changes can share the same calendar. Do not add the checkpoints together or attribute a menu-wide movement to a single change. Other menu changes, weekday mix, and seasonality remain alternative explanations.
+</Callout>
 
 ## Is my restaurant's data secure?
 
@@ -38,7 +48,7 @@ Every record is scoped to your restaurant, and Square credentials are encrypted 
 
 ## What does each plan include?
 
-Free: 1 analysis per month plus a preview of the single highest-impact AI recommendation. Core ($29/month): unlimited analyses and the complete AI recommendation set with dollar impact. Pro ($99/month): everything in Core plus priority support and early access to new features. All paid plans are flat-rate — no usage meters, no overage. See [billing and plans](/menuwright/billing) for the full contract.
+Free: 1 analysis per month plus a preview of the single highest-impact AI recommendation — recommendations you have responded to and changes you have logged stay visible across analyses. Core ($29/month): unlimited analyses and the complete AI recommendation set with dollar impact. Pro ($99/month): everything in Core plus priority support and early access to new features. All paid plans are flat-rate — no usage meters, no overage. See [billing and plans](/menuwright/billing) for the full contract.
 
 ## Can I cancel anytime?
 
