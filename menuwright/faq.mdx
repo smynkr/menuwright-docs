@@ -19,6 +19,17 @@ MenuWright still works — it classifies by popularity and revenue. Once items h
 
 MenuWright analyzes your menu matrix and sales data and produces specific, prioritized recommendations — reprice, promote, bundle, or cut — with a projected monthly dollar impact where one can be estimated. The AI layer uses an OpenAI-compatible interface to a primary and fallback provider; generation is a candidate step, and you decide what to act on. Recommendations fail gracefully: if the provider is unreachable, the analysis completes without recommendations rather than blocking.
 
+## Does the projected dollar impact include kitchen capacity?
+
+No. Projections estimate demand and margin only — the dashboard says so next to the estimate ("Estimates exclude kitchen limits"). For a cost-backed **promote** or **placement** recommendation, MenuWright asks you to check the kitchen yourself before **Accept** unlocks or a test draft can be drawn. On the recommendation card, name the service (channel and hours), enter the extra portions you expect during its busiest 15 minutes, and enter how many spare portions of that dish each station can handle after its normal orders.
+
+Every extra portion passes through every station you list, so the station with the least spare capacity decides the result:
+
+- If any listed station cannot cover your estimate — including a station already at zero — the check does not fit: **Accept** stays disabled and no test draft can be drawn. Scale back the offer, correct the station list, or check a quieter service. If the kitchen simply cannot absorb the offer, use the existing **Defer** action with the **Kitchen capacity** reason (the reason is stored only) or dismiss the recommendation.
+- Blank, duplicate, or invalid entries cannot establish a fit, and an exact fit leaves no buffer — watch wait times before relying on it.
+
+The check is a local planning aid, not a shared kitchen model. Counts stay on the card and are repeated in a downloaded test draft as a reminder to recheck before each service. They are never shared across cards, do not change ranking or existing estimates, and listing all relevant stations is your judgment. Changing the named service clears the counts; deferring or dismissing resets the card.
+
 ## What is the "observed revenue change" on accepted recommendations?
 
 When you accept a recommendation, MenuWright anchors a closed-loop measurement: it compares the item's average daily revenue in matched calendar windows before and after the action day (the action day itself is excluded). Once both windows have at least 7 days with recorded sales, the recommendation card shows an **observed revenue change** alongside the original projection — for example, "+$380/mo observed" next to "+$410/mo projected."
