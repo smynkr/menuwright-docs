@@ -1,13 +1,28 @@
 ---
 title: Durable ledger
 category: current-state
-updated: 2026-10-09
+updated: 2026-12-20
 summary: Dated durable facts and their source anchors
 nav_order: 130
-sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/index.mdx", "menuwright/menu-matrix.mdx"]
+sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx"]
 ---
 
 # Durable ledger
+
+## 2026-12-20 — Match item sales to the receipt
+
+The CSV and onboarding guides use the net amount for all units of a dish.
+The example reconciles two discounted soups and one fish to the food subtotal.
+The guide distinguishes a clean template that can save on selection from
+the preview for skipped rows, overlapping periods and dated ingredient costs.
+The example and the recovery instructions are checked by `npm run test:links`.
+
+The clean import URL and the prefixed route resolve to the same page.
+Fumadocs now builds its active links from the matched route segments so
+[rewritten paths](https://nextjs.org/docs/app/api-reference/functions/use-pathname#avoid-hydration-mismatch-with-rewrites)
+keep the same adjacent links after hydration. Run `node scripts/guide-smoke.cjs`
+against a local production build with Playwright available to verify both paths,
+the link to the next page, back navigation and the FAQ.
 
 ## 2026-10-09 — MenuWright standalone guide alignment
 
