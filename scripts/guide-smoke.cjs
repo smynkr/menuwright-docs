@@ -8,6 +8,11 @@ async function check(browser, base, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error' && /hydrat|React error #41[89]|server rendered HTML/i.test(message.text())) {
+      errors.push(message.text());
+    }
+  });
   await page.route('**/*', route =>
     new URL(route.request().url()).origin === base ? route.continue() : route.abort());
   page.setDefaultTimeout(12000);
@@ -16,11 +21,18 @@ async function check(browser, base, width) {
       const response = await page.goto(base + route, { waitUntil: 'networkidle' });
       assert.equal(response.status(), 200, route);
       assert.equal(await page.evaluate(() =>
-        document.documentElement.scrollWidth <= window.innerWidth), true, route);
+        document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, route);
       const article = page.locator('article');
+      // Fumadocs renders the footer as direct links in the page's last grid.
+      // The prose and the related-guides section repeat those destinations.
+      const nextPage = href => page.locator('article > div > a[href="' + href + '"]');
+      const canonical = '/menuwright/' + route.split('/').at(-1);
+      if (width >= 1280) {
+        await page.locator('aside a[data-active="true"][href="' + canonical + '"]').first().waitFor();
+      }
       if (route.endsWith('csv-import')) {
         assert.match(await article.innerText(), /Skipped rows/);
-        const next = article.locator('a[href="/menuwright/data-import"]').last();
+        const next = nextPage('/menuwright/data-import');
         await next.click();
         await page.waitForURL('**/menuwright/data-import');
         await page.getByRole('heading', { name: 'Data import and menu items' }).first().waitFor();
@@ -29,7 +41,7 @@ async function check(browser, base, width) {
         await next.waitFor();
       }
       if (route === '/faq') {
-        await article.locator('a[href="/menuwright/changelog"]').last().waitFor();
+        await nextPage('/menuwright/changelog').waitFor();
       }
       assert.deepEqual(errors, [], route);
     }
@@ -46,7 +58,7 @@ async function main() {
       ? { channel: process.env.CHROME_CHANNEL } : {});
     try {
       for (const width of [320, 390, 768, 1280]) {
-        await check(browser, 'http://127.0.0.1:' + port, width);
+        await check(browser, new URL('http://127.0.0.1:' + port).origin, width);
         console.log(engine.name(), width, 'passed');
       }
     } finally {

@@ -87,6 +87,6 @@
     "pipeline/docs-agent.yml": "764320d6e87b97a6780f26f5134dd36cb86b8884fa85f65a06a60729e09e1b2c",
     "pipeline/test/regression.test.mjs": "a68b450144084ebe4d39474b8d0d1c0076c2880ee017e10301a90f28310008e7",
     "public/logo.svg": "537b5db7105ee91f429793f9ce74a6c33a008b8162671d5148dd353dd53d0f7f",
-    "scripts/guide-smoke.cjs": "88207c9e659348d3fc8942f476c6e08594dc10bdfcb3dc499fb2ffc288043379"
+    "scripts/guide-smoke.cjs": "4e698d349a039b9fdd1a9f90432fa5949168e876bb42dc7a74ba44480419136b"
   }
 }

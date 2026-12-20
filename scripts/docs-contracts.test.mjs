@@ -191,16 +191,18 @@ test("migration maps semantic generic card icons", () => {
   assert.equal(mapGenericLucideIcon("utensils"), "UtensilsCrossed");
 });
 
-test("the import guide reconciles a discounted receipt and explains the saved rows", () => {
-  const guide = fs.readFileSync(path.join(root, "menuwright", "csv-import.mdx"), "utf8");
-  const example = guide.match(/```csv\n([\s\S]+?)\n```/);
-  assert.ok(example, "give operators a complete sales file they can check against the receipt");
-  const [header, ...rows] = example[1].split("\n");
-  assert.equal(header, "item_name,date,quantity_sold,gross_revenue");
-  assert.deepEqual(rows.map(row => row.split(",").slice(2).map(Number)), [[2, 2 * 7 - 2], [1, 18]]);
-  assert.match(guide, /net sales/i);
-  assert.match(guide, /skipped/i);
-  assert.match(guide, /save immediately/i);
-  assert.match(guide, /total_food_cost/);
-  assert.doesNotMatch(guide, /all-or-nothing|bad row fails/i);
-});
+for (const folder of ["menuwright", "content/docs/menuwright"]) {
+  test(folder + " import guide reconciles a discounted receipt and explains the saved rows", () => {
+    const guide = fs.readFileSync(path.join(root, folder, "csv-import.mdx"), "utf8");
+    const example = guide.match(/```csv\n([\s\S]+?)\n```/);
+    assert.ok(example, "give operators a complete sales file they can check against the receipt");
+    const [header, ...rows] = example[1].split("\n");
+    assert.equal(header, "item_name,date,quantity_sold,gross_revenue");
+    assert.deepEqual(rows.map(row => row.split(",").slice(2).map(Number)), [[2, 2 * 7 - 2], [1, 18]]);
+    assert.match(guide, /net sales/i);
+    assert.match(guide, /skipped/i);
+    assert.match(guide, /save immediately/i);
+    assert.match(guide, /total_food_cost/);
+    assert.doesNotMatch(guide, /all-or-nothing|bad row fails/i);
+  });
+}
