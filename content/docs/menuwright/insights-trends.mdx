@@ -65,7 +65,8 @@ No pairs is a valid result: the page reports that no cannibalization was detecte
 
 The **Forecast** tab combines several views:
 
-- **Revenue Forecast** compares current weekly revenue with predicted revenue in future weeks. The chart also displays the trend's R² value.
+- **Revenue Forecast** compares current weekly revenue with predicted revenue in future weeks. Each future week repeats the average of the latest recorded weeks, up to four, at every history length — the fitted trend line stays on the chart only as a description of past sales, with its R² value. The page notes that a repeated average lags if sales keep climbing or falling.
+- **One-week comparison** — beneath the chart, MenuWright replays what the trend line, repeating the preceding week, and averaging the last four weeks would each have predicted for the most recent recorded week, and marks the method the chart uses for its projection.
 - **Day-of-Week Patterns** shows a revenue index for each day, where `1.0` is the average.
 - **Monthly Seasonality** shows the same type of revenue index by month.
 - **Item Trends** lists items with the strongest revenue changes, including direction (up, down, or flat), weekly growth percentage, and the number of data points.
