@@ -17,6 +17,8 @@ Choose **Add Item** and enter:
 
 MenuWright stores a manually entered food cost with the source `manual`. You can edit an existing item later. Saving a food-cost edit marks the value as manual, including when you replace an AI estimate with a verified cost.
 
+While editing a dish that has no cost yet — or one carrying an AI estimate — the edit row can also offer **Estimate from main ingredient**; see [Estimate missing food costs with AI](#estimate-missing-food-costs-with-ai) below.
+
 Deleting an item deactivates it rather than removing the record from the database. Inactive items no longer appear in the active menu-item list.
 
 ## Upload food costs
@@ -46,9 +48,30 @@ For sales-history files, use the [CSV and Excel import guide](/menuwright/csv-im
 
 ## Estimate missing food costs with AI
 
-The **Estimate Missing Costs** action is available on **Core and Pro**. Free accounts receive an upgrade response instead of an estimate.
+AI cost estimation is available on **Core and Pro**. Free accounts receive an upgrade response instead of an estimate.
 
-An item is eligible when it is active, has a menu price above `$0.05`, and has no food cost. Each request processes at most **100** candidate items. If more remain, the response includes `total_missing` so the dashboard can tell you to run the action again.
+Estimates from the menu alone miss by roughly 20% on a typical dish, so anything you already know helps. The estimator accepts three optional inputs: costs you have already entered for other dishes (sent automatically), an overall food cost percent beside **Estimate Missing Costs**, and one dish's main-ingredient cost from its edit row.
+
+### Estimate Missing Costs
+
+The **Estimate Missing Costs** action fills every dish that has no cost yet. An item is eligible when it is active, has a menu price above `$0.05`, and has no food cost. Each request processes at most **100** candidate items. If more remain, the response includes `total_missing` so the dashboard can tell you to run the action again.
+
+Beside the button is an optional **Overall food cost %** field. Enter a percent from 10 to 60 — typically the figure from your books — and MenuWright scales that run's estimates so the menu as a whole lands near it, weighting dishes by their recorded sales where sales history exists. The scaling is deliberately capped, and a dish whose scaled cost would fall outside the valid bounds keeps its unscaled estimate. The percent is used for the run only and is never stored.
+
+### Estimate from main ingredient
+
+While editing a dish, the edit row can offer **Estimate from main ingredient**. It appears on paid plans when the dish's saved cost is missing or came from an earlier AI estimate, and the row matches what is saved. Enter the ingredient's name and what you pay for the amount on one plate:
+
+- The ingredient cost must be below the dish's menu price.
+- The saved estimate is never lower than the ingredient cost you entered.
+- The new estimate replaces only a missing value or an earlier AI estimate. A dish you costed yourself is not offered the option, and your cost is never overwritten.
+- The ingredient name and cost are used for the run only and are never stored.
+
+### What the estimator sees
+
+Along with the dishes being estimated, the estimator receives up to **12** dishes from your restaurant whose costs you supplied, favoring dishes in the same category as the ones being estimated. AI estimates are never sent as reference facts — only costs you entered or uploaded count.
+
+### Guardrails
 
 The estimator is conservative:
 
@@ -56,7 +79,7 @@ The estimator is conservative:
 - An estimate must be at least `$0.05` and strictly below the menu price.
 - Values that fail those bounds are skipped instead of being clamped into a misleading cost.
 - The response separates `estimated` items from `skipped` items and explains why an item was skipped when the AI returned no estimate, returned an out-of-bounds value, or lost a concurrent update.
-- A manual cost entered while estimation is running wins. The database only writes an estimate while the cost is still missing and the menu price is unchanged.
+- A manual cost entered while estimation is running wins. The database only writes an estimate while the cost is still missing — or, on the main-ingredient path, still an earlier AI estimate — and the menu price is unchanged.
 
 An estimated value is labeled with source `estimate` in the menu table. Treat it as a starting point and replace it with your verified cost when you have one.
 
