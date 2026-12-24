@@ -1,13 +1,14 @@
 ---
 title: Data import and menu items
 description: Add menu items manually, upload food costs, estimate missing costs
-  with AI, or explore with built-in sample data.
+  with AI, refresh earlier estimates, or explore with built-in sample data.
 keywords:
   - data import
   - menu items
   - food cost
   - cost upload
   - AI cost estimation
+  - refresh estimates
   - sample data
 ---
 
@@ -69,6 +70,18 @@ The estimator is conservative:
 
 An estimated value is labeled with source `estimate` in the menu table. Treat it as a starting point and replace it with your verified cost when you have one.
 
+## Refresh earlier estimates with AI
+
+Alongside **Estimate Missing Costs**, Data Management shows a **Refresh Estimates** action on **Core and Pro** once there are AI estimates to refresh. A refresh re-runs the AI on costs it estimated earlier — not on missing costs — using the real dish costs you have entered since, and your overall food cost percent when one is typed. Free accounts receive the upgrade response instead of a refresh.
+
+A refresh leaves these values alone:
+
+- **Costs you entered or uploaded.** Your own costs keep their values, including older costs recorded before MenuWright tracked where a cost came from.
+- **Estimates made from a main ingredient's cost.** Those are usually closer already, so they are left out of the refresh count and the run.
+- **Missing costs.** Use **Estimate Missing Costs** for those.
+
+Like a first estimate, a refresh covers at most **100** dishes per request; the page sends larger menus in groups and matches your percent to each group. A cost you save while the refresh is running wins, and the item is reported as skipped. A refreshed value stays labeled `estimate`, so treat it the same way: replace it with your verified cost when you have one.
+
 ## Explore with sample data
 
 During onboarding, choose **Try it instantly with sample data** to populate an empty restaurant with a realistic Italian-American menu. The sample-data endpoint:
@@ -93,7 +106,7 @@ Sample data is intended to let you reach a real analysis without preparing a fil
   <Step>
     ### Fill in real costs
 
-    Use verified food costs where possible. Use AI estimates only for missing values and review the items marked `estimate`.
+    Use verified food costs where possible. Use AI estimates only for missing values, review the items marked `estimate`, and refresh earlier estimates from the same page once more real costs are on file.
   </Step>
 
   <Step>
