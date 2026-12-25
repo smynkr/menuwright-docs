@@ -50,6 +50,8 @@ The **Estimate Missing Costs** action is available on **Core and Pro**. Free acc
 
 An item is eligible when it is active, has a menu price above `$0.05`, and has no food cost. Each request processes at most **100** candidate items. If more remain, the response includes `total_missing` so the dashboard can tell you to run the action again.
 
+Your own costs calibrate the run. Once **three or more** dishes have real costs on file, each AI estimate is blended with the cost level those dishes set — their typical share of menu price — and the overall food cost percent, when you enter one, is applied at half strength because your real costs have already set the level. With fewer than three real costs, estimates work exactly as before.
+
 The estimator is conservative:
 
 - Items with the same normalized name **and** the same menu price share one estimate. Different prices are treated as different items.
@@ -59,6 +61,10 @@ The estimator is conservative:
 - A manual cost entered while estimation is running wins. The database only writes an estimate while the cost is still missing and the menu price is unchanged.
 
 An estimated value is labeled with source `estimate` in the menu table. Treat it as a starting point and replace it with your verified cost when you have one.
+
+<Tip>
+  Enter the costs you already know before estimating. Three real dish costs are enough to calibrate a run, and each additional real cost keeps improving the estimates for the remaining dishes.
+</Tip>
 
 ## Explore with sample data
 
@@ -79,7 +85,7 @@ Sample data is intended to let you reach a real analysis without preparing a fil
     Add items manually, upload food costs for existing items, or load the sample restaurant during onboarding.
   </Step>
   <Step title="Fill in real costs">
-    Use verified food costs where possible. Use AI estimates only for missing values and review the items marked `estimate`.
+    Use verified food costs where possible — three or more real costs on file let a run calibrate the AI estimates for the remaining dishes. Use AI estimates only for missing values and review the items marked `estimate`.
   </Step>
   <Step title="Run an analysis">
     Once the menu and sales data are available, run an analysis to classify items and produce recommendations.
