@@ -6,7 +6,7 @@ description: Sign up, bring your menu and sales data, and run your first menu
 
 import { FileText, Plug, Settings, Target } from 'lucide-react';
 
-MenuWright classifies every menu item by profitability and popularity, then turns the result into prioritized recommendations — reprice, promote, bundle, or cut — with an estimated monthly contribution change where your sales and costs support one. In this guide you'll sign up, load data, and run your first analysis.
+MenuWright classifies every menu item by popularity and profitability, using revenue share where a food cost is missing, then turns the result into prioritized recommendations — reprice, promote, bundle, or cut — with an estimated monthly contribution change where your sales and costs support one. In this guide you'll sign up, load data, and run your first analysis.
 
 ## Prerequisites
 
@@ -31,7 +31,7 @@ The onboarding wizard offers three paths:
 | **Upload a sales report**             | Choose the columns for **Item name**, **Number sold** and **Sales total** (net dish sales after discounts, before tax and tips). Choose a **Date** column, or enter the days the file covers. See the [CSV import guide](/menuwright/csv-import). |
 | **Try it instantly with sample data** | Load a realistic demo restaurant instantly — useful for exploring the workflow before connecting real data.                                                                                                                                       |
 
-You can upload more sales later in **Menu & Sales**. When your own data arrives, use **Remove sample menu** there, or leave **Remove the sample menu first** ticked when you upload your sales. This also deletes your edits to the sample dishes, their sales, and analyses that include them, and it cannot be undone.
+You can upload more sales later in **Menu & Sales**. When your own data arrives, use **Remove sample menu** there, or leave **Remove the sample menu first** ticked when you upload your sales. This also deletes your edits to the sample dishes, their sample sales, and analyses that include them, and it cannot be undone. Dishes with your own sales stay.
 
 ## 3. Review your menu items
 
@@ -78,7 +78,7 @@ Accepting records your decision. To track results, open the accepted card, choos
 
 <ProcessFlow
   accent="#5D3EFB"
-  caption="From sign-up to actionable menu engineering: load sales data, classify every item on the popularity × profitability matrix, and act on prioritized recommendations. Square is currently a sandbox preview."
+  caption="From sign-up to actionable menu engineering: load sales data, classify every item on the menu matrix (popularity × profitability, or revenue share where a food cost is missing), and act on prioritized recommendations. Square is currently a sandbox preview."
   steps={[
   { title: "Create your account", description: "Register and enter the onboarding wizard." },
   { title: "Bring your data", description: "Upload a CSV or Excel sales report, or load sample data." },
