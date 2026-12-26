@@ -1,13 +1,29 @@
 ---
 title: Durable ledger
 category: current-state
-updated: 2026-12-20
+updated: 2026-12-25
 summary: Dated durable facts and their source anchors
 nav_order: 130
-sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx"]
+sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json"]
 ---
 
 # Durable ledger
+
+## 2026-12-25 — Weekly changelog entries rewritten for customers
+
+- Every weekly entry was regenerated without pull-request links, PR numbers or
+  ticket IDs, and without work that changed no product code. Links pointed to the
+  private app repository and returned 404 to readers.
+- Entries use cleaned merged-PR titles; iPhone-app-only work is left out until that app has a public release.
+- `pipeline/recap.mjs` now fills any of the last four completed weeks that has no
+  entry. Rules and commands: `pipeline/README.md`.
+
+Re-establish with:
+
+```bash
+npm run test:weekly-recap
+node pipeline/recap.mjs --repo smynkr/MenuMakeover --dry-run
+```
 
 ## 2026-12-20 — Match item sales to the receipt
 

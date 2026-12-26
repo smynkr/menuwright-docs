@@ -1,8 +1,8 @@
 # recap — generate a changelog entry from smynkr/MenuMakeover's REAL merged-PR record.
 #
-# Runs weekly (Sunday 03:00 UTC) and on demand. Collects merged PRs from the
-# app repository, filters noise, and prepends a dated entry to
-# <canonical>/changelog.mdx + migration mirror. Deterministic — no LLM, no fabrication risk.
+# Runs weekly (Sunday 03:00 UTC, Saturday evening Pacific) and on demand. With no
+# dates it writes the last completed Sunday-Saturday week, plus any of the three
+# weeks before it that has no entry. Deterministic, no LLM. See pipeline/README.md.
 #
 # Requires: DOCS_AGENT_PAT secret with read access to the app repo and
 # write access to this docs repo.
@@ -15,15 +15,15 @@ on:
   workflow_dispatch:
     inputs:
       since:
-        description: "Window start YYYY-MM-DD (default: 7 days before until)"
+        description: "Window start YYYY-MM-DD (default: 6 days before until)"
         required: false
         type: string
       until:
-        description: "Window end YYYY-MM-DD (default: yesterday)"
+        description: "Window end YYYY-MM-DD (leave both dates empty for the last full week)"
         required: false
         type: string
       force:
-        description: "Regenerate even if an entry for this window exists"
+        description: "Rewrite the entry in place if one exists"
         required: false
         type: boolean
         default: false
@@ -84,6 +84,8 @@ jobs:
 
       - name: Commit and push if changed
         if: env.RECAP_ENABLED == 'true'
+        env:
+          RECAP_REPO: ${{ vars.RECAP_REPO }}
         run: |
           if git diff --quiet && git diff --cached --quiet; then
             echo "No changelog changes — nothing to commit."
