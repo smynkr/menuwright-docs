@@ -214,7 +214,8 @@ export function parseReviewedChangelog(source) {
   const string = `"(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'`;
   const gap = "(?:\\s|//[^\\n]*|/\\*[\\s\\S]*?\\*/)*";
   const item = new RegExp(`${gap}\\{((?:${gap}\\w+:\\s*(?:${string})\\s*,?)+)${gap}\\},?${gap}`, "y");
-  const field = new RegExp(`(\\w+):\\s*(${string})`, "g");
+  // Comments are matched first, so a commented-out field is never read as one.
+  const field = new RegExp(`//[^\\n]*|/\\*[\\s\\S]*?\\*/|(\\w+):\\s*(${string})`, "g");
   const decode = (raw) => JSON.parse(raw[0] === '"' ? raw
     : `"${raw.slice(1, -1).replace(/\\.|"/g, (c) => (c === "\\'" ? "'" : c === '"' ? '\\"' : c))}"`);
   const entries = [];
@@ -222,7 +223,7 @@ export function parseReviewedChangelog(source) {
     item.lastIndex = at;
     const match = item.exec(array[1]);
     if (!match) throw new Error(`reviewed changelog did not parse cleanly after ${entries.length} entries`);
-    const entry = Object.fromEntries([...match[1].matchAll(field)].map(([, key, raw]) => [key, decode(raw)]));
+    const entry = Object.fromEntries([...match[1].matchAll(field)].filter(([, key]) => key).map(([, key, raw]) => [key, decode(raw)]));
     if (!entry.slug || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date || "") || !entry.change || !entry.surface)
       throw new Error(`reviewed changelog did not parse cleanly: entry ${entries.length + 1} is incomplete`);
     entries.push(entry);
@@ -231,14 +232,21 @@ export function parseReviewedChangelog(source) {
   return entries;
 }
 
+/** Reviewed entries for the window, newest first, or null if the reviewed changelog has none. */
+export function reviewedFor(entries, since, until, omit = OMIT) {
+  const inWindow = entries.filter((e) => e.date >= since && e.date <= until);
+  if (inWindow.length === 0) return null;
+  return inWindow.filter((e) => !omit[e.slug]).sort((a, b) => b.date.localeCompare(a.date));
+}
+
 function collectReviewed(repo, since, until) {
-  if (!PRODUCT.reviewedChangelog || since < PRODUCT.reviewedChangelog.since) return [];
+  if (!PRODUCT.reviewedChangelog || since < PRODUCT.reviewedChangelog.since) return null;
   const res = run("gh", [
     "api", `repos/${repo}/contents/${PRODUCT.reviewedChangelog.path}`, "-H", "Accept: application/vnd.github.raw+json",
   ]);
   let entries;
   try { entries = parseReviewedChangelog(res.stdout); } catch (err) { fail(err.message); }
-  return entries.filter((e) => e.date >= since && e.date <= until && !OMIT[e.slug]);
+  return reviewedFor(entries, since, until);
 }
 
 // ---------------------------------------------------------------------------
@@ -313,7 +321,7 @@ export function cleanTitle(title) {
 }
 /** What in an entry must never be published here, or null. */
 export function privateReference(entry) {
-  return new RegExp(`${TICKETS}|github\\.com/smynkr/[^\\s)]*`, "i").exec(entry)?.[0] ?? null;
+  return new RegExp(`${TICKETS}|\\bPR ?#\\d+|github\\.com/(?:smynkr/[^\\s)]*|[^\\s)]+/pull/\\d+)`, "i").exec(entry)?.[0] ?? null;
 }
 function escapeMdx(s) {
   return String(s).replace(/[<>{}]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "{": "&lbrace;", "}": "&rbrace;" }[c]));
@@ -329,13 +337,14 @@ const SECTION_ORDER = ["features", "updates", "fixes"];
 
 export function renderEntry(label, { reviewed, kept }) {
   const lines = [`## ${label}`, ""];
-  if (reviewed.length > 0) {
+  const shown = reviewed ?? kept;
+  if (shown.length === 0) {
+    lines.push("No customer-facing changes.", "");
+  } else if (reviewed) {
     if (reviewed.length > 1) lines.push("Newest first. A later change can replace an earlier one.", "");
     const oneLine = (s) => escapeMdx(s.replace(/\s+/g, " ").trim());
     for (const e of reviewed) lines.push(`- **${oneLine(e.surface)}:** ${oneLine(e.change)}`);
     lines.push("");
-  } else if (kept.length === 0) {
-    lines.push("No customer-facing changes.", "");
   } else {
     for (const section of SECTION_ORDER) {
       const rows = kept.filter((pr) => categorize(pr.title) === section);
@@ -395,8 +404,8 @@ function buildEntry(repo, { since, until }) {
   const { kept, dropped } = filterPRs(collectMergedPRs(repo, since, until));
   const reviewed = collectReviewed(repo, since, until);
   log(`${label} (${since} → ${until}): ${kept.length + dropped.length} merged PR(s)`);
-  if (reviewed.length > 0) log(`  using ${reviewed.length} reviewed changelog entr${reviewed.length === 1 ? "y" : "ies"}, not PR titles`);
-  for (const pr of kept) log(auditLine(reviewed.length > 0 ? "not used, reviewed text instead" : "kept", pr));
+  if (reviewed) log(`  using ${reviewed.length} reviewed changelog entr${reviewed.length === 1 ? "y" : "ies"}, not PR titles`);
+  for (const pr of kept) log(auditLine(reviewed ? "not used, reviewed text instead" : "kept", pr));
   for (const pr of dropped) log(auditLine("left out", pr));
   const entry = renderEntry(label, { reviewed, kept });
   if (privateReference(entry)) fail(`the entry for ${label} still has a ticket ID or private link; fix the source or add it to recap-omit.json`);
@@ -418,7 +427,8 @@ function main() {
     todo = [w].filter(() => opts.force || !hasEntry(content, windowLabel(w.since, w.until)));
   } else {
     const weeks = recentWeeks(today, CATCH_UP_WEEKS);
-    todo = weeks.filter((w, i) => (opts.force && i === weeks.length - 1) || !coveringEntry(content, w));
+    todo = weeks.filter((w, i) => 
+      (opts.force && i === weeks.length - 1 && hasEntry(content, windowLabel(w.since, w.until))) || !coveringEntry(content, w));
   }
 
   log(`repo: ${opts.repo}`);

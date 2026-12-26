@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   PRODUCT, auditLine, cleanTitle, coveringEntry, filterPRs, hasEntry, headingRange, parseReviewedChangelog,
-  privateReference, recentWeeks, renderEntry, upsertEntry, windowLabel, windowProblem,
+  privateReference, recentWeeks, renderEntry, reviewedFor, upsertEntry, windowLabel, windowProblem,
 } from "../recap.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -74,14 +74,14 @@ test("run logs on GitHub show PR numbers and reasons, never private titles", () 
 });
 
 test("entries carry no links or PR numbers and escape MDX", () => {
-  const entry = renderEntry("December 13–19, 2026", { reviewed: [], kept: [pr(`feat: show <b> & {x} (${T}-1)`), pr("Fix the header"), pr("Add a chart")] });
+  const entry = renderEntry("December 13–19, 2026", { reviewed: null, kept: [pr(`feat: show <b> & {x} (${T}-1)`), pr("Fix the header"), pr("Add a chart")] });
   assert.equal(entry, [
     "## December 13–19, 2026", "",
     "### New features", "", "- Show &lt;b&gt; & &lbrace;x&rbrace;", "",
     "### Updates", "", "- Add a chart", "",
     "### Fixes", "", "- Fix the header", "",
   ].join("\n"));
-  assert.match(renderEntry("X", { reviewed: [], kept: [] }), /No customer-facing changes\./);
+  assert.match(renderEntry("X", { reviewed: null, kept: [] }), /No customer-facing changes\./);
 });
 
 test("reviewed entries replace PR titles", () => {
@@ -92,9 +92,20 @@ test("reviewed entries replace PR titles", () => {
   assert.equal(two, "## X\n\nNewest first. A later change can replace an earlier one.\n\n- **Maps:** New. ## Not a heading\n- **Maps:** Old.\n");
 });
 
+test("a reviewed week stays reviewed, newest first, even when its only entry is omitted", () => {
+  const entries = [{ slug: "old", date: "2026-12-14" }, { slug: "new", date: "2026-12-18" }, { slug: "other", date: "2026-12-21" }];
+  const slugs = (omit) => reviewedFor(entries, "2026-12-13", "2026-12-19", omit)?.map((e) => e.slug);
+  assert.deepEqual(slugs({}), ["new", "old"]);
+  assert.deepEqual(slugs({ old: "internal", new: "internal" }), []);
+  assert.equal(reviewedFor(entries, "2026-11-01", "2026-11-07", {}), null);
+  assert.equal(renderEntry("X", { reviewed: [], kept: [pr("Add a chart")] }), "## X\n\nNo customer-facing changes.\n");
+});
+
 test("ticket IDs and private links are caught whatever the source", () => {
   assert.equal(privateReference(`- **Maps:** Faster (${T}-12).`), `${T}-12`);
   assert.equal(privateReference("- See https://github.com/smynkr/app/pull/9)."), "github.com/smynkr/app/pull/9");
+  assert.equal(privateReference("- Fixed in PR #390."), "PR #390");
+  assert.equal(privateReference("- https://github.com/other/app/pull/9"), "github.com/other/app/pull/9");
   assert.equal(privateReference("- Channel 16, GSM-7, #4 on the chart"), null);
 });
 
@@ -107,6 +118,8 @@ test("the reviewed changelog parser is exact or fails", () => {
   ]);
   const single = field({ ...good, change: `'Says \\"hi\\" and "bye"'` });
   assert.equal(parseReviewedChangelog(wrap(single))[0].change, 'Says "hi" and "bye"');
+  const commented = wrap(field(good).replace("    change:", '    // date: "2020-01-01",\n    change:'));
+  assert.equal(parseReviewedChangelog(commented)[0].date, "2026-12-14");
   const draft = `  /*\n${field({ ...good, slug: '"draft"' })}\n  */`;
   assert.deepEqual(parseReviewedChangelog(wrap("  // newest first", field(good), draft, field(good))).map((e) => e.slug), ["a", "a"]);
   assert.throws(() => parseReviewedChangelog("export const OTHER = [];"), /no CHANGELOG_ENTRIES/);
