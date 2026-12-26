@@ -15,40 +15,43 @@ Connecting Square is the fastest way to bring a real menu and sales history into
 |---|---|
 | **Catalog sync** | Menu items, categories, variations, and prices, mapped into MenuWright's item model |
 | **Sales sync** | Itemized order history, aggregated into daily sales records for the analysis window |
-| **Initial sync** | On first connection: full catalog plus ~90 days of orders, followed by an analysis trigger |
+| **Initial sync** | On first connection: full catalog plus ~90 days of orders. You run the analysis afterward |
 | **Ongoing sync** | Daily background sync keeps catalog and sales current |
 
 ## The connection flow
 
-1. From onboarding or **Settings → Data**, choose **Connect Square**.
+1. During onboarding, on the **Connect Data** step, choose the **Square** card. Later, start from **Integrations** in **Settings** or **POS Integration** in **Menu & Sales**. Only the restaurant owner can connect Square.
 2. MenuWright redirects you to Square's authorization page.
-3. You authorize read access to the seller's catalog and order history.
+3. You authorize read access to your Square merchant profile, catalog, orders and payments.
 4. Square redirects back; MenuWright exchanges the code and stores the tokens.
-5. The initial sync starts in the background — the onboarding review step polls for the arriving items.
+5. The initial sync starts in the background, and the onboarding review step waits for the items to arrive.
+
+Once connected, **POS Integration** in **Menu & Sales** shows **Square Connected** and a **Sync Now** button for an extra sync at any time.
 
 The exchange runs under your signed-in session, so connected tokens always bind to **your** restaurant — never to whoever initiated the authorization URL. The OAuth state is a signed, short-lived token bound to your tenant, and a mismatched state is rejected.
 
 ## How tokens are handled
 
 - Tokens are **encrypted at rest** (Fernet) before they touch the database.
-- Square access tokens expire after 24 hours. When a sync detects an expired token, MenuWright automatically refreshes it using the stored refresh token — Square rotates the refresh token on every use, so the new token pair is re-encrypted and persisted.
-- If the refresh token itself has expired or been revoked (refresh tokens last 30 days), the connection enters a **needs reconnect** state. The Data and Settings pages show a "Reconnect Square" prompt instead of a silently dead "Connected" indicator, and syncs pause until you reconnect.
-- Disconnecting from **Settings → Data** revokes the OAuth grant on Square's side and clears the stored credentials. The revoke is idempotent, so disconnecting an already-expired connection is safe.
+- Square access expires from time to time. When a sync finds it has expired, MenuWright renews it automatically.
+- If Square says the connection can no longer be renewed, **Menu & Sales** shows **Square connection needs attention** and **Settings** shows **Reconnect needed**. Your sales stop updating from Square until the owner chooses **Reconnect Square** in **Menu & Sales** or **Reconnect** in **Settings**. You can upload a sales report in the meantime.
+- MenuWright does not have a disconnect button today. To disconnect Square, email [support@menuwright.com](mailto:support@menuwright.com).
 
 ## The sync contract
 
 | Item | Detail |
 |---|---|
 | **Menu items** | Fetched from the Square Catalog API, including categories (resolved via the catalog's category objects) |
-| **Sales** | Fetched from the Square Orders API and normalized into daily `SalesRecord` rows |
-| **Schedule** | Daily sync via Celery beat at 04:00 UTC |
-| **Sync history** | Every import is logged with source, records imported, and status |
+| **Item sizes and variations** | Each Square variation with a set price becomes its own menu item. New variations without a set price, such as variable pricing, are not added, and their sales are left out. A variation deleted in Square is marked **(Discontinued)** and leaves the active menu |
+| **Sales** | Completed orders, totaled per item for each day in your restaurant's time zone (set in **Settings**) |
+| **Schedule** | Once a day at 04:00 UTC. The first successful sync covers about 90 days of orders; later syncs re-read the last 7 days |
+| **Refunds** | Sales count what was ordered. Itemized refunds do not reduce quantity or revenue, so totals can differ from Square's net figures |
 
 ## Limitations
 
 - **Sandbox-only today.** Production Square app review is the long pole for real restaurants; the OAuth flow itself is implemented and tested against sandbox.
 - **Read-only.** MenuWright syncs catalog and sales aggregates; it never modifies your Square data.
-- **One location model.** The adapter is built for a single merchant's catalog and orders today.
+- **Locations are combined.** Sales from all locations in the connected Square account are added together.
 
 ## Related
 

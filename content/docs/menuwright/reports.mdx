@@ -30,7 +30,7 @@ The weekly task renders an HTML email with:
 - Average contribution margin.
 - The number of menu items in the analysis.
 - Top recommendations for the week, including projected monthly impact when a recommendation has one.
-- A link back to the full dashboard.
+- A **View Full Dashboard** link.
 
 The digest template shows up to three recommendations. Free accounts receive only the single highest-impact preview recommendation; the rest stay locked behind the paid-plan upgrade note.
 
@@ -39,28 +39,33 @@ The digest template shows up to three recommendations. Free accounts receive onl
 The monthly task renders a PDF and attaches it to an email. The report contains:
 
 - An executive summary with total revenue, average contribution margin, and the number of analyzed items.
-- An item breakdown with each item's name, classification, price, food cost, contribution margin, menu mix percentage, and quantity sold.
+- An item breakdown with each item's name, group, list price, average price paid, food cost, margin, unit mix, and quantity sold.
 - Recommendations with their type, summary, and projected monthly impact when available.
 - A locked-recommendation count and upgrade link for Free accounts.
+- Blank lines to note one change to try at your next menu meeting.
+
+Your PNG or JPEG logo from [Settings](/menuwright/account-branding) appears at the top. SVG logos are not included. If an item has no food cost, its cost and margin show a dash and it is left out of the average margin.
 
 The PDF is generated as a real PDF. If the PDF renderer is unavailable, generation fails rather than sending HTML labeled as a `.pdf` file.
 
 ## Who receives reports
 
-The current delivery task sends both formats to the first active user with the **owner** role for the restaurant. The report footer identifies the message as owner delivery. Team members do not receive a separate copy through this task.
+The current delivery task sends both formats to the first active user with the **owner** role for the restaurant. The weekly digest footer says you are receiving it as an owner. Team members do not receive a separate copy through this task.
 
-The configured report sender is `reports@menuwright.com` in the current backend defaults. Delivery failures are reported by the email service; they do not count as a successful report send.
+Reports come from `reports@menuwright.com`. Replies go to [support@menuwright.com](mailto:support@menuwright.com).
 
 ## Schedule and timezone behavior
 
-Report dispatchers run hourly and evaluate each restaurant in its configured timezone:
+MenuWright checks every hour and uses each restaurant's time zone:
 
-| Report        | Local send window                                                      | Duplicate protection                                                       |
-| ------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Weekly digest | The restaurant's local **8 AM** hour                                   | A successful dispatch is not repeated until at least 7 days have elapsed.  |
-| Monthly PDF   | The restaurant's local **8 AM** hour on the **first day of the month** | A successful dispatch is not repeated until at least 27 days have elapsed. |
+| Report        | Local send time                                 | How often                   |
+| ------------- | ----------------------------------------------- | --------------------------- |
+| Weekly digest | From **8 AM**                                   | About once every seven days |
+| Monthly PDF   | From **8 AM** on the **first day of the month** | Once a month                |
 
-The dispatcher claims a send before enqueueing the delivery task. If email delivery fails, the task clears that report's marker so a later hourly tick can retry. A generation failure currently leaves the claim in place; generation-failure retry behavior is a known limitation under review. A restaurant without a completed analysis or owner email is skipped and remains eligible for a later attempt.
+If a report cannot be built or sent, MenuWright tries again each hour until noon local time. After that, the weekly digest is tried again the next morning, and the monthly PDF waits until the next month. A restaurant without a completed analysis or owner email is skipped.
+
+The owner can change the time zone under **Restaurant Profile** in [Settings](/menuwright/account-branding). New accounts start with the time zone of the device used to sign up; older accounts stay on Eastern time until changed. The date on the monthly PDF uses the same zone.
 
 ## Plan behavior
 
@@ -72,11 +77,13 @@ Delivery and recommendation access are separate concerns:
 | Monthly PDF                      | Sent with preview content                                         | Sent with full content  | Sent with full content  |
 | Recommendation set in the report | One highest-impact preview; remaining recommendations stay locked | Full recommendation set | Full recommendation set |
 
-The report payload treats any plan that is not explicitly paid as Free for recommendation locking. That keeps report content aligned with the in-app recommendation preview instead of leaking the withheld set through email.
+A restaurant in a complimentary Core period gets the full Core content. Otherwise, any plan that is not paid is treated as Free. That keeps report content aligned with the in-app recommendation preview instead of leaking the withheld set through email.
 
 ## Delivery preferences
 
 The current report tasks use the restaurant's configured timezone and the owner email automatically. There is no separate report-recipient or frequency selector in this flow: weekly and monthly delivery are independent recurring tasks, and the latest completed analysis is selected automatically for each send.
+
+Reports are not marketing email. Your **Marketing emails** choice in Settings does not start or stop them.
 
 To view the underlying analysis and the complete recommendation experience available on your plan, use the dashboard link in the digest or open the [Menu matrix](/menuwright/menu-matrix) page.
 

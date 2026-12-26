@@ -1,77 +1,110 @@
 ---
-title: "Menu Scan and redesign"
-description: "Upload a menu photo, review the extracted structure, and generate a matrix-informed layout redesign."
-keywords: ["menu scan", "menu photo", "redesign", "prominence", "layout", "menu image"]
+title: "Menu Design"
+description: "Upload a menu photo or PDF page, check what was read, choose which layout edits to apply, and preview or download a redesigned menu."
+keywords: ["menu design", "menu scan", "menu photo", "pdf", "redesign", "menu style", "prominence", "layout", "menu prices"]
 ---
 
-Menu Scan turns a photo of a printed menu into structured sections and items. You can then compare the scanned layout with a MenuWright matrix analysis and preview or download a redesigned menu.
+Menu Design (formerly Menu Scan) turns a photo of a printed menu, or one page of a PDF, into sections and items. You can then compare the layout with a MenuWright matrix analysis, choose which suggested edits to apply, and preview or download a redesigned menu.
 
 <Callout>
-  Menu Scan is a separate flow from a sales import. It reads the menu's visible structure and layout; it does not create sales history or replace a menu analysis.
+  Menu Design is a separate flow from a sales import. It reads the menu's visible structure and layout; it does not create sales history or replace a menu analysis.
 </Callout>
 
 ## The flow
 
-### 1. Upload a menu photo
+### 1. Upload a menu photo or PDF
 
-Open **Menu Scan** in the dashboard and upload one menu image. The upload accepts:
+Open **Menu Design** in the dashboard and upload one file. The upload accepts:
 
 - PNG
 - JPEG
 - WebP
+- PDF (one page at a time)
 
-The image must be under **8 MB**. MenuWright checks the declared content type against the actual image format and rejects corrupt, unreadable, or mismatched files before sending them to the vision service. Use a sharp photo or scan with the full menu in frame.
+A photo is scanned as soon as you choose it. The limit is **8 MB**, and a larger PNG, JPEG, or WebP photo is shrunk for you before upload.
 
-A failed scan returns an error instead of a partial menu. Nothing is persisted and no billing usage is claimed when the scan fails.
+A PDF must be under **24 MB**. Enter the page number in **PDF page** and select **Scan this page**. Only that page is uploaded, as an image. Photos and PDF pages are read by a third-party AI provider; see the [privacy policy](https://menuwright.com/privacy).
 
-### 2. Review the extracted menu
+One page per photo reads best. A wide shot of several pages or boards can miss items or mix up prices. While the scan runs, the page shows **Reading your menu. This usually takes under 30 seconds.**
 
-After a successful scan, the page reports the restaurant name, number of extracted items, and number of sections. The extracted-menu view then shows:
+A failed scan shows an error instead of a partial menu, and the message says what went wrong. Nothing is saved and no billing usage is claimed.
 
-- Each section name.
+### 2. Check the extracted menu
+
+After a successful scan, the page reports the number of items and sections, plus the restaurant name if the photo shows one. **Extracted menu** then shows:
+
+- Each section name. A section with no printed heading is listed without one.
 - Each item name.
-- The extracted price, when one is present.
-- A visual prominence score from `0` to `100`, when scoring data is available.
+- The price, or **No price read**.
+- A visual prominence score from `0` to `100`. It measures how much an item stands out on the page, not how accurately it was read.
 
-The scan is returned with an integrity token. Keep the extracted result in the flow so the recommendation and redesign requests can verify that it was issued for the active restaurant and was not modified.
+When a dish has several labelled prices, such as sizes or portions, Menu Design aims to list each as its own item.
+
+Check every size, option, and price against your current menu before comparing or printing. Photos can be misread. To try new prices within one section, open **Compare prices in a section**. It works in US dollars, and your edits stay in that comparison only.
 
 ### 3. Choose a matrix analysis
 
-The redesign plan needs an analysis because it compares the scanned layout with the item's matrix classification. Menu Scan loads the restaurant's analyses and selects the latest completed analysis by default; if none is completed, it uses the first available analysis.
+The redesign plan needs an analysis, because it compares the layout with each item's matrix classification. Menu Design selects your latest completed analysis. Use **Matrix analysis to plan against** to pick a different one.
 
-Use the **Matrix analysis to plan against** selector to choose a different analysis. If the restaurant has no analysis yet, the selector says **No analysis yet** and the plan cannot be built until you run one.
+If you have no analysis yet, the selector says **No analysis yet**. Run one before you build a plan, preview, or download.
 
 ### 4. Review what will change
 
-Select **Show what will change** to request placement recommendations. The server:
+Select **Show what will change** to build the plan. It shows **Matched X of Y items on this menu to your sales data**, and each extracted item gets a label:
 
-1. Verifies the scan token for the active restaurant.
-2. Loads the selected analysis's matrix classifications with tenant scoping.
-3. Recomputes prominence from the scan's layout signals.
-4. Builds recommendations for meaningful layout gaps.
+- **Star**, **Hidden Gem**, **Crowd Pleaser**, or **Leftover**: the item's matrix classification.
+- **No sales data**: no sales item was matched to it.
+- **Listed twice**: the name appears more than once on the menu, so it gets no advice.
 
-Each recommendation shows the menu item, a short summary, and supporting detail. Recommendations are saved as placement recommendations for the selected analysis so they can appear with the existing recommendation and digest surfaces. If the layout already matches the matrix, the page says that there is nothing to change.
+Advice is for Hidden Gems that are hard to spot and Leftovers that stand out. It can suggest moving an item (Hidden Gems to the top of their section, Leftovers toward the middle), changing its font size, or changing its box, highlight, or photo.
 
-### 5. Preview or download the redesign
+Each edit has a checkbox and starts checked. Uncheck any edit you don't want. Placement is a nudge, not a forecast, so compare the items' orders in your next analysis.
 
-When a scan and analysis are selected, choose one of the output actions:
+Plan suggestions are also saved with your recommendations, so they can appear on **Opportunities** and in digests.
 
-- **Preview redesigned menu** opens an HTML preview in a new tab.
+#### Match the dishes that were not found
+
+Names match on their own when they differ only in capitals, spacing, accents, punctuation, or "&" versus "and", as long as only one dish fits. A name used twice in your sales data is never matched.
+
+Other dishes are listed under **Not found in your sales data**. Where there are unused sales items to choose from, pick the right one from the list beside a dish, then select **Update plan**. The **Use suggestions** button (it shows how many) fills in likely matches for you to check; nothing is applied until you update the plan. **Undo my matches** (it also shows the count) removes them. Matches are not remembered for your next scan.
+
+### 5. Design and print
+
+Under **Design & print**, choose a **Menu style**:
+
+- **Original structure**: a layout proof that keeps your sections and columns. It includes a "Redesigned menu" subtitle and a MenuWright footer.
+- **Trattoria**, **Bistro**, **Modern**, **Steakhouse**, **Café**, or **Cantina**: a guest menu with section headings, dish names, and prices. These leave out photo slots, so a suggested photo does not show.
+
+Then choose an action:
+
+- **Compare layouts** shows your original page beside the selected design.
+- **Preview redesigned menu** opens it in a new tab.
 - **Download PDF** downloads `redesigned-menu.pdf`.
 
-The redesign applies the plan to a copy of the scanned menu sections and renders the result while preserving the scanned layout skeleton. The redesign request is stateless: it does not persist a new scan or claim billing usage.
+Your checked edits and your dish matches are applied. If you have not built the plan, all suggested edits apply.
 
-If PDF rendering is unavailable, MenuWright returns an honest error and does not send HTML with a `.pdf` extension. Use the HTML preview while the PDF renderer is unavailable.
+The redesigned menu does not include dish descriptions. Prices are printed with a `$` sign and two decimals. If the photo showed no restaurant name, the title is **Menu**. Proofread it before printing.
+
+### 6. Or compare a competitor's prices
+
+Scan a competitor's menu, then select **Compare against my prices** to set its posted prices beside your active menu items. You confirm which dishes are the same serving before the price gaps are shown. This check is included on Core and Pro.
 
 ## Troubleshooting
 
 | Symptom | What to do |
 |---|---|
-| The scan is rejected | Confirm the file is PNG, JPEG, or WebP, is under 8 MB, and is a readable image whose bytes match its declared type. |
-| The scan succeeds but no plan is available | Run a menu analysis, then select it in the plan section. |
-| The plan shows no changes | The scanned layout already matches the available matrix guidance, or the scan item could not be matched unambiguously to the selected analysis. |
-| The HTML preview does not open | Allow popups for the MenuWright site and try the preview again. |
-| PDF generation fails | Use the HTML preview; the PDF renderer may be temporarily unavailable. |
+| The file is rejected | Use a readable PNG, JPEG, or WebP photo, or a PDF under 24 MB. A large photo that still cannot be brought under 8 MB is also rejected. |
+| The PDF page is rejected | Enter a page number that exists in the PDF, or export the page as a JPEG. |
+| **Menu reading isn't available right now** | The problem is on MenuWright's side, not your photo. Try again in a few minutes. |
+| **This menu is too long to read from one photo** | Photograph and scan one page or section at a time. |
+| **We couldn't find any menu items in this photo** | Upload a menu page that lists dishes. |
+| **The menu could not be read** | Retake the photo so it is sharp, with the full menu in frame. |
+| **We read this photo but couldn't turn it into a menu** | Try again. If it happens twice, photograph one page at a time. |
+| The plan cannot be built | Run a menu analysis, then select it in the plan section. |
+| The plan shows no changes | Read the message. Either no items matched your sales data, or the matched items have no changes to suggest. Match any dishes listed as not found. |
+| **Menu plan changed. Build the plan again.** | Select **Show what will change** again, then preview or download. |
+| The preview does not open | Allow popups for the MenuWright site and try again. |
+| PDF generation fails | Use **Preview redesigned menu** or **Compare layouts** while PDF rendering is unavailable. |
 
 ## Related
 
