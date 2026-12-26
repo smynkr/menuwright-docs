@@ -34,7 +34,7 @@ All paid plans are **flat-rate** — usage is not metered and there are no overa
 One counter tracks analysis runs for the current billing cycle.
 
 - **Free**: the plan allows 1 analysis per month. Hitting the limit returns a clear `usage_limit_exceeded` error with an upgrade call to action. The atomic claim means a run that fails validation **does not** burn your allowance.
-- **Free recommendations**: the free plan shows the single highest-impact pending recommendation as a preview; the rest of the set is locked with a count teaser pointing at the upgrade path. What the app withholds is never leaked elsewhere — the weekly digest carries only the same preview.
+- **Free recommendations**: the free plan shows one idea per analysis as a preview (the highest-impact one); the rest of the set is locked with a count teaser pointing at the upgrade path. Answering the idea does not reveal another — the answered idea stays visible and can be undone, and a new analysis brings a new one. What the app withholds is never leaked elsewhere — the weekly digest carries the same single idea per analysis.
 - **Core and Pro**: unlimited analyses and the complete AI recommendation set with dollar-impact projections.
 
 Counters reset monthly via the `reset_all_usage_counters` task. Stripe subscribers reset on `invoice.paid` instead, and the calendar reset excludes them.
