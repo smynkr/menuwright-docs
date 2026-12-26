@@ -12,7 +12,7 @@ import { Calculator, Database, DollarSign, LineChart, ShieldCheck, Sparkles, Tar
   caption="MenuWright classifies items using available cost and sales data, then surfaces prioritized recommendations with estimated impact where supported."
   highlights={[
     { text: "Classify items by popularity and contribution margin when costs are available; missing costs are handled as provisional or revenue-only inputs.", icon: Target },
-    { text: "AI recommendations include projected monthly impact where it can be estimated.", icon: Sparkles },
+    { text: "AI recommendations include an estimated monthly contribution change where your data supports one.", icon: Sparkles },
     { text: "Square POS sync remains in sandbox pending production review; file imports are available.", icon: Database },
     { text: "Weekly email digests and monthly PDF reports.", icon: LineChart },
   ]}
@@ -29,8 +29,8 @@ import { Calculator, Database, DollarSign, LineChart, ShieldCheck, Sparkles, Tar
   <Card icon={<Calculator />} title="Menu matrix" href="/menuwright/menu-matrix">
     See how costs, sales mix, and partial-cost cases affect classification.
   </Card>
-  <Card icon={<Sparkles />} title="Menu scan and redesign" href="/menuwright/menu-scan">
-    Scan a printed-menu photo and preview a layout-preserving redesign.
+  <Card icon={<Sparkles />} title="Menu Design (menu scan)" href="/menuwright/menu-scan">
+    Scan a menu photo or PDF page and preview a redesigned menu.
   </Card>
   <Card icon={<UtensilsCrossed />} title="Square connection" href="/menuwright/square">
     Review the sandbox connection and production-review boundary.
@@ -64,7 +64,7 @@ import { Calculator, Database, DollarSign, LineChart, ShieldCheck, Sparkles, Tar
     { title: "Bring your data", description: "Use sample data, import menu and sales files, or test the Square connection in its current sandbox." },
     { title: "Classify the menu", description: "Use contribution margins where costs are available; missing-cost items receive provisional revenue-share classifications." },
     { title: "Get recommendations", description: "AI suggests reprice, promote, bundle, or cut actions with projected monthly impact where one can be estimated." },
-    { title: "Act and track", description: "Compare later revenue measurements with the projection; the before/after change is not proof of causal impact." },
+    { title: "Act and track", description: "Log the date a change goes on the menu, then compare sales before and after. The difference is not proof of causal impact." },
   ]}
 />
 
@@ -78,7 +78,7 @@ It is built for owners and operators who want a prioritized action, with an esti
 
 <Accordions>
   <Accordion title="Do I need a POS system?">
-    Square's automated catalog and sales sync is currently described as a sandbox integration; production onboarding remains gated on app review. Without a POS, use CSV/Excel imports or sample data.
+    No. Square is currently a sandbox preview, and a real Square account cannot sign in until Square approves the app. Use a CSV or Excel sales report, or try sample data.
   </Accordion>
   <Accordion title="What if I don't have food costs?">
     MenuWright supports cost-based classifications for items with costs. Items missing costs can receive provisional revenue-share classifications; with no food costs, revenue share is only a profitability proxy. Add verified costs for every item to classify every item's profitability using contribution margins.

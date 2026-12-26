@@ -6,7 +6,7 @@ description: Check net dish sales against a receipt, choose the right columns
 
 import { Plug, Rocket, Target } from 'lucide-react';
 
-In **Data**, upload a `.csv` or `.xlsx` sales report. Choose an item sales report from your register. A payment report includes money such as tax and tips that doesn't belong to a dish.
+In **Menu & Sales**, upload a `.csv` or `.xlsx` sales report. Choose an item sales report from your register. A payment report includes money such as tax and tips that doesn't belong to a dish.
 
 Remove customer, staff and payment details before uploading. Keep a copy of your original report. **A clean USD template that matches your current menu can save immediately** when no choices or warnings need your attention.
 
@@ -20,11 +20,11 @@ Soup,2026-11-01,2,12.00
 Fish,2026-11-01,1,18.00
 ```
 
-The template calls the last column `gross_revenue`. For a margin check, use **net sales for all units of that dish** after discounts and before tax and tips. If the register provides both gross and net, choose the net dish total. Copying the $30 subtotal onto both lines would double sales. Two dishes priced alike can also be legitimate, so compare the lines with the receipt.
+The template calls the last column `gross_revenue`. For a margin check, use **net sales for all units of that dish** after discounts and before tax and tips. If the report shows both gross and net dish totals, the preview suggests the net column when it recognizes the heading. Check that it picked the net dish total. Copying the $30 subtotal onto both lines would double sales. Two dishes priced alike can also be legitimate, so compare the lines with the receipt.
 
 ## Match your report
 
-You can keep your register's headings. If the preview appears, check each selection and compare the totals with the report.
+You can keep your register's headings. If the preview appears, check each selection and compare the totals with the report. The preview also names the currency. MenuWright doesn't convert currencies.
 
 | Field         | What to choose                                                                                                                                                                          |
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -38,15 +38,18 @@ A period total doesn't tell you which days were busy. Use dated rows for daily c
 ## Decide what to save
 
 - **Skipped rows.** Read the reasons in the preview. Cancel and fix the file if those sales should count. If the preview offers to import the usable rows, continuing leaves the listed rows out. A missing required selection or a file with no usable rows still blocks import.
+- **Review notes.** Anything unusual is listed under **Check before importing**. Fix the file or your choices where a note applies.
 - **New dishes.** Choose **Add** to include unmatched items. Check the starting price against your menu because it comes from average sales per unit and can reflect discounts. Leaving Add off excludes unmatched sales.
-- **Sample data.** Removing the sample menu also removes edits to those dishes, their sales and analyses that include them. Keeping samples mixes them with your own data.
+- **Sample data.** Removing the sample menu also removes edits to those dishes, their sales and analyses that include them. If you keep the sample menu, new analyses leave out sample sales once you have your own. Check prices and costs for dishes that share a name with a sample dish.
 - **Overlapping dates.** Use complete totals for the affected dish and day when correcting sales. If you see **Replace them with this file**, check the dates and items before confirming. Leave out sales already synced by Square. If daily costs are protected, keep the existing records or supply corrected daily sales and their costs as prompted.
 
 ## Include ingredient costs
 
-For **dated USD sales**, add a `total_food_cost` column and choose **Include recorded food costs**. Enter the ingredient cost for all servings on the row. At $2 per bowl, the two soups cost $4. Supply costs for every row and include every dish. If costs are missing, import sales alone.
+For **dated USD sales**, add a `total_food_cost` column and choose **Include recorded food costs**. Enter the ingredient cost for all servings on the row. At $2 per bowl, the two soups cost $4. Supply costs for every row and include every dish. If costs are missing, or the report is in another currency, import sales alone. Before you save, compare both totals in the preview with your report.
 
-Recorded costs preserve what you spent on those sales. To change today's cost per serving, use [Upload Costs](/menuwright/data-import) with `item_name` and `food_cost`.
+If MenuWright says it saved the sales but didn't confirm the food cost total, check your sales before importing again.
+
+Recorded costs preserve what you spent on those sales. To change today's cost per serving, use [Upload Costs](/menuwright/data-import) with `item_name` and `food_cost`. Enter the cost of one serving: a $24 batch that makes eight servings is $3 each. **Menu & Sales** lists dishes whose cost meets or exceeds the menu price, so you can check for batch totals.
 
 ## Related
 

@@ -6,76 +6,85 @@ description: Sign up, bring your menu and sales data, and run your first menu
 
 import { FileText, Plug, Settings, Target } from 'lucide-react';
 
-MenuWright classifies every menu item by profitability and popularity, then turns the result into prioritized recommendations — reprice, promote, bundle, or cut — with projected monthly dollar impact. In this guide you'll sign up, load data, and run your first analysis.
+MenuWright classifies every menu item by profitability and popularity, then turns the result into prioritized recommendations — reprice, promote, bundle, or cut — with an estimated monthly contribution change where your sales and costs support one. In this guide you'll sign up, load data, and run your first analysis.
 
 ## Prerequisites
 
 - An email address to create your account
-- One of: a **Square account** to sync automatically, a **CSV or Excel file** of sales history, or no data at all (sample-data mode)
+- A **CSV or Excel file** of sales by dish, or no data at all (sample data). A real Square account cannot connect yet
 
 ## 1. Create your account
 
-Sign up at [menuwright.com](https://menuwright.com). You'll verify your email, then land in the onboarding wizard.
+Sign up at [menuwright.com](https://menuwright.com). After you register, you land in the onboarding wizard.
 
 <Callout type="warn">
-  MenuWright is in active development. Square connections run against the sandbox environment today — real-restaurant Square onboarding waits for production app review. CSV import and sample data work fully now.
+  MenuWright is in active development. Square is a sandbox preview: production approval from Square is pending, so a real Square account cannot sign in yet. To use your own sales, upload a CSV or Excel file.
 </Callout>
 
 ## 2. Choose how to bring your data
 
 The onboarding wizard offers three paths:
 
-| Path                 | What it does                                                                                                                                                                       |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Connect Square**   | OAuth flow that syncs your catalog and \~90 days of sales automatically, then runs a first analysis. See the [Square guide](/menuwright/square).                                   |
-| **Import CSV/Excel** | Choose dish name, quantity and net dish sales after discounts, before tax and tips. Use dated rows or enter the report period. See the [CSV import guide](/menuwright/csv-import). |
-| **Sample data**      | Load a realistic demo restaurant instantly — useful for exploring the workflow before connecting real data.                                                                        |
+| Path                                  | What it does                                                                                                                                                                                                                                      |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Square**                            | A sandbox preview. It cannot bring in your restaurant's real menu or sales yet. See the [Square guide](/menuwright/square).                                                                                                                       |
+| **Upload a sales report**             | Choose the columns for **Item name**, **Number sold** and **Sales total** (net dish sales after discounts, before tax and tips). Choose a **Date** column, or enter the days the file covers. See the [CSV import guide](/menuwright/csv-import). |
+| **Try it instantly with sample data** | Load a realistic demo restaurant instantly — useful for exploring the workflow before connecting real data.                                                                                                                                       |
 
-You can switch paths later from the dashboard's Data section.
+You can upload more sales later in **Menu & Sales**. When your own data arrives, use **Remove sample menu** there, or leave **Remove the sample menu first** ticked when you upload your sales. This also deletes your edits to the sample dishes, their sales, and analyses that include them, and it cannot be undone.
 
 ## 3. Review your menu items
 
-After data loads, review the imported menu items and fix any category mismatches. If you imported sales for items that don't exist yet, MenuWright can create them for you (see the CSV guide's `create_missing_items` behavior).
+After data loads, review the imported menu items and assign categories. If your sales file has dishes that are not on your menu, leave the **Add … to your menu** box ticked during the import. If you clear it, their sales are left out. Check each new item's price against your menu.
 
 ## 4. Enter food costs
 
-Food costs drive contribution margins and the full profit-based matrix. Enter them per item, or upload a cost file with `item_name` and `food_cost` columns. Without food costs, MenuWright still classifies by popularity and revenue — the [menu matrix guide](/menuwright/menu-matrix) explains the difference.
+Food costs drive contribution margins and the full profit-based matrix. Enter the cost of one serving for each item, or upload a CSV or Excel cost file with `item_name` and `food_cost` columns. On a paid plan, **Menu & Sales** can also estimate missing costs with AI (**Estimate Missing Costs**). Check each estimate against your own numbers. Without food costs, MenuWright still classifies by popularity and revenue. If only some items have costs, those use contribution margin and the rest use revenue share. The [menu matrix guide](/menuwright/menu-matrix) explains the difference.
 
 ## 5. Run your first analysis
 
-Choose an analysis period and run. MenuWright:
+Choose an analysis period and run. The dates are filled in with your most recent days that have sales. Upload your sales first: if your account has no sales at all, an analysis still runs and uses your Free analysis for the month. Once you have sales, a range with none in it, or one that splits an uploaded total without daily dates, is refused and does not use up an analysis. MenuWright:
 
 1. Computes menu mix (popularity) and contribution margin (profitability) per item
 2. Places every item in one of four quadrants — **Star**, **Crowd Pleaser**, **Hidden Gem**, or **Leftover**
-3. Generates AI recommendations with projected monthly dollar impact
+3. Generates AI recommendations, with an estimated monthly contribution change where the data supports one
 4. Saves an immutable snapshot so you can track changes over time
 
-Your first analysis is the moment the product earns its keep: you'll see which items are quietly losing you money and exactly what to do about them.
+Your first analysis is the moment the product earns its keep: you'll see which items may be losing you money and which changes to test.
 
 ## 6. Act on the recommendations
 
-The dashboard's Recommendations feed lists prioritized actions with their projected impact. Accept or dismiss each one — your decisions feed back into future recommendation quality. When you accept a recommendation, MenuWright begins tracking the item's actual daily revenue before and after the action; once both windows have at least 7 days of recorded sales, the card shows an **observed revenue change** alongside the original projection. See the [FAQ](/menuwright/faq) for what that number does and doesn't mean.
+The **Opportunities** page lists prioritized recommendations. You can **Accept**, **Defer** or **Dismiss** each pending one. Deferring asks for a reason. Cards also show an **Evidence confidence** label and what to check before acting.
+
+Before you decide, some cards offer tools:
+
+- **Compare this idea** weighs a price or offer change at expected and lower demand. Offers need a kitchen capacity check first.
+- **Check promotion break-even** or **Check bundle break-even** works out what an offer needs to pay for itself.
+- **Check the downside and plan a test** (or **Plan a small test**) builds a four-service test schedule you can download. It is not saved to your account and does not accept the recommendation.
+
+Accepting records your decision. To track results, open the accepted card, choose **Log menu change**, and enter the **Date on menu** and what changed. After at least 7 days, the card can show an **observed revenue change** for the dish. It compares up to 30 days before and after that date, and needs a sales record for every day on both sides. Whole-menu follow-ups appear at 30, 60 and 90 days. If you undo a change, use **Record reversal**. These are before-and-after comparisons, not proof that the change caused the difference. See the [FAQ](/menuwright/faq).
 
 ## What you'll see
 
-| Surface             | What it shows                                                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Menu matrix**     | Interactive scatter plot of popularity × profitability with quadrant shading                           |
-| **Recommendations** | Prioritized AI actions with projected monthly dollar impact, plus observed revenue change after acting |
-| **Insights**        | Bundle opportunities, cannibalization detection, and demand forecasting                                |
-| **Trends**          | Revenue, margin, and classification movement over time                                                 |
-| **Data**            | Menu items, food costs, sync history, and manual sync                                                  |
-| **Settings**        | Restaurant profile, Square connection, and billing                                                     |
+| Surface           | What it shows                                                                                |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| **Overview**      | The menu matrix (popularity × profitability) and **Simulate Prices** to try new prices       |
+| **Opportunities** | Prioritized actions, estimates where the data supports them, and results for changes you log |
+| **Menu Insights** | Bundle opportunities, dish comparisons, and revenue forecasting                              |
+| **Performance**   | Revenue, margin, and classification movement over time                                       |
+| **Menu & Sales**  | Sales uploads, menu items, food costs, and Square connection tools                           |
+| **Menu Design**   | Scan a menu photo or PDF and preview a redesigned menu                                       |
+| **Settings**      | Restaurant profile, Square connection, and billing                                           |
 
 <ProcessFlow
   accent="#5D3EFB"
-  caption="From sign-up to actionable menu engineering: load sales data, classify every item on the popularity × profitability matrix, and act on dollar-impact recommendations. Square sync currently runs against the sandbox environment."
+  caption="From sign-up to actionable menu engineering: load sales data, classify every item on the popularity × profitability matrix, and act on prioritized recommendations. Square is currently a sandbox preview."
   steps={[
-  { title: "Create your account", description: "Verify your email and enter the onboarding wizard." },
-  { title: "Bring your data", description: "Connect Square, import CSV/Excel sales history, or load sample data." },
+  { title: "Create your account", description: "Register and enter the onboarding wizard." },
+  { title: "Bring your data", description: "Upload a CSV or Excel sales report, or load sample data." },
   { title: "Review items and costs", description: "Fix category mismatches and enter food costs to drive contribution margins." },
   { title: "Run your first analysis", description: "Classify every item as Star, Crowd Pleaser, Hidden Gem, or Leftover." },
-  { title: "Act on recommendations", description: "Accept or dismiss prioritized actions with projected monthly dollar impact." },
+  { title: "Act on recommendations", description: "Accept, defer, or dismiss actions, then log the date a change goes on the menu." },
 ]}
 />
 

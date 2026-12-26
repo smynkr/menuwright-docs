@@ -10,22 +10,29 @@ keywords:
   - consultant
   - staff
   - switch restaurant
+  - time zone
+  - marketing emails
 ---
 
 import { ChartLine, Rocket, Settings } from 'lucide-react';
 
-Use **Settings** to manage the restaurant profile, branding, team access, integrations, billing, and your account password. Owner permissions are scoped to the home restaurant: switching into a client restaurant does not grant owner controls there.
+Use **Settings** to manage the restaurant profile, branding, team access, integrations, billing, email preferences, and your account password. Owner permissions are scoped to the home restaurant: switching into a client restaurant does not grant owner controls there.
 
 ## Restaurant profile
 
-The **Restaurant Profile** section shows your home restaurant's name and the signed-in email address, even when you are viewing another restaurant.
+The **Restaurant Profile** section shows the name and time zone of the restaurant you are viewing, plus your own sign-in email.
 
-- The email field is read-only.
-- An owner viewing the home restaurant can change the restaurant name.
-- The name must not be blank after trimming.
-- The name field is editable only for an owner in the home restaurant. In every other context—including staff or consultant access and a switched client restaurant—it is read-only, with a note that only the restaurant owner can change it.
+- The **Email** field is read-only.
+- Only the owner, viewing their home restaurant, can change **Restaurant Name** and **Time Zone**. Staff, consultants, and anyone viewing a client restaurant see them as read-only.
+- The name must not be blank.
 
-Save the new name to update the profile. Settings shows a success or error toast for the request.
+Save each change with **Save restaurant name** or **Save time zone**.
+
+### Time zone
+
+Report emails go out at 8 AM in this time zone, and Square sales are split into days at its midnight. The monthly PDF report is also dated in this zone.
+
+New accounts start with the time zone of the device used to sign up. Older accounts stay on Eastern time until the owner changes it. US zones are listed first in the menu. If your device is set to a different zone, choose **Use it** to select that zone, then **Save time zone**.
 
 ## Branding
 
@@ -33,15 +40,15 @@ The **Branding** section controls the logo and the two colors used by the dashbo
 
 ### Logo
 
-Choose a PNG, JPEG, or SVG logo up to **200 KB**. Raster images are resized for the stored preview; SVG files are stored as SVG data and rendered as an image. You can remove an existing logo without uploading a replacement.
+Choose a PNG, JPEG, or SVG logo up to **200 KB**. Raster images are resized for the stored preview; SVG files are stored as SVG data and rendered as an image. Pick a file with **Choose File**, then choose **Save Branding** to keep it. **Remove** deletes the current logo right away.
 
-The dashboard uses the saved logo in the navigation area. When no logo is saved, it displays the MenuWright wordmark instead.
+The dashboard uses the saved logo in the navigation area. When no logo is saved, it displays the MenuWright wordmark instead. PNG and JPEG logos also appear on the [monthly PDF report](/menuwright/reports); SVG logos do not.
 
 ### Colors
 
-Set a **Primary Color** and **Secondary Color** using six-digit `#RRGGBB` values. Save Branding to apply the values to the dashboard navigation and accents.
+Set a **Primary Color** and **Secondary Color** using six-digit `#RRGGBB` values. Choose **Save Branding** to apply the values to the dashboard navigation and accents.
 
-Branding changes require owner access. The server validates the file type, size, and color format before saving, so an invalid value is rejected instead of partially applied.
+Branding changes require owner access; everyone else sees the settings without the controls. The server validates the file type, size, and color format before saving, so an invalid value is rejected instead of partially applied.
 
 ## Team members
 
@@ -50,36 +57,55 @@ The **Team** section is owner-only. Add an existing MenuWright account by email 
 - **Consultant**
 - **Staff**
 
-Members see the restaurant when they sign in and can switch to it from the dashboard. The team list distinguishes native (home-restaurant) users from membership users.
+Members see the restaurant when they sign in and can switch to it from the dashboard. The team list marks home-restaurant users as **(account)** and added users as **(member)**.
+
+Adding someone new to your team needs the Pro plan. People already on the team keep their access on every plan.
 
 ### Adding a member
 
 The email match is case-insensitive, and the person must already have a MenuWright account. Adding a home-restaurant user updates their role unless that user is the restaurant owner. Adding someone from another home restaurant creates or updates a membership for this restaurant.
 
-Adding the same membership again updates its role rather than creating a duplicate membership.
+To change a member's role, add the same email again with the new role. This works on every plan and does not create a duplicate.
 
 ### Removing a member
 
-Remove deletes the membership for the selected restaurant. A native home-restaurant user cannot be removed through this endpoint; MenuWright's current member flow does not delete user accounts.
+**Remove** deletes the membership for the selected restaurant. It works on every plan, but adding that person back needs Pro. A native home-restaurant user cannot be removed through this endpoint; MenuWright's current member flow does not delete user accounts.
 
 ## Switching restaurants
 
-If your account can access more than one restaurant, the dashboard header shows an **Active restaurant** selector. It includes:
+If your account can access more than one restaurant, the dashboard header shows a **Restaurant** selector. It lists your home restaurant and any restaurants where you are an active staff or consultant member.
 
-- Your home restaurant, with its home role.
-- Any restaurants where you have an active staff or consultant membership.
+Choose a restaurant and the app reloads for it. Settings then shows that restaurant's profile. If the owner removes your membership, you lose access to that restaurant.
 
-Choose a restaurant to switch the active context. MenuWright issues fresh access and refresh tokens bound to the selected restaurant, then reloads the app. The selected context scopes tenant-aware requests, but Settings is not fully restaurant-scoped: its Restaurant Profile request still reads your home restaurant. A switched session is checked against the current membership on every request; removing the membership makes that switched access invalid.
-
-When you switch back to your home restaurant, the home role and owner controls become available again. In a client context, Settings hides team and integration owner controls and makes the restaurant name read-only, while the profile still displays your home restaurant's name.
+In a client restaurant, you do not get owner controls. Settings hides team management and the founding pilot, and you cannot change the name, time zone, branding, integrations, or billing. Switch back to your home restaurant to use your owner controls again.
 
 ## Account and integrations
 
-The **Account** section shows your email and role and lets you change your password. Enter the current password, a new password of at least eight characters, and the confirmation. A successful change refreshes the stored tokens so you remain signed in.
+The **Account** section shows your email and role and lets you change your password. Enter the current password, a new password of at least eight characters, and the confirmation, then choose **Update password**. The new password must differ from the current one. You stay signed in, in the restaurant you were viewing, and MenuWright emails you that the password changed.
 
-Settings also shows the Square POS status. Owners can connect when it is not connected or reconnect when the saved authorization needs attention. See [Square POS](/menuwright/square) for the sync flow.
+Settings also shows the Square POS status under **Integrations**. Square has not yet approved MenuWright for real accounts, so you cannot connect your own Square account yet. Upload a sales report in **Menu & Sales** instead. See [Square POS](/menuwright/square) for the sync flow.
 
-Billing lives on the same page; see [Billing and plans](/menuwright/billing) for plan limits and payment management.
+Billing lives on the same page. Everyone can see the current plan and usage, but only the owner, in their home restaurant, can change the plan or billing details. During a complimentary Core period, the billing section shows when it ends and has no upgrade or billing buttons; the account then returns to Free on its own. See [Billing and plans](/menuwright/billing) for plan limits and payment management.
+
+### Marketing emails
+
+**Marketing emails** are optional and off until you turn them on. Turning them on lets MenuWright send you setup reminders, product news, and offers. You may not receive any right away. The choice belongs to your account, not to a restaurant.
+
+1. In the **Account** section, tick the consent box and choose **Send confirmation code**.
+2. Enter the 8-digit code from your email within 15 minutes, then choose **Confirm subscription**.
+
+**Send a new code** replaces the earlier code, and **Cancel request** stops the sign-up. To opt out later, choose **Unsubscribe from marketing emails**. Your access, reports, security emails, and pilot choices do not change.
+
+## Founding restaurant pilot
+
+Owners may see a **Founding restaurant pilot** section in Settings, in their home restaurant. New applications are offered to restaurants on Free that have not started a paid checkout. MenuWright reviews each application and selects up to 20 independent restaurants.
+
+- To apply, agree to be contacted at your account email, then choose **Apply for the pilot**. Applying shares no sales data and does not sign you up for marketing.
+- If selected, choose **Start complimentary Core** for three months of Core. There is no card or automatic charge, and you return to Free afterward.
+- The outcome study is optional. If you are selected, you can authorize it and choose **Allow outcome tracking**. It compares item sales, prices, and food costs around a menu change you confirm. **Stop sharing outcomes** ends it without removing Core.
+- **Withdraw from the pilot and stop contact** ends contact and research permission. Core you already started keeps its end date.
+
+Each restaurant gets only one complimentary period.
 
 ## Related
 

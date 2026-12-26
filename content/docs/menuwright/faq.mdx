@@ -6,39 +6,57 @@ description: POS support, data boundaries, AI posture, billing, and reports —
 
 ## Do I need a POS system to use MenuWright?
 
-No. The fastest path is connecting Square, which syncs your menu and sales automatically. Without a POS, add menu items in the dashboard and import sales history from CSV or Excel — or explore instantly with realistic sample data. See [Square connection](/menuwright/square) and [CSV import](/menuwright/csv-import).
+No. Add dishes in the dashboard and import sales history from a CSV or Excel report, or explore with sample data first. A Square connection exists, but it is currently a sandbox preview, so upload a sales report to use your own sales. See [Square connection](/menuwright/square) and [CSV import](/menuwright/csv-import).
 
 ## Which POS systems are supported?
 
-**Square** today, in sandbox mode while the production app is under review. The POS adapter interface is designed so **Toast** and **Clover** can be added without touching the analysis or UI — but they are not implemented yet.
+The only direct connection is **Square**, in sandbox mode while the production app is under review. There is no direct **Toast** or **Clover** connection. With any POS, you can upload a CSV or Excel sales report instead.
 
 ## What if I don't have food cost data?
 
-MenuWright still works — it classifies by popularity and revenue. Once items have food costs, it unlocks true contribution margins and the full profit-based matrix. See [the matrix methodology](/menuwright/menu-matrix).
+MenuWright still works. Without any food costs, dishes are classified by popularity and revenue share. If only some dishes have costs, those use contribution margin and the rest use revenue share. Once every dish has a cost, you get the full profit-based matrix. On Core and Pro, MenuWright can also estimate missing costs for you to check. See [the matrix methodology](/menuwright/menu-matrix).
 
 ## How are the AI recommendations generated?
 
-MenuWright analyzes your menu matrix and sales data and produces specific, prioritized recommendations — reprice, promote, bundle, or cut — with a projected monthly dollar impact where one can be estimated. The AI layer uses an OpenAI-compatible interface to a primary and fallback provider; generation is a candidate step, and you decide what to act on. Recommendations fail gracefully: if the provider is unreachable, the analysis completes without recommendations rather than blocking.
+MenuWright works out popularity and contribution from your sales and food costs, and AI suggests changes to consider. You find them under **Opportunities**, and you decide what to test. If the AI service is unavailable, your analysis still completes, without recommendations.
+
+A dollar figure is a 30-day scenario for change in contribution (sales minus food cost), not a guarantee. It appears only on some price, promotion, placement and removal ideas, and only when your sales and food costs support it. Price tests start from what guests actually paid, including discounts. A dish carries at most one dollar estimate. Estimates do not include kitchen limits.
+
+## Why can't I press Accept on a promotion?
+
+Some promotion and placement cards ask **Can the kitchen keep up?** first. Enter the **Channel and service hours**, the **Extra portions expected** in the busiest 15 minutes, and each station's **Spare portions**. **Accept** unlocks when every station you list can cover the extra portions. These entries are not saved to your account.
+
+## Can I defer or undo a decision?
+
+Yes. Besides **Accept** and **Dismiss**, you can **Defer** an idea with a reason and return to it in the **Deferred** tab. **Restore** puts a dismissed idea, or an accepted one with no logged change, back to pending. If you logged a menu change and later undid it, choose **Record reversal** and enter the date it ended. The original record stays in your history.
 
 ## What is the "observed revenue change" on accepted recommendations?
 
-When you accept a recommendation, MenuWright anchors a closed-loop measurement: it compares the item's average daily revenue in matched calendar windows before and after the action day (the action day itself is excluded). Once both windows have at least 7 days with recorded sales, the recommendation card shows an **observed revenue change** alongside the original projection — for example, "+$380/mo observed" next to "+$410/mo projected."
-
-The windows use a growing matched calendar span: `span = min(30, days_since_action)`. The comparison stays weekday-mixed unless the span is a whole week, so matching lengths keeps it symmetric but does not by itself remove weekday-mix bias. Averages divide by the calendar span, not by the number of days with records, so sparse sellers aren't inflated.
+Accepting an idea does not start measurement. On the accepted card, choose **Log menu change**, fill in **What changed?** and **Date on menu**, then **Save change**. MenuWright compares the dish's revenue over equal periods before and after that date, leaving out the change day and today. Each side grows from 7 days up to 30, and the result is shown as a 30-day amount.
 
 <Callout>
-  This is an observed before/after revenue change, <strong>not</strong> an attributable impact. An uncontrolled comparison on a single item cannot separate the recommendation's effect from a concurrent price change, promotion, or seasonal shift. The label says "observed revenue change" deliberately.
+  This is an observed before/after revenue change, <strong>not</strong> an attributable impact. A concurrent price change, promotion, or seasonal shift can move the number too.
 </Callout>
 
-The number only appears when the data honestly supports it — if either window has fewer than 7 days with recorded sales, no figure is shown rather than a fabricated one. Negative deltas are included honestly.
+The figure appears only when the dish has a daily sales record for every day in both periods. A day with no record could be a missing upload, so the card shows the gaps instead. Negative changes are shown too.
+
+The card can also show a whole-menu follow-up at 30, 60 and 90 days. Some cards compare the original 30-day estimate with the observed contribution change, or say why they can't.
 
 ## Is my restaurant's data secure?
 
-Every record is scoped to your restaurant, and Square credentials are encrypted at rest. Tokens are revoked and deleted when you disconnect. The connection is read-only — MenuWright never modifies your Square data. See the [privacy policy](https://menuwright.com/privacy).
+Every record is scoped to your restaurant, and Square credentials are encrypted at rest. MenuWright does not have a disconnect button today; to disconnect Square, email [support@menuwright.com](mailto:support@menuwright.com). The connection is read-only — MenuWright never modifies your Square data. See the [privacy policy](https://menuwright.com/privacy).
 
 ## What does each plan include?
 
-Free: 1 analysis per month plus a preview of the single highest-impact AI recommendation. Core ($29/month): unlimited analyses and the complete AI recommendation set with dollar impact. Pro ($99/month): everything in Core plus priority support and early access to new features. All paid plans are flat-rate — no usage meters, no overage. See [billing and plans](/menuwright/billing) for the full contract.
+Free: 1 analysis per month plus a preview of the single highest-impact AI recommendation. Saved decisions, such as deferred ideas and logged changes, stay visible. Core ($29/month): unlimited analyses and the complete AI recommendation set, with dollar estimates where your data supports them. Pro ($99/month): everything in Core plus priority email support, early access to new features, and team access. You need Pro to add someone new to your team; people already on it keep their access. All paid plans are flat-rate — no usage meters, no overage. See [billing and plans](/menuwright/billing) for the full contract.
+
+## What is complimentary Core?
+
+It is a one-time, three-month period of Core with no card and no automatic charges. Afterward you return to Free. There is one per restaurant, and only the restaurant owner can claim it.
+
+We're inviting up to 20 independent restaurants to test menu changes with us. Eligible Free-plan owners apply in **Settings** under **Founding restaurant pilot**. Each application is reviewed. If selected, choose **Start complimentary Core**.
+
+Applying only lets us contact you about the pilot. It does not share your sales data or sign you up for marketing. Sharing results with the pilot is a separate, optional choice after selection, and you can stop or withdraw at any time without losing Core.
 
 ## Can I cancel anytime?
 
@@ -50,15 +68,19 @@ Production Square onboarding waits for Square's app review of MenuWright's produ
 
 ## What reports will I get?
 
-Every restaurant receives a weekly email digest (the dispatcher runs hourly and sends during the restaurant's local 8 AM hour; successful dispatches are not repeated until at least 7 days have elapsed) and a monthly PDF deep dive (1st of the month, 8 AM local), both scheduled per-restaurant timezone. Free accounts receive the same reports with only the single preview recommendation and an upgrade note; paid plans get the full content. See [reports](/menuwright/reports).
+Once you have a completed analysis, you receive a weekly email digest and a monthly PDF deep dive (on the 1st). Both are sent between 8 AM and noon in your restaurant's time zone, and a failed send is retried during that window. Dishes without a food cost show "—" for margin. Free accounts receive the same reports with only the single preview recommendation and an upgrade note; paid plans get the full content. See [reports](/menuwright/reports).
+
+## Will MenuWright send me marketing email?
+
+Only if you opt in. In **Settings**, under **Marketing emails**, check the box, choose **Send confirmation code**, then enter the 8-digit code within 15 minutes. You can unsubscribe in **Settings** at any time. This does not affect your reports or security emails.
 
 ## What is the menu engineering matrix?
 
-It's based on the Kasavana–Smith menu engineering method (1982): every item is classified by profitability (contribution margin) and popularity (menu mix), landing in one of four quadrants — Stars, Crowd Pleasers, Hidden Gems, and Leftovers. See [the methodology](/menuwright/menu-matrix).
+It's based on the Kasavana–Smith menu engineering method (1982): every item is classified by profitability (contribution margin) and popularity (menu mix), landing in one of four quadrants — Stars, Crowd Pleasers, Hidden Gems, and Leftovers. The quadrants compare dishes with your own menu, so check a dish's margin before promoting it: a popular dish can still lose money. See [the methodology](/menuwright/menu-matrix).
 
 ## What happens to my data if I leave?
 
-Disconnecting Square revokes the OAuth grant and deletes the stored credentials immediately. Data is scoped to your restaurant account; reach out to [support@menuwright.com](mailto:support@menuwright.com) for account deletion.
+Your data is scoped to your restaurant account. Reach out to [support@menuwright.com](mailto:support@menuwright.com) for account deletion.
 
 ## Does MenuWright write to my Square account?
 

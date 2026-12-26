@@ -1,10 +1,10 @@
 ---
 title: "Data import and menu items"
-description: "Add menu items manually, upload food costs, estimate missing costs with AI, or explore with built-in sample data."
-keywords: ["data import", "menu items", "food cost", "cost upload", "AI cost estimation", "sample data"]
+description: "Add menu items manually, upload food costs, estimate or refresh costs with AI, or explore with built-in sample data."
+keywords: ["data import", "menu items", "food cost", "cost upload", "AI cost estimation", "refresh estimates", "sample data"]
 ---
 
-Use **Data Management** when you need to create menu items, fill in food costs, or start with MenuWright's built-in sample restaurant.
+Use **Menu & Sales** when you need to upload sales, create menu items, or fill in food costs. During onboarding you can also start with MenuWright's built-in sample restaurant.
 
 ## Add and maintain menu items manually
 
@@ -15,7 +15,9 @@ Choose **Add Item** and enter:
 - **Menu Price** — required.
 - **Food Cost** — optional; leave it blank when you do not know the cost yet.
 
-MenuWright stores a manually entered food cost with the source `manual`. You can edit an existing item later. Saving a food-cost edit marks the value as manual, including when you replace an AI estimate with a verified cost.
+MenuWright stores a manually entered food cost with the source `manual`. You can edit an existing item later. Saving a food-cost edit marks the value as manual, including when you replace an AI estimate with a verified cost. If an estimate is already right, select **I verified this cost** while editing and save. It then counts as your own cost.
+
+MenuWright records the date you enter a cost. Once a cost is 12 months old, the menu table shows a note such as "Entered December 2026" with a **Still right** button that renews the date. The item page also shows the month. Costs saved before December 25, 2026 have no date until you save them again.
 
 Deleting an item deactivates it rather than removing the record from the database. Inactive items no longer appear in the active menu-item list.
 
@@ -28,7 +30,7 @@ Use **Upload Costs** to upload a CSV or Excel (`.xlsx`) file with these required
 | `item_name` | Yes | `name`, `item`, `menu_item` |
 | `food_cost` | Yes | `cost`, `food cost`, `ingredient_cost` |
 
-Headers are trimmed and matched case-insensitively. Cost values that cannot be parsed as numbers are dropped. The import matches active menu items by normalized name, updates the matched items, and marks those costs as `manual`.
+Headers ignore capitals and treat spaces, hyphens and underscores alike. Enter the cost of one serving, not a whole batch. Rows with a blank cost are skipped. A cost that is not a valid number, or one dish listed with two different costs, stops the whole file so you can fix it. If two menu items share a name that your file uses, rename one first. The import matches active menu items by normalized name, updates the matched items, and marks those costs as `manual`.
 
 The response reports both sides of the match:
 
@@ -38,7 +40,7 @@ The response reports both sides of the match:
 Uploads are capped at **5 MB** and are read in chunks. The endpoint accepts only `.csv` and `.xlsx` filenames. Unsupported extensions, schema problems, corrupt files, and oversized files are reported separately so you can correct the right problem:
 
 - Unsupported extension: `400`.
-- Missing or duplicate required columns, or a workbook with multiple visible sheets: `422`.
+- Missing or duplicate required columns, a value the import cannot accept, or a workbook with multiple visible sheets: `422`.
 - Corrupt or unreadable file: `400`.
 - File over the upload cap: `413`.
 
@@ -46,19 +48,28 @@ For sales-history files, use the [CSV and Excel import guide](/menuwright/csv-im
 
 ## Estimate missing food costs with AI
 
-The **Estimate Missing Costs** action is available on **Core and Pro**. Free accounts receive an upgrade response instead of an estimate.
+AI cost estimation is available on **Core and Pro**. On a free account, the page shows **Upgrade to estimate missing costs** instead.
 
-An item is eligible when it is active, has a menu price above `$0.05`, and has no food cost. Each request processes at most **100** candidate items. If more remain, the response includes `total_missing` so the dashboard can tell you to run the action again.
+**Estimate Missing Costs** fills dishes that have no cost yet. An item is eligible when it is active, has a menu price above `$0.05`, and has no food cost. Each run covers at most **100** items. If more remain, the page tells you to run it again.
+
+Your own numbers make the estimates closer:
+
+- **Your real costs.** Enter the cost of at least three dishes at different prices first. MenuWright uses costs you entered or uploaded as a guide for the rest. AI estimates do not count.
+- **Overall food cost %.** This optional field accepts 10 to 60. MenuWright moves that run's estimates toward it, within limits. Count ingredients only, not waste or staff meals. If unsure, go a little low.
+- **Estimate from main ingredient.** Edit one dish that has no cost or an AI estimate. Enter the **Main ingredient** and **Its cost per serving ($)**, then choose **Estimate cost**. The cost must be below the menu price. Save any other changes to the dish first.
 
 The estimator is conservative:
 
 - Items with the same normalized name **and** the same menu price share one estimate. Different prices are treated as different items.
 - An estimate must be at least `$0.05` and strictly below the menu price.
-- Values that fail those bounds are skipped instead of being clamped into a misleading cost.
-- The response separates `estimated` items from `skipped` items and explains why an item was skipped when the AI returned no estimate, returned an out-of-bounds value, or lost a concurrent update.
-- A manual cost entered while estimation is running wins. The database only writes an estimate while the cost is still missing and the menu price is unchanged.
+- Values that fail those bounds are skipped instead of being clamped into a misleading cost. The page tells you how many items were skipped.
+- A manual cost entered while estimation is running wins.
 
-An estimated value is labeled with source `estimate` in the menu table. Treat it as a starting point and replace it with your verified cost when you have one.
+An estimated value is marked **est.** in the menu table. Treat it as a starting point and replace it with your verified cost when you have one.
+
+### Refresh earlier estimates
+
+Adding real costs later does not change estimates already saved. To update them, choose **Refresh Estimates**, which appears on Core and Pro when there are estimates to refresh. It uses your latest real costs, plus the overall food cost % if you type one. It leaves alone the costs you entered or uploaded and estimates made from a main ingredient. It does not fill missing costs.
 
 ## Explore with sample data
 
@@ -66,11 +77,22 @@ During onboarding, choose **Try it instantly with sample data** to populate an e
 
 - Creates **27 menu items** across appetizers, entrees, sides, desserts, beverages, and alcohol.
 - Generates **90 days of daily sales records** with weekend uplift, a slight upward trend, and natural variance.
-- Runs an analysis over the most recent 30-day period.
+- Runs an analysis over the last 30 complete days, ending yesterday.
 - Commits the menu, sales records, and completed analysis together.
 - Generates AI recommendations after the main data commit when that recommendation step succeeds.
 
 Sample data is intended to let you reach a real analysis without preparing a file first. It will not double-populate an account that already has menu data; the endpoint returns a conflict, and the onboarding error directs you to the dashboard. The page does not navigate there automatically.
+
+## Remove the sample menu
+
+When your own sales are in, you can clear out the sample restaurant in either of two places:
+
+- In **Menu & Sales**, under **Sales**, choose **Remove sample menu**, then **Delete sample menu**.
+- When you upload a sales report, leave **Remove the sample menu first** selected.
+
+This deletes the sample dishes, including any changes you made to them, their sales, and analyses that include them. It cannot be undone. Dishes with your own sales stay. Check their prices and costs afterward, because an unconfirmed sample cost may be cleared.
+
+If you keep the sample menu, new analyses still leave out sample sales once you have your own.
 
 ## A practical order of operations
 
@@ -79,7 +101,7 @@ Sample data is intended to let you reach a real analysis without preparing a fil
     Add items manually, upload food costs for existing items, or load the sample restaurant during onboarding.
   </Step>
   <Step title="Fill in real costs">
-    Use verified food costs where possible. Use AI estimates only for missing values and review the items marked `estimate`.
+    Use verified food costs where possible. Enter at least three real costs before you estimate the rest, and review the items marked **est.**
   </Step>
   <Step title="Run an analysis">
     Once the menu and sales data are available, run an analysis to classify items and produce recommendations.
