@@ -20,7 +20,7 @@ Soup,2026-11-01,2,12.00
 Fish,2026-11-01,1,18.00
 ```
 
-The template calls the last column `gross_revenue`. For a margin check, use **net sales for all units of that dish** after discounts and before tax and tips. If the register provides both gross and net, choose the net dish total. Copying the $30 subtotal onto both lines would double sales. Two dishes priced alike can also be legitimate, so compare the lines with the receipt.
+The template calls the last column `gross_revenue`. For a margin check, use **net sales for all units of that dish** after discounts and before tax and tips. When a report shows both gross and net dish totals, the preview suggests the net column; you can still choose another. Copying the $30 subtotal onto both lines would double sales. Two dishes priced alike can also be legitimate, so compare the lines with the receipt.
 
 ## Match your report
 
@@ -35,10 +35,13 @@ You can keep your register's headings. If the preview appears, check each select
 
 A period total doesn't tell you which days were busy. Use dated rows for daily comparisons. Rows for the same dish and day in one file add together.
 
+The preview states the currency it read and doesn't convert amounts. A report in another currency imports sales alone; recorded food costs require USD.
+
 ## Decide what to save
 
-- **Skipped rows.** Read the reasons in the preview. Cancel and fix the file if those sales should count. If the preview offers to import the usable rows, continuing leaves the listed rows out. A missing required selection or a file with no usable rows still blocks import.
-- **New dishes.** Choose **Add** to include unmatched items. Check the starting price against your menu because it comes from average sales per unit and can reflect discounts. Leaving Add off excludes unmatched sales.
+- **Skipped rows.** Read the reasons in the preview. Cancel and fix the file if those sales should count. If the preview offers to import the usable rows, continuing leaves the listed rows out. A missing required selection or a file with no usable rows still blocks import, and including recorded food costs also needs every row usable.
+- **Review notes.** The preview lists anything unusual under **Check before importing**. Read the notes and fix the file or the choices where they apply.
+- **New dishes.** Choose **Add** to include unmatched items. Check the starting price against your menu because it comes from average sales per unit and can reflect discounts. Leaving Add off excludes unmatched sales, and recorded food costs save only when every dish is included.
 - **Sample data.** Removing the sample menu also removes edits to those dishes, their sales and analyses that include them. Keeping samples mixes them with your own data.
 - **Overlapping dates.** Use complete totals for the affected dish and day when correcting sales. If you see **Replace them with this file**, check the dates and items before confirming. Leave out sales already synced by Square. If daily costs are protected, keep the existing records or supply corrected daily sales and their costs as prompted.
 
@@ -46,7 +49,11 @@ A period total doesn't tell you which days were busy. Use dated rows for daily c
 
 For **dated USD sales**, add a `total_food_cost` column and choose **Include recorded food costs**. Enter the ingredient cost for all servings on the row. At $2 per bowl, the two soups cost $4. Supply costs for every row and include every dish. If costs are missing, import sales alone.
 
-Recorded costs preserve what you spent on those sales. To change today's cost per serving, use [Upload Costs](/menuwright/data-import) with `item_name` and `food_cost`.
+The preview shows the sales total, the recorded food-cost total and a per-serving example before anything is saved, so compare both totals with your report. MenuWright blocks the save when the preview details can't be verified. If sales save without a confirmed cost total, the menu refreshes and a warning stays on screen — check the saved sales before importing again.
+
+Recorded costs preserve what you spent on those sales and leave today's recipe cost alone. To change today's cost per serving, use [Upload Costs](/menuwright/data-import) with `item_name` and `food_cost` — enter the cost for one serving, so a $24 batch that makes eight servings is $3.
+
+When a saved cost meets or exceeds the menu price, the Data page flags the dish so you can check for a batch total before acting on the margin.
 
 ## Related
 
