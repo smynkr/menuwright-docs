@@ -620,6 +620,61 @@ test("T12: a standalone repo's pages stay in its product folder", async (t) => {
   });
 });
 
+test("T14: drafts never touch the changelog the weekly job writes", async (t) => {
+  // Regression: a draft rewrote changelog.mdx, deleting four published entries.
+  const page = "# Reference\n\nUpdated behavior.\n";
+  const setup = (backendOutput) => {
+    const sandbox = setupSandbox({ existingContent: "# Reference\n", backendOutput });
+    t.after(() => sandbox.cleanup());
+    return sandbox;
+  };
+  for (const emitted of ["layer/changelog.mdx", "content/docs/layer/changelog.mdx", "layer/./Changelog.mdx"]) {
+    await t.test(`${emitted} is dropped and the page edit is kept`, () => {
+      const sandbox = setup(fileBlock("# Changelog\n", emitted) + fileBlock(page));
+      const result = sandbox.run({ standalone: true });
+      assert.equal(result.status, 0, result.stderr);
+      assert.match(result.stdout, /ignoring the draft's changelog edit/);
+      assert.deepEqual(committedFiles(sandbox.docsRepo).sort(), ["content/docs/layer/reference.mdx", "layer/reference.mdx"]);
+    });
+  }
+  await t.test("a changelog-only draft opens no PR", () => {
+    const sandbox = setup(fileBlock("# Changelog\n", "layer/changelog.mdx"));
+    const result = sandbox.run({ standalone: true });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /only edited the changelog.*No PR opened/);
+    assert.ok(!ghCalls(sandbox.ghLogPath).some((call) => call.startsWith("pr create")));
+  });
+  for (const cutOff of ["===FILE: layer/reference.mdx===\n# Refer", "===FILE: layer/ref", "===FILE", "==="]) {
+    await t.test(`a changelog edit followed by a response cut off at ${JSON.stringify(cutOff)} fails`, () => {
+      const sandbox = setup(fileBlock("# Changelog\n", "layer/changelog.mdx") + cutOff);
+      const result = sandbox.run({ standalone: true });
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, /another FILE block is incomplete/);
+    });
+  }
+  await t.test("a changelog edit beside the no-change marker is still a no-op", () => {
+    const sandbox = setup(fileBlock("# Changelog\n", "layer/changelog.mdx") + "===NO-DOC-CHANGE===\nOnly release notes.\n");
+    const result = sandbox.run({ standalone: true });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /No PR opened/);
+  });
+  await t.test("the changelog is not offered as a candidate page", () => {
+    const sandbox = setup(fileBlock(page));
+    writeFileSync(path.join(sandbox.docsRepo, "layer", "changelog.mdx"), readFileSync(path.join(sandbox.docsRepo, "layer", "reference.mdx"), "utf8"), "utf8");
+    command("git", ["-C", sandbox.docsRepo, "add", "layer/changelog.mdx"]);
+    command("git", ["-C", sandbox.docsRepo, "-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-m", "add changelog"]);
+    const result = sandbox.run({ standalone: true });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /candidate docs pages: layer\/reference\.mdx\n/);
+  });
+  await t.test("another page with a similar name is still editable", () => {
+    const sandbox = setup(fileBlock("# Guide\n", "layer/guides/changelog.mdx"));
+    const result = sandbox.run({ standalone: true });
+    assert.equal(result.status, 0, result.stderr);
+    assert.ok(committedFiles(sandbox.docsRepo).includes("layer/guides/changelog.mdx"));
+  });
+});
+
 test("the standalone prompt names paths the repo really uses", (t) => {
   const root = mkdtempSync(path.join(tmpdir(), "docs-agent-layout-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
@@ -630,11 +685,13 @@ test("the standalone prompt names paths the repo really uses", (t) => {
   const paths = (file) => parseFileBlocks(fileBlock("# X\n", file), "menuwright", true, root).map((b) => b.relPath);
   // No product folder: pages really are at the root.
   assert.match(prompt(), /e\.g\. getting-started\.mdx>/);
+  assert.match(prompt(), /Never emit `changelog\.mdx`/);
   assert.deepEqual(paths("faq.mdx"), ["faq.mdx"]);
   assert.deepEqual(paths("content/docs/faq.mdx"), ["faq.mdx"]);
   mkdirSync(path.join(root, "menuwright"));
   writeFileSync(path.join(root, "menuwright", "faq.mdx"), "# FAQ\n", "utf8");
   assert.match(prompt(), /e\.g\. menuwright\/getting-started\.mdx>/);
+  assert.match(prompt(), /Never emit `menuwright\/changelog\.mdx`/);
   assert.match(prompt(), /paths like `menuwright\/<page>\.mdx`/);
   assert.doesNotMatch(prompt(), /<page>\.mdx` at the repo root/);
   assert.deepEqual(paths("faq.mdx"), ["menuwright/faq.mdx"]);

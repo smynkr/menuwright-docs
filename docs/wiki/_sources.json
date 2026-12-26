@@ -89,11 +89,11 @@
     "menuwright/menu-matrix.mdx": "91954ee3d73f5ac5f784ffe00374cb3e1e9a675d9f3325e8871f208cc267cbc0",
     "next.config.mjs": "e829914a5f83fab8d38b7b9ef99a623d691c38790bf0be21c0fd2a07874c7fd4",
     "package.json": "58d4423e007fe38b739f6b962b39683d2b8a1553a2de420be44d14c145e57ab8",
-    "pipeline/docs-agent.mjs": "3667d3f1e1ef28de696fbd2be2a2e0a57a1c7c67b51403806c6978ba01f7e5e0",
+    "pipeline/docs-agent.mjs": "9241e73748aeb66e94aaee43c1bf463c0da05fdc2ccd1e818b4340b79443094c",
     "pipeline/docs-agent.yml": "764320d6e87b97a6780f26f5134dd36cb86b8884fa85f65a06a60729e09e1b2c",
     "pipeline/recap-omit.json": "8ecf9c4bf557f9610e36a6f9deeeea3cb1fa22732f7e4d0f5b9f794f0cbeb1c2",
     "pipeline/recap.mjs": "7d2332076936b3d0c27ad8cd940472cfec1f210fb122177817ea6161357c4331",
-    "pipeline/test/regression.test.mjs": "058a50ac3342907417e2e487ed1b188a99195825739e7397b781cf363ed2520a",
+    "pipeline/test/regression.test.mjs": "5016d9f86b6ee7d3fb3deadf31324525875f36906edd583e8c50fad43492a870",
     "public/logo.svg": "537b5db7105ee91f429793f9ce74a6c33a008b8162671d5148dd353dd53d0f7f",
     "scripts/guide-smoke.cjs": "4e698d349a039b9fdd1a9f90432fa5949168e876bb42dc7a74ba44480419136b"
   }
