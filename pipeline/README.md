@@ -18,15 +18,10 @@ Files in this directory:
   `.github/workflows/`, per the task this was built under — copy it to
   `.github/workflows/docs-agent.yml` in each product repo before it will
   actually run.**
-- `weekly-recap.mjs` — generates the changelog's **weekly recap from the real
-  merged-PR record** (the durable fix for the fabricated "quiet week" entries —
-  see [Weekly recap](#weekly-recap-the-durable-fix-for-fabricated-changelogs)).
-  Its workflow lives at `.github/workflows/weekly-recap.yml` (it runs in THIS
-  repo, unlike `docs-agent.yml`).
-- `weekly-recap-overrides.json` — repository-and-PR-scoped human review
-  decisions for ambiguous changes that title heuristics cannot classify
-  safely. Every override includes the reason shown in the recap PR's audit
-  trail.
+- `recap.mjs` — writes the weekly changelog entries; see
+  [Weekly changelog entries](#weekly-changelog-entries-recapmjs). Its workflow is
+  `.github/workflows/recap.yml`, in this repo.
+- `recap-omit.json` — single PRs a person judged internal, with the reason.
 - This README.
 
 ## How docs-agent drafts (canonical sources, not generated output)
@@ -79,111 +74,38 @@ invalid output do not trigger fallback. The fallback pins the same effort,
 mapping `max` to `xhigh` only for host `openrouter.ai`. Logs and PR receipts
 identify the actual serving host and model; neither includes API keys.
 
-## Weekly recap (the durable fix for fabricated changelogs)
+## Weekly changelog entries (`recap.mjs`)
 
-The changelog's weekly recaps were once written by a bot with **no visibility
-into the product repos**, which stamped boilerplate *"quiet week, no user-facing
-changes"* over weeks that actually had 250+ merged PRs, and invented overlapping
-3-day "weeks" (July 12–14, then July 14–16). `weekly-recap.mjs` makes the recap
-a pure function of ground truth so that can't happen again:
+`.github/workflows/recap.yml` runs `pipeline/recap.mjs` every Sunday at 03:00 UTC
+and commits the result to `main`. No LLM is involved.
 
-1. **7-day calendar weeks by construction.** Every recap spans exactly one
-   Sunday–Saturday calendar week. The window resolves to the most recent
-   **completed** week (the default anchor is yesterday; mid-week runs snap back
-   to the prior Saturday), so the cadence cron always captures the full prior
-   week with no same-day merges stranded. An explicit `--since`/`--until` that
-   isn't Sun–Sat is snapped to the calendar week and warns; `--force` targets an
-   exact window for historical backfill or regeneration.
-2. **Grounded in real PRs.** It collects the merged PRs in the window from all
-   six product repos via the GitHub search API (`gh api search/issues` with
-   `is:pr is:merged merged:<since>..<until>`), or from a `--prs-json` fixture
-   for replay/testing.
-3. **Transparent filtering.** Non-user-facing noise (bots, wiki op-logs, chores,
-   tests, CI) is filtered, and the dropped list *with reasons* goes into the PR
-   body — so a "quiet week" is **provably** quiet (derived from an actually-empty
-   query), never asserted. Ambiguous historical changes use exact
-   `repo#pull-request` decisions in `weekly-recap-overrides.json`; this keeps
-   reviewer judgment deterministic without broad keyword rules that could hide
-   a real product release.
-4. **Deterministic by default = zero hallucination.** The default output
-   organizes the kept PRs into **New features / Updates / Fixes** sections
-   (each bullet labeled by product) with their real titles and links — no LLM,
-   so nothing can be invented. An opt-in `--polish` mode rewrites that into
-   house-style prose under a strict "use only the listed facts" contract, and
-   keeps the raw PR list in the PR body for a human to verify the prose against.
-5. **No polish regression.** It regenerates the dated changelog collection and
-   its root landing page, never the product docs dirs, so it can't clobber the
-   hand-polished product pages (the LAY-721 drift).
-6. **The landing page stays current.** Each completed window gets a compact,
-   source-linked highlights block at the top of `changelog.mdx`, while the
-   dated entry retains the full reviewed list.
-
-### Local usage
+- **Window.** Whole Sunday–Saturday weeks. With no dates it writes the last
+  completed week plus any of the three weeks before it that has no entry, so one
+  failed run is repaired by the next. Older gaps need a manual run with dates.
+- **Source.** Merged-PR titles, grouped into New features, Updates and Fixes.
+- **What is left out.** Bots, chores, tests, CI and docs; internal areas such as
+  `fix(worker)`; "Part 1"/"phase 1" work; any PR that changed no product code
+  (research, evals, wiki records); and the PRs listed in `recap-omit.json`.
+  Every PR left out is printed in the run log with its reason.
+- **Wording.** Titles lose their prefix, ticket IDs, PR numbers and internal
+  asides. This site is public and the app repository is private, so entries never
+  link to pull requests.
+- **Hiding one PR.** Add `"<PR number>": "<why>"` to `recap-omit.json`, then
+  rewrite that week with `--force`. An existing entry is replaced in place.
 
 ```bash
-# Dry run for the default window (the most recent completed Sun–Sat week):
-node pipeline/weekly-recap.mjs --dry-run
+# Preview, or write, the last completed week and any recent gap:
+node pipeline/recap.mjs --repo smynkr/MenuMakeover --dry-run
+node pipeline/recap.mjs --repo smynkr/MenuMakeover
 
-# A specific week (snapped to the Sun–Sat calendar week containing the date;
-# this example resolves to the week ending Saturday 2026-08-01):
-node pipeline/weekly-recap.mjs --until 2026-08-01 --dry-run
+# Rewrite one week in place:
+node pipeline/recap.mjs --repo smynkr/MenuMakeover --since 2026-12-13 --until 2026-12-19 --force
 
-# An exact window for historical backfill (bypasses calendar snapping and
-# overlap guards — use for regenerating a specific week):
-node pipeline/weekly-recap.mjs --since 2026-07-19 --until 2026-07-25 --force --dry-run
-
-# Write the files locally (flat source + regenerated changelog + nav):
-node pipeline/weekly-recap.mjs
-
-# Open a draft PR against the docs repo:
-node pipeline/weekly-recap.mjs --open-pr
-
-# Optional LLM prose polish (uses your already-authed CLI; raw list stays in
-# the PR body for verification):
-node pipeline/weekly-recap.mjs --open-pr --polish --backend claude
-
-# Replay/test from a fixture instead of the GitHub API:
-node pipeline/weekly-recap.mjs --prs-json /tmp/prs.json --dry-run
-
-# Print the exact kept/dropped audit body for review or PR refresh:
-node pipeline/weekly-recap.mjs --since 2026-07-24 --until 2026-07-25 --force --print-pr-body
+npm run test:weekly-recap
 ```
 
-### Deploy (the one manual step)
-
-The workflow at `.github/workflows/weekly-recap.yml` runs every **Sunday
-02:00 UTC** (and on demand via `workflow_dispatch`). It runs after Saturday
-ends, so the window — which closes on a completed day (`until` = yesterday) —
-captures the full prior week with no same-day merges stranded between windows.
-The default deterministic path is **free** — it needs only `gh` + Node and one
-PAT. To activate it:
-
-1. Create a **fine-grained PAT**. GitHub applies one permission set across every
-   repo a token can access, so select all seven repos — the six product repos
-   (`axiomlayer`, `axiom-overwatch`, `axiom-locus`, `RouteShift`, `axiomcodex`,
-   `invest`) plus `axiom-docs` — and grant **Contents: Read & Write** and **Pull
-   requests: Read & Write**. The product repos only ever need *read* (for the
-   cross-repo merged-PR search); the write grant on them is unused but
-   unavoidable with a single token. (The default `GITHUB_TOKEN` is scoped to
-   this repo only and cannot read the other private repos, which is why a PAT
-   is required at all.)
-2. Set it as the repo secret **`DOCS_AGENT_PAT`** (Settings → Secrets and
-   variables → Actions): `gh secret set DOCS_AGENT_PAT --repo smynkr/axiom-docs`.
-3. (Optional, only for `--polish`) set one of `ANTHROPIC_API_KEY` /
-   `OPENAI_API_KEY` / `GEMINI_API_KEY`. The scheduled default does **not** use
-   these — it's deterministic and metered-key-free.
-
-Until the PAT is set, the script still works **locally** (your own `gh` auth has
-access to all the repos) — run it by hand after a quiet week and the automation
-is just the convenience layer on top.
-
----
-
-Everything below was verified against primary sources on 2026-07-22, not
-assumed. Re-verify before relying on it long-term — CLI auth flows and
-pricing both move.
-
----
+Everything below the `PRODUCT` settings in `recap.mjs`, and all of its tests, is
+identical in `menuwright-docs` and `dontdiefishing-docs`. Change both together.
 
 ## The crux question: does the subscription work in CI, or do you need a metered key?
 

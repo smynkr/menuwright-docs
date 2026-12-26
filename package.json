@@ -15,8 +15,8 @@
     "prebuild": "npm run test:links && npm run links:check",
     "test:links": "node --test scripts/check-internal-links.test.mjs scripts/docs-contracts.test.mjs scripts/next-config.test.mjs && node --experimental-strip-types --test scripts/page-context.test.mjs",
     "start": "next start",
-    "test:weekly-recap": "node --test pipeline/weekly-recap.test.mjs",
-    "test:pipeline": "node --test pipeline/weekly-recap.test.mjs pipeline/test/regression.test.mjs",
+    "test:weekly-recap": "node --test pipeline/test/recap.test.mjs",
+    "test:pipeline": "node --test pipeline/test/recap.test.mjs pipeline/test/regression.test.mjs",
     "types:check": "fumadocs-mdx && next typegen && tsc --noEmit",
     "postinstall": "fumadocs-mdx"
   },

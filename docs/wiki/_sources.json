@@ -82,7 +82,7 @@
     "menuwright/index.mdx": "16c4cf226088e6153470dd1b012a50e50a0a7c2fe32f8e3a2a1bb2b6efcf0152",
     "menuwright/menu-matrix.mdx": "721022989e0ad94452461d11ec155604beb3136f7118be90092f0b3cba6bbbf9",
     "next.config.mjs": "e829914a5f83fab8d38b7b9ef99a623d691c38790bf0be21c0fd2a07874c7fd4",
-    "package.json": "e3faaf669b7f9b476e0210916434c5c4fd8dd829c316376321127e713943757a",
+    "package.json": "58d4423e007fe38b739f6b962b39683d2b8a1553a2de420be44d14c145e57ab8",
     "pipeline/docs-agent.mjs": "27a31835822a2e7ff4eb724cec1c0429e243c94d17776383c98934b0b03d05f7",
     "pipeline/docs-agent.yml": "764320d6e87b97a6780f26f5134dd36cb86b8884fa85f65a06a60729e09e1b2c",
     "pipeline/test/regression.test.mjs": "a68b450144084ebe4d39474b8d0d1c0076c2880ee017e10301a90f28310008e7",
