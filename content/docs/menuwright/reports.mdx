@@ -1,7 +1,7 @@
 ---
 title: Reports
-description: A weekly email digest for every plan and a monthly PDF report on
-  Pro, delivered in each restaurant's local timezone.
+description: Automatic weekly email digests for every plan and a monthly PDF
+  report for Pro, delivered in each restaurant's local timezone.
 keywords:
   - weekly digest
   - monthly report
@@ -9,18 +9,17 @@ keywords:
   - email delivery
   - report schedule
   - Free plan
-  - Pro plan
 ---
 
 import { ChartLine, Rocket, Target } from 'lucide-react';
 
-MenuWright emails recurring reports to the owner of each restaurant with a completed analysis:
+MenuWright sends the following recurring reports to the owner email of each restaurant with a completed analysis:
 
 - A **weekly HTML email digest**, on every plan.
-- A **monthly PDF report** attached to an email, on **Pro**.
+- A **monthly PDF report** attached to an email, on Pro.
 
 <Callout>
-  The monthly PDF is part of **Pro**. Free and Core restaurants, including those in a complimentary Core period, receive the weekly digest only.
+  The weekly digest is available on **every plan**. The monthly PDF is part of **Pro**: Free and Core restaurants, including complimentary Core, do not receive it. On the digest, Free accounts see only a preview of the recommendation set; Core and Pro see the full set.
 </Callout>
 
 ## Weekly email digest
@@ -33,11 +32,11 @@ The weekly task renders an HTML email with:
 - Top recommendations for the week, including projected monthly impact when a recommendation has one.
 - A **View Full Dashboard** link.
 
-Core and Pro digests show up to three recommendations. Free accounts receive only the single highest-impact preview recommendation; the rest stay locked behind the paid-plan upgrade note.
+The digest template shows up to three recommendations. Free accounts receive only the single highest-impact preview recommendation; the rest stay locked behind the paid-plan upgrade note.
 
 ## Monthly PDF report
 
-On **Pro**, the monthly task renders a PDF and attaches it to an email. The report contains:
+The monthly task renders a PDF and attaches it to an email, and it runs only for Pro restaurants. The report contains:
 
 - An executive summary with total revenue, average contribution margin, and the number of analyzed items.
 - An item breakdown with each item's name, group, list price, average price paid, food cost, margin, unit mix, and quantity sold.
@@ -50,7 +49,7 @@ The PDF is generated as a real PDF. If the PDF renderer is unavailable, generati
 
 ## Who receives reports
 
-Reports go to the first active user with the **owner** role for the restaurant. The weekly digest footer says you are receiving it as an owner. Team members do not receive a separate copy through this task.
+Each delivery task sends its report to the first active user with the **owner** role for the restaurant. The weekly digest footer says you are receiving it as an owner. Team members do not receive a separate copy through this task.
 
 Reports come from `reports@menuwright.com`. Replies go to [support@menuwright.com](mailto:support@menuwright.com).
 
@@ -58,32 +57,32 @@ Reports come from `reports@menuwright.com`. Replies go to [support@menuwright.co
 
 MenuWright checks every hour and uses each restaurant's time zone:
 
-| Report            | Local send time                                 | How often                   |
-| ----------------- | ----------------------------------------------- | --------------------------- |
-| Weekly digest     | From **8 AM**                                   | About once every seven days |
-| Monthly PDF (Pro) | From **8 AM** on the **first day of the month** | Once a month                |
+| Report        | Local send time                                 | How often                   |
+| ------------- | ----------------------------------------------- | --------------------------- |
+| Weekly digest | From **8 AM**                                   | About once every seven days |
+| Monthly PDF   | From **8 AM** on the **first day of the month** | Once a month                |
 
-If a report cannot be built or sent, MenuWright tries again each hour until noon local time. After that, the weekly digest is tried again the next morning, and the monthly PDF waits until the next month. A restaurant without a completed analysis or owner email is skipped.
-
-MenuWright checks the plan when it sends the PDF. If you upgrade to Pro by 11 AM on the first, that month's PDF still goes out. If you leave Pro before the PDF is sent, you do not receive it.
+If a report cannot be built or sent, MenuWright tries again each hour until noon local time. After that, the weekly digest is tried again the next morning, and the monthly PDF waits until the next month. A restaurant without a completed analysis or owner email is skipped, and the monthly PDF also skips any restaurant that is not on Pro.
 
 The owner can change the time zone under **Restaurant Profile** in [Settings](/menuwright/account-branding). New accounts start with the time zone of the device used to sign up; older accounts stay on Eastern time until changed. The date on the monthly PDF uses the same zone.
 
 ## Plan behavior
 
-Delivery and recommendation access are separate concerns:
+The weekly digest goes to every plan and the monthly PDF goes to Pro. What a report shows depends on the plan:
 
-| Detail                   | Free                       | Core                      | Pro                                                |
-| ------------------------ | -------------------------- | ------------------------- | -------------------------------------------------- |
-| Weekly digest            | Sent with preview content  | Sent with full content    | Sent with full content                             |
-| Monthly PDF              | —                          | —                         | Sent with full content                             |
-| Recommendations included | One highest-impact preview | Up to three in the digest | Up to three in the digest; the full set in the PDF |
+| Detail                           | Free                                                              | Core                    | Pro                     |
+| -------------------------------- | ----------------------------------------------------------------- | ----------------------- | ----------------------- |
+| Weekly digest                    | Sent with preview content                                         | Sent with full content  | Sent with full content  |
+| Monthly PDF                      | Not sent                                                          | Not sent                | Sent with full content  |
+| Recommendation set in the digest | One highest-impact preview; remaining recommendations stay locked | Full recommendation set | Full recommendation set |
 
-A restaurant in a complimentary Core period gets the same digest as Core, but not the PDF. Otherwise, any plan that is not paid is treated as Free. That keeps report content aligned with the in-app recommendation preview instead of leaking the withheld set through email.
+A restaurant in a complimentary Core period receives the weekly digest with the full Core content but not the monthly PDF, because complimentary Core is not Pro. Otherwise, any plan that is not paid is treated as Free. That keeps digest content aligned with the in-app recommendation preview instead of leaking the withheld set through email.
+
+The plan is checked again just before each monthly send. A restaurant skipped for not being on Pro is not marked as sent, so upgrading on the morning of the 1st still gets that month's PDF.
 
 ## Delivery preferences
 
-The report tasks use the restaurant's configured timezone and the owner email automatically. There is no separate report-recipient or frequency selector in this flow: weekly and monthly delivery are independent recurring tasks, and the latest completed analysis is selected automatically for each send.
+The current report tasks use the restaurant's configured timezone and the owner email automatically. There is no separate report-recipient or frequency selector in this flow: weekly and monthly delivery are independent recurring tasks, and the latest completed analysis is selected automatically for each send.
 
 Reports are not marketing email. Your **Marketing emails** choice in Settings does not start or stop them.
 
@@ -93,7 +92,7 @@ To view the underlying analysis and the complete recommendation experience avail
 
 <Cards>
   <Card icon={<ChartLine />} title="Billing and usage" href="/menuwright/billing">
-    See how Free previews differ from the full recommendation set on Core and Pro.
+    See which plan receives the monthly PDF and how Free previews differ from the full set on Core and Pro.
   </Card>
 
   <Card icon={<Target />} title="Menu matrix" href="/menuwright/menu-matrix">
