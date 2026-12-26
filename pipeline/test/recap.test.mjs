@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  PRODUCT, cleanTitle, filterPRs, hasEntry, headingEndDate, parseReviewedChangelog,
+  PRODUCT, auditLine, cleanTitle, filterPRs, hasEntry, headingEndDate, parseReviewedChangelog,
   recentWeeks, renderEntry, upsertEntry, windowLabel,
 } from "../recap.mjs";
 
@@ -59,6 +59,12 @@ test("recap-omit.json leaves out single PRs and records why", () => {
   const [number, why] = Object.entries(omit)[0];
   assert.equal(reasonFor(pr("Show the result", { number: Number(number) })), `recap-omit.json: ${why}`);
   for (const [n, reason] of Object.entries(omit)) assert.ok(/^\d+$/.test(n) && reason.trim(), `bad entry ${n}`);
+});
+
+test("run logs on GitHub show PR numbers and reasons, never private titles", () => {
+  const left = { ...pr("Secret plan"), reason: "chore" };
+  assert.equal(auditLine("left out", left, { GITHUB_ACTIONS: "true" }), "  left out #90001 [chore]");
+  assert.equal(auditLine("left out", left, {}), "  left out #90001 [chore] Secret plan");
 });
 
 test("entries carry no links or PR numbers and escape MDX", () => {

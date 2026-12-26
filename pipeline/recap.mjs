@@ -8,7 +8,8 @@
  * pull-request links, PR numbers or ticket IDs, and work that changed no
  * product code (research, evals, wiki records) is left out. recap-omit.json
  * lists single PRs a person judged internal. Everything left out is logged with
- * its reason, so a quiet week stays checkable from the run log.
+ * its reason, so a quiet week stays checkable from the run log. Run logs are
+ * public too: on GitHub they show PR numbers, never titles.
  *
  * Usage:
  *   node pipeline/recap.mjs --repo smynkr/MenuMakeover [--dry-run]
@@ -345,14 +346,19 @@ export function upsertEntry(content, label, until, entry) {
 // Main
 // ---------------------------------------------------------------------------
 
+/** One audit line. Titles are private, so they are printed only outside GitHub Actions. */
+export function auditLine(what, pr, env = process.env) {
+  return `  ${what} #${pr.number}${pr.reason ? ` [${pr.reason}]` : ""}${env.GITHUB_ACTIONS ? "" : ` ${pr.title}`}`;
+}
+
 function buildEntry(repo, { since, until }) {
   const label = windowLabel(since, until);
   const { kept, dropped } = filterPRs(collectMergedPRs(repo, since, until));
   const reviewed = collectReviewed(repo, since, until);
   log(`${label} (${since} → ${until}): ${kept.length + dropped.length} merged PR(s)`);
   if (reviewed.length > 0) log(`  using ${reviewed.length} reviewed changelog entr${reviewed.length === 1 ? "y" : "ies"}, not PR titles`);
-  for (const pr of kept) log(`  ${reviewed.length > 0 ? "covered by reviewed text" : "kept"} #${pr.number} ${pr.title}`);
-  for (const pr of dropped) log(`  left out #${pr.number} [${pr.reason}] ${pr.title}`);
+  for (const pr of kept) log(auditLine(reviewed.length > 0 ? "covered by reviewed text" : "kept", pr));
+  for (const pr of dropped) log(auditLine("left out", pr));
   return { label, until, entry: renderEntry(label, { reviewed, kept }) };
 }
 

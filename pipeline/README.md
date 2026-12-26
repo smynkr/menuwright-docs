@@ -86,7 +86,8 @@ and commits the result to `main`. No LLM is involved.
 - **What is left out.** Bots, chores, tests, CI and docs; internal areas such as
   `fix(worker)`; "Part 1"/"phase 1" work; any PR that changed no product code
   (research, evals, wiki records); and the PRs listed in `recap-omit.json`.
-  Every PR left out is printed in the run log with its reason.
+  The run log lists every PR left out with its reason. That log is public, so on
+  GitHub it shows PR numbers only; a local `--dry-run` also shows titles.
 - **Wording.** Titles lose their prefix, ticket IDs, PR numbers and internal
   asides. This site is public and the app repository is private, so entries never
   link to pull requests.
