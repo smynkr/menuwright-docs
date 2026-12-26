@@ -566,16 +566,23 @@ const STANDALONE_EXCLUDE_DIRS = new Set([
   'pipeline', 'public', 'scripts',
 ]);
 
+// A standalone docs repo keeps its pages in <product>/ (what docs.json and
+// run-migration.mjs read). Only a repo without that folder uses its root.
+export function pagesAtRoot(docsRepoPath, product, standalone) {
+  return Boolean(standalone) && !existsSync(path.join(docsRepoPath, product));
+}
+
 function findCandidateDocsPages(docsRepoPath, product, keywords, maxPages, standalone) {
   // The CANONICAL authoring surface is the flat <product>/ source tree at the
   // repo root (or the site root itself with --standalone). content/docs/ is
   // generated output (run-migration.mjs rebuilds it and would silently revert
   // any draft written there), so docs-agent reads and writes the flat sources
   // and regenerates on the way out.
-  // With --standalone the site root IS the product root: flat *.mdx at the
-  // repo root, generated/structural directories excluded from candidates.
-  const productDir = standalone ? docsRepoPath : path.join(docsRepoPath, product);
-  const pages = walkMdx(productDir, { excludeDirs: standalone ? STANDALONE_EXCLUDE_DIRS : null });
+  // In a root-layout standalone repo the site root IS the product root: flat
+  // *.mdx there, generated/structural directories excluded from candidates.
+  const atRoot = pagesAtRoot(docsRepoPath, product, standalone);
+  const productDir = atRoot ? docsRepoPath : path.join(docsRepoPath, product);
+  const pages = walkMdx(productDir, { excludeDirs: atRoot ? STANDALONE_EXCLUDE_DIRS : null });
   const scored = pages.map((p) => {
     const content = readFileSync(p, "utf8").toLowerCase();
     let score = 0;
@@ -599,7 +606,7 @@ function findCandidateDocsPages(docsRepoPath, product, keywords, maxPages, stand
 // Step 3: build the prompt
 // ---------------------------------------------------------------------------
 
-function buildPrompt({ prMeta, filteredDiff, droppedPaths, oversizedPaths, candidatePages, docsRepoPath, standalone, product }) {
+export function buildPrompt({ prMeta, filteredDiff, droppedPaths, oversizedPaths, candidatePages, docsRepoPath, standalone, product }) {
   const pagesSection = candidatePages
     .map((p) => {
       const rel = path.relative(docsRepoPath, p);
@@ -608,8 +615,8 @@ function buildPrompt({ prMeta, filteredDiff, droppedPaths, oversizedPaths, candi
     })
     .join("\n\n");
 
-  // Standalone docs repos (docs.<product>.com) author flat MDX at the site
-  // root; the multi-product Axiom docs site nests one directory per product.
+  // Paths in the prompt must match the repo's real layout: a model told that
+  // pages sit at the root writes new files there that the site never reads.
   // The standalone site name is the product's brand name (--product is the
   // lowercase form), not the Axiom identity.
   const STANDALONE_SITE_NAMES = {
@@ -621,12 +628,17 @@ function buildPrompt({ prMeta, filteredDiff, droppedPaths, oversizedPaths, candi
   const siteName = standalone
     ? (STANDALONE_SITE_NAMES[product] || product.charAt(0).toUpperCase() + product.slice(1))
     : 'Axiom';
-  const sourceShape = standalone
+  const atRoot = pagesAtRoot(docsRepoPath, product, standalone);
+  const sourceShape = atRoot
     ? "authored as flat Mintlify-flavored MDX source files at the docs-repo root (the site root)"
+    : standalone
+    ? `authored as flat Mintlify-flavored MDX source files in the docs repo's \`${product}/\` folder`
     : "authored as flat Mintlify-flavored MDX source files at the docs-repo root (one directory per product)";
-  const examplePath = standalone ? "getting-started.mdx" : "layer/integrations/aws.mdx";
-  const canonicalRule = standalone
+  const examplePath = atRoot ? "getting-started.mdx" : standalone ? `${product}/getting-started.mdx` : "layer/integrations/aws.mdx";
+  const canonicalRule = atRoot
     ? "paths like `<page>.mdx` at the repo root. NEVER emit paths under `content/docs/`"
+    : standalone
+    ? `paths like \`${product}/<page>.mdx\`, exactly as shown in the page headings above. NEVER emit paths under \`content/docs/\``
     : "paths like `<product>/page.mdx` or `<product>/section/page.mdx` at the repo root. NEVER emit paths under `content/docs/`";
 
   return `You are drafting a documentation update for the ${siteName} docs site — a Fumadocs
@@ -1082,7 +1094,8 @@ async function invokeBackendWithBabysitting(backendName, prompt, timeoutMs) {
 // Step 5: parse the output contract
 // ---------------------------------------------------------------------------
 
-function parseFileBlocks(output, product, standalone) {
+export function parseFileBlocks(output, product, standalone, docsRepoPath) {
+  const atRoot = pagesAtRoot(docsRepoPath, product, standalone);
   const blocks = [];
   let m;
   FILE_BLOCK_RE.lastIndex = 0;
@@ -1092,17 +1105,24 @@ function parseFileBlocks(output, product, standalone) {
     if (path.isAbsolute(relPath) || relPath.split("/").includes("..")) {
       fail(`Backend emitted a disallowed file path: ${relPath} (absolute paths and ".." are rejected)`);
     }
+    // The site never reads a page at the root of a <product>/ repo. If the model
+    // drops the folder from a page that exists, put it back; anything else that
+    // is misplaced is rejected by the allowlist below.
+    if (standalone && !atRoot && relPath.endsWith(".mdx") && !relPath.includes("/") &&
+        existsSync(path.join(docsRepoPath, product, relPath))) {
+      log(`adding the missing "${product}/" folder to "${relPath}"`);
+      relPath = `${product}/${relPath}`;
+    }
     // Legacy compatibility: older prompts targeted the generated tree. Remap
     // content/docs/<...>/... back onto the canonical flat source so a model
     // still emitting generated paths produces a durable edit instead of a
-    // write that the next regeneration would revert. In the multi-product
-    // repo the generated path keeps its product segment
-    // (content/docs/<product>/page.mdx -> <product>/page.mdx); in a standalone
-    // repo the generated path drops the tree prefix entirely
-    // (content/docs/page.mdx -> page.mdx).
+    // write that the next regeneration would revert. In a <product>/ repo the
+    // generated path keeps its product segment
+    // (content/docs/<product>/page.mdx -> <product>/page.mdx); in a root-layout
+    // repo it drops the tree prefix entirely (content/docs/page.mdx -> page.mdx).
     if (relPath.startsWith("content/docs/")) {
       const rest = relPath.slice("content/docs/".length);
-      const remappable = standalone
+      const remappable = atRoot
         ? rest.endsWith(".mdx")
         : rest.startsWith(`${product}/`) && rest.endsWith(".mdx");
       if (remappable) {
@@ -1111,22 +1131,22 @@ function parseFileBlocks(output, product, standalone) {
       } else {
         fail(
           `Backend emitted a disallowed file path in the generated tree that cannot be remapped ` +
-          `to this product's canonical sources: ${relPath} (allowed: ${standalone ? "**/*.mdx" : `${product}/**/*.mdx`} and docs.json)`
+          `to this product's canonical sources: ${relPath} (allowed: ${atRoot ? "**/*.mdx" : `${product}/**/*.mdx`} and docs.json)`
         );
       }
     }
-    // Allowlist: this product's flat MDX sources (the site root itself with
-    // --standalone), plus docs.json (navigation) when a new page requires an
+    // Allowlist: this product's flat MDX sources (the site root itself in a
+    // root-layout repo), plus docs.json (navigation) when a new page requires an
     // entry. Everything else — generated trees, app code, configs — is
     // rejected fail-closed.
-    const isOwnProductMdx = standalone
+    const isOwnProductMdx = atRoot
       ? relPath.endsWith(".mdx") && !STANDALONE_EXCLUDE_DIRS.has(relPath.split("/")[0])
       : relPath.startsWith(`${product}/`) && relPath.endsWith(".mdx");
     const isDocsJson = relPath === "docs.json";
     if (!isOwnProductMdx && !isDocsJson) {
       fail(
         `Backend emitted a disallowed file path: ${relPath} ` +
-        `(allowed: ${standalone ? "**/*.mdx at the repo root" : `${product}/**/*.mdx`} and docs.json — the canonical flat sources)`
+        `(allowed: ${atRoot ? "**/*.mdx at the repo root" : `${product}/**/*.mdx`} and docs.json — the canonical flat sources)`
       );
     }
     blocks.push({ relPath, content: m[2] });
@@ -1652,7 +1672,7 @@ async function main() {
   const rawOutput = await invokeBackendWithBabysitting(opts.backend, prompt, opts.timeoutMs);
   writeFileSync(path.join(logDir, `${runId}-output.txt`), rawOutput, "utf8");
 
-  const fileBlocks = parseFileBlocks(rawOutput, opts.product, opts.standalone);
+  const fileBlocks = parseFileBlocks(rawOutput, opts.product, opts.standalone, opts.docsRepoPath);
   // Fail-closed no-op contract: zero FILE blocks is a legitimate no-op ONLY
   // when the model emitted the explicit ===NO-DOC-CHANGE=== sentinel (and no
   // stray ===FILE fragments). Fuzzy phrase-matching was rejected in review —
