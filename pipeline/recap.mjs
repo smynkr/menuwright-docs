@@ -7,7 +7,7 @@
  * This site is public and the app repository is private, so entries never carry
  * pull-request links, PR numbers or ticket IDs, and work that changed no
  * product code (research, evals, wiki records) is left out. recap-omit.json
- * lists single PRs a person judged internal. Everything left out is logged with
+ * lists single items a person judged internal. Everything left out is logged with
  * its reason, so a quiet week stays checkable from the run log. Run logs are
  * public too: on GitHub they show PR numbers, never titles.
  *
@@ -44,7 +44,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, "..");
 const CHANGELOG_PATH = path.join(REPO_ROOT, ...PRODUCT.changelog);
 const CATCH_UP_WEEKS = 4;
-// { "<PR number>": "<why customers should not see it>" }
+// { "<PR number, or slug of a reviewed entry>": "<why customers should not see it>" }
 const OMIT = JSON.parse(readFileSync(path.join(HERE, "recap-omit.json"), "utf8"));
 
 // ---------------------------------------------------------------------------
@@ -129,16 +129,29 @@ export function recentWeeks(today, count) {
   });
 }
 
-/** End date of a changelog heading ("December 13–19, 2026", "2026-08-10 — …"), or null. */
-export function headingEndDate(heading) {
+/** Dates a changelog heading covers ("December 13–19, 2026", "2026-08-10 — …"), or null. */
+export function headingRange(heading) {
   const iso = /^(\d{4}-\d{2}-\d{2})\b/.exec(heading);
-  if (iso) return iso[1];
-  const m = /^([A-Z][a-z]+) \d{1,2}(?:\s*–\s*(?:([A-Z][a-z]+) )?(\d{1,2}))?, (\d{4})$/.exec(heading);
+  if (iso) return { since: iso[1], until: iso[1] };
+  const m = /^([A-Z][a-z]+) (\d{1,2})(?:\s*–\s*(?:([A-Z][a-z]+) )?(\d{1,2}))?, (\d{4})$/.exec(heading);
   if (!m) return null;
-  const month = MONTHS.indexOf(m[2] || m[1]);
-  const day = m[3] || /^[A-Z][a-z]+ (\d{1,2})/.exec(heading)[1];
-  if (month < 0) return null;
-  return `${m[4]}-${String(month + 1).padStart(2, "0")}-${day.padStart(2, "0")}`;
+  const from = MONTHS.indexOf(m[1]), to = MONTHS.indexOf(m[3] || m[1]);
+  if (from < 0 || to < 0) return null;
+  const iso8601 = (y, month, d) => `${y}-${String(month + 1).padStart(2, "0")}-${d.padStart(2, "0")}`;
+  return { since: iso8601(from > to ? m[5] - 1 : m[5], from, m[2]), until: iso8601(m[5], to, m[4] || m[2]) };
+}
+
+const DAY_MS = 86400000;
+const daysIn = ({ since, until }) => (parseDate(until) - parseDate(since)) / DAY_MS + 1;
+
+/** Why a window typed by hand must not be written, or null. Rewriting an existing entry is always whole. */
+export function windowProblem(content, w, today) {
+  if (w.since > w.until) return "--since is after --until";
+  if (w.until >= today) return `the window ends ${w.until}, which is not over yet`;
+  if (hasEntry(content, windowLabel(w.since, w.until))) return null;
+  if (daysIn(w) !== 7 || parseDate(w.since).getUTCDay() !== 0) return "a new entry must cover one Sunday–Saturday week";
+  const cover = coveringEntry(content, w);
+  return cover ? `those dates are already covered by "${cover}"` : null;
 }
 
 // ---------------------------------------------------------------------------
@@ -175,36 +188,46 @@ function collectMergedPRs(repo, since, until) {
   // GitHub stops at 1000 results; a short list must never read as a quiet week.
   if (!Number.isInteger(total) || nodes.length !== total)
     fail(`${repo} search returned ${nodes.length} of ${total} PRs — narrow the window or check access`);
+  // The search lists 100 files per PR; ask for the rest of a larger one.
+  const allFiles = (pr) => {
+    const listed = (pr.files?.nodes ?? []).map((f) => f.path);
+    if ((pr.changedFiles ?? 0) <= listed.length) return listed;
+    return run("gh", ["api", "--paginate", `repos/${repo}/pulls/${pr.number}/files?per_page=100`, "--jq", ".[].filename"]).stdout.trim().split("\n");
+  };
   return nodes.map((pr) => ({
     number: pr.number,
     title: pr.title,
     mergedAt: pr.mergedAt || "",
     author: pr.author?.login || "",
-    files: (pr.files?.nodes ?? []).map((f) => f.path),
-    filesTruncated: (pr.changedFiles ?? 0) > (pr.files?.nodes ?? []).length,
+    files: allFiles(pr),
   })).sort((a, b) => b.mergedAt.localeCompare(a.mergedAt) || b.number - a.number);
 }
 
 /**
- * Entries of a reviewed changelog module, read as text (never executed).
- * Fails instead of returning a short list if the file stops matching.
+ * Entries of a reviewed changelog module, read as text (never executed). The
+ * array may hold only object literals with string fields, and comments; anything
+ * else (a spread, a constant, a template) fails instead of returning a short list.
  */
 export function parseReviewedChangelog(source) {
-  const start = source.indexOf("CHANGELOG_ENTRIES");
-  if (start === -1) throw new Error("reviewed changelog has no CHANGELOG_ENTRIES");
-  const body = source.slice(start);
+  const array = /\bCHANGELOG_ENTRIES\b[^=]*=\s*\[([\s\S]*?\n)\];/.exec(source);
+  if (!array) throw new Error("reviewed changelog has no CHANGELOG_ENTRIES array");
+  const string = `"(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'`;
+  const gap = "(?:\\s|//[^\\n]*|/\\*[\\s\\S]*?\\*/)*";
+  const item = new RegExp(`${gap}\\{((?:${gap}\\w+:\\s*(?:${string})\\s*,?)+)${gap}\\},?${gap}`, "y");
+  const field = new RegExp(`(\\w+):\\s*(${string})`, "g");
+  const decode = (raw) => JSON.parse(raw[0] === '"' ? raw
+    : `"${raw.slice(1, -1).replace(/\\.|"/g, (c) => (c === "\\'" ? "'" : c === '"' ? '\\"' : c))}"`);
   const entries = [];
-  const field = /\b(slug|date|change|surface|commit|note):\s*("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')/g;
-  for (const [, key, raw] of body.matchAll(field)) {
-    const value = JSON.parse(raw[0] === '"' ? raw : `"${raw.slice(1, -1).replace(/\\'/g, "'").replace(/"/g, '\\"')}"`);
-    if (key === "slug") entries.push({});
-    if (entries.length === 0) throw new Error("reviewed changelog entry does not start with slug");
-    entries[entries.length - 1][key] = value;
+  for (let at = 0; at < array[1].length; at = item.lastIndex) {
+    item.lastIndex = at;
+    const match = item.exec(array[1]);
+    if (!match) throw new Error(`reviewed changelog did not parse cleanly after ${entries.length} entries`);
+    const entry = Object.fromEntries([...match[1].matchAll(field)].map(([, key, raw]) => [key, decode(raw)]));
+    if (!entry.slug || !/^\d{4}-\d{2}-\d{2}$/.test(entry.date || "") || !entry.change || !entry.surface)
+      throw new Error(`reviewed changelog did not parse cleanly: entry ${entries.length + 1} is incomplete`);
+    entries.push(entry);
   }
-  const expected = (body.match(/^\s*slug:/gm) || []).length;
-  const complete = entries.every((e) => e.slug && /^\d{4}-\d{2}-\d{2}$/.test(e.date || "") && e.change && e.surface);
-  if (entries.length === 0 || entries.length !== expected || !complete)
-    throw new Error(`reviewed changelog did not parse cleanly (${entries.length} of ${expected} entries)`);
+  if (entries.length === 0) throw new Error("reviewed changelog did not parse cleanly: it is empty");
   return entries;
 }
 
@@ -215,7 +238,7 @@ function collectReviewed(repo, since, until) {
   ]);
   let entries;
   try { entries = parseReviewedChangelog(res.stdout); } catch (err) { fail(err.message); }
-  return entries.filter((e) => e.date >= since && e.date <= until);
+  return entries.filter((e) => e.date >= since && e.date <= until && !OMIT[e.slug]);
 }
 
 // ---------------------------------------------------------------------------
@@ -233,11 +256,10 @@ const NOISE_RULES = [
   [/^style(\(|:)/i, "style-only"],
   [/^refactor(\(|:)/i, "refactor"],
   [/^(feat|fix|perf)\((worker|db|evals?|ci|deps|infra|harness|docs-agent|wiki)\)/i, "internal area"],
-  [/\b(part|phase) \d/i, "one part of unfinished work"],
+  [/\([^)]*\bpart \d+\)/i, "one part of unfinished work"],
 ];
 
 function changesProduct(pr) {
-  if (pr.filesTruncated) return true; // too many files to list: never hide it on partial evidence
   return pr.files.some((f) =>
     PRODUCT.productPaths.some((re) => re.test(f)) && !TEST_FILE.test(f) && f !== PRODUCT.reviewedChangelog?.path);
 }
@@ -247,11 +269,11 @@ export function filterPRs(prs) {
   for (const pr of prs) {
     const rule = NOISE_RULES.find(([re]) => re.test(pr.title));
     const reason =
-      pr.author && BOT_AUTHORS.test(pr.author) ? `bot (${pr.author})`
+      pr.author && BOT_AUTHORS.test(pr.author) ? "bot"
       : rule ? rule[1]
       : OMIT[pr.number] ? `recap-omit.json: ${OMIT[pr.number]}`
       : !changesProduct(pr) ? "no product code changed"
-      : !cleanTitle(pr.title) ? "no public wording in the title"
+      : !/\S\s+\S/.test(cleanTitle(pr.title)) ? "no public wording in the title"
       : null;
     if (reason) dropped.push({ ...pr, reason });
     else kept.push(pr);
@@ -271,20 +293,27 @@ const INTERNAL_ASIDE = new RegExp(
   `\\s*[([][^()[\\]]*(?:${TICKETS}|#\\d+|\\bowner (?:yes|sign-off)\\b|\\bP\\d\\b)[^()[\\]]*[)\\]]`, "gi");
 const LEADING_TICKET = new RegExp(`^${TICKETS}(?:\\s+(?:follow-up|(?:phase|slice) \\d+))?\\s*[:·•—–-]?\\s*`, "i");
 // "Show X and test Y offline": the PR ships X; the offline half is research.
-const OFFLINE_TAIL = /\s+and [^,]*\boffline$/i;
+const OFFLINE_TAIL = /\s+and (?:test|evaluate|measure|compare|replay|rehearse|backtest)\b[^,]*\boffline$/i;
 const INLINE_TICKET = new RegExp(`${TICKETS}\\s*`, "gi");
 
 /** A PR title as a customer should see it: no prefix, ticket ID, PR number or internal aside. */
 export function cleanTitle(title) {
   const text = title
     .replace(CONVENTIONAL_PREFIX, "")
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1") // Markdown link or image: keep its words
+    .replace(/https?:\/\/\S+/g, "")
     .replace(INTERNAL_ASIDE, "")
+    .replace(/\s*#\d+\b/g, "")
     .replace(LEADING_TICKET, "")
     .replace(INLINE_TICKET, "")
     .replace(OFFLINE_TAIL, "")
     .replace(/\s{2,}/g, " ")
     .replace(/^[\s:·•—–,;-]+|[\s:·•—–,;-]+$/g, "");
   return /^[a-z][a-z]/.test(text) ? text[0].toUpperCase() + text.slice(1) : text;
+}
+/** What in an entry must never be published here, or null. */
+export function privateReference(entry) {
+  return new RegExp(`${TICKETS}|github\\.com/smynkr/[^\\s)]*`, "i").exec(entry)?.[0] ?? null;
 }
 function escapeMdx(s) {
   return String(s).replace(/[<>{}]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "{": "&lbrace;", "}": "&rbrace;" }[c]));
@@ -301,7 +330,9 @@ const SECTION_ORDER = ["features", "updates", "fixes"];
 export function renderEntry(label, { reviewed, kept }) {
   const lines = [`## ${label}`, ""];
   if (reviewed.length > 0) {
-    for (const e of reviewed) lines.push(`- **${escapeMdx(e.surface)}:** ${escapeMdx(e.change)}`);
+    if (reviewed.length > 1) lines.push("Newest first. A later change can replace an earlier one.", "");
+    const oneLine = (s) => escapeMdx(s.replace(/\s+/g, " ").trim());
+    for (const e of reviewed) lines.push(`- **${oneLine(e.surface)}:** ${oneLine(e.change)}`);
     lines.push("");
   } else if (kept.length === 0) {
     lines.push("No customer-facing changes.", "");
@@ -329,6 +360,14 @@ export function hasEntry(content, label) {
   return headings(content).some((h) => h.text === label);
 }
 
+/** The entry of a week or longer that shares days with this window. Short hand-written notes do not count. */
+export function coveringEntry(content, { since, until }) {
+  return headings(content).map((h) => h.text).find((text) => {
+    const range = headingRange(text);
+    return range && daysIn(range) >= 7 && range.since <= until && range.until >= since;
+  }) ?? null;
+}
+
 /** Replace the entry for this window in place, or insert it in date order (newest first). */
 export function upsertEntry(content, label, until, entry) {
   const all = headings(content);
@@ -337,7 +376,7 @@ export function upsertEntry(content, label, until, entry) {
     const end = all[existing + 1]?.index ?? content.length;
     return content.slice(0, all[existing].index) + entry + "\n" + content.slice(end);
   }
-  const older = all.find((h) => { const end = headingEndDate(h.text); return end !== null && end < until; });
+  const older = all.find((h) => { const range = headingRange(h.text); return range && range.until < until; });
   if (!older) return `${content.trimEnd()}\n\n${entry}`;
   return content.slice(0, older.index) + entry + "\n" + content.slice(older.index);
 }
@@ -357,9 +396,11 @@ function buildEntry(repo, { since, until }) {
   const reviewed = collectReviewed(repo, since, until);
   log(`${label} (${since} → ${until}): ${kept.length + dropped.length} merged PR(s)`);
   if (reviewed.length > 0) log(`  using ${reviewed.length} reviewed changelog entr${reviewed.length === 1 ? "y" : "ies"}, not PR titles`);
-  for (const pr of kept) log(auditLine(reviewed.length > 0 ? "covered by reviewed text" : "kept", pr));
+  for (const pr of kept) log(auditLine(reviewed.length > 0 ? "not used, reviewed text instead" : "kept", pr));
   for (const pr of dropped) log(auditLine("left out", pr));
-  return { label, until, entry: renderEntry(label, { reviewed, kept }) };
+  const entry = renderEntry(label, { reviewed, kept });
+  if (privateReference(entry)) fail(`the entry for ${label} still has a ticket ID or private link; fix the source or add it to recap-omit.json`);
+  return { label, until, entry };
 }
 
 function main() {
@@ -367,18 +408,20 @@ function main() {
   if (!existsSync(CHANGELOG_PATH)) fail(`changelog not found at ${CHANGELOG_PATH}`);
   let content = readFileSync(CHANGELOG_PATH, "utf8");
 
-  let windows;
+  const today = fmtDate(new Date());
+  let todo;
   if (opts.since || opts.until) {
     const until = opts.until || fmtDate(addDays(parseDate(opts.since), 6));
-    windows = [{ since: opts.since || fmtDate(addDays(parseDate(until), -6)), until }];
+    const w = { since: opts.since || fmtDate(addDays(parseDate(until), -6)), until };
+    const problem = windowProblem(content, w, today);
+    if (problem) fail(problem);
+    todo = [w].filter(() => opts.force || !hasEntry(content, windowLabel(w.since, w.until)));
   } else {
-    windows = recentWeeks(fmtDate(new Date()), CATCH_UP_WEEKS);
-    if (opts.force) windows = windows.slice(-1);
+    const weeks = recentWeeks(today, CATCH_UP_WEEKS);
+    todo = weeks.filter((w, i) => (opts.force && i === weeks.length - 1) || !coveringEntry(content, w));
   }
-  if (windows.some((w) => w.since > w.until)) fail("--since is after --until");
 
   log(`repo: ${opts.repo}`);
-  const todo = windows.filter((w) => opts.force || !hasEntry(content, windowLabel(w.since, w.until)));
   if (todo.length === 0) { log("every week in range already has an entry. Pass --force to rewrite one."); return; }
 
   for (const w of todo) {

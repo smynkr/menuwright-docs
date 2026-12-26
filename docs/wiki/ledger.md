@@ -4,7 +4,7 @@ category: current-state
 updated: 2026-12-25
 summary: Dated durable facts and their source anchors
 nav_order: 130
-sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx"]
+sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json"]
 ---
 
 # Durable ledger

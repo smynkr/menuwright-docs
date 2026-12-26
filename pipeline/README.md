@@ -81,17 +81,18 @@ and commits the result to `main`. No LLM is involved.
 
 - **Window.** Whole Sunday–Saturday weeks. With no dates it writes the last
   completed week plus any of the three weeks before it that has no entry, so one
-  failed run is repaired by the next. Older gaps need a manual run with dates.
+  failed run is repaired by the next. Older gaps need a manual run with dates: one
+  finished Sunday–Saturday week that no other entry covers.
 - **Source.** Merged-PR titles, grouped into New features, Updates and Fixes.
 - **What is left out.** Bots, chores, tests, CI and docs; internal areas such as
-  `fix(worker)`; "Part 1"/"phase 1" work; any PR that changed no product code
+  `fix(worker)`; "(Part 1)" work; any PR that changed no product code
   (research, evals, wiki records); and the PRs listed in `recap-omit.json`.
   The run log lists every PR left out with its reason. That log is public, so on
   GitHub it shows PR numbers only; a local `--dry-run` also shows titles.
-- **Wording.** Titles lose their prefix, ticket IDs, PR numbers and internal
+- **Wording.** Titles lose their prefix, ticket IDs, PR numbers, links and internal
   asides. This site is public and the app repository is private, so entries never
-  link to pull requests.
-- **Hiding one PR.** Add `"<PR number>": "<why>"` to `recap-omit.json`, then
+  link to pull requests, and a run fails if a ticket ID or private link is left.
+- **Hiding one item.** Add `"<PR number>": "<why>"` to `recap-omit.json`, then
   rewrite that week with `--force`. An existing entry is replaced in place.
 
 ```bash

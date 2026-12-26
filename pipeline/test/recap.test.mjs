@@ -4,15 +4,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  PRODUCT, auditLine, cleanTitle, filterPRs, hasEntry, headingEndDate, parseReviewedChangelog,
-  recentWeeks, renderEntry, upsertEntry, windowLabel,
+  PRODUCT, auditLine, cleanTitle, coveringEntry, filterPRs, hasEntry, headingRange, parseReviewedChangelog,
+  privateReference, recentWeeks, renderEntry, upsertEntry, windowLabel, windowProblem,
 } from "../recap.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const T = PRODUCT.ticketPrefixes[0];
 const PRODUCT_FILE = { MENU: "frontend/src/app/page.tsx", DDF: "apps/web/src/app/page.tsx" }[T];
 const RESEARCH_FILE = { MENU: "backend/scripts/mock_eval/run.py", DDF: "docs/research/notes.md" }[T];
-const pr = (title, over = {}) => ({ number: 90001, title, author: "someone", files: [PRODUCT_FILE], filesTruncated: false, ...over });
+const pr = (title, over = {}) => ({ number: 90001, title, author: "someone", files: [PRODUCT_FILE], ...over });
 const reasonFor = (p) => filterPRs([p]).dropped[0]?.reason;
 
 test("titles lose prefixes, ticket IDs, PR numbers and internal asides", () => {
@@ -29,6 +29,11 @@ test("titles lose prefixes, ticket IDs, PR numbers and internal asides", () => {
     [`Search chips (#206)`, "Search chips"],
     [`Pricing simulator (roadmap P0)`, "Pricing simulator"],
     [`Ask which assumption matters and test proposal pools offline`, "Ask which assumption matters"],
+    [`Fix the export #321`, "Fix the export"],
+    [`Show [the details](https://github.com/smynkr/x/pull/3) sooner`, "Show the details sooner"],
+    [`Show the map https://github.com/smynkr/x/pull/3`, "Show the map"],
+    // Only offline testing is research; an offline feature is a feature.
+    [`Show saved maps and make them available offline`, "Show saved maps and make them available offline"],
     // An area name is not a conventional prefix, and brand casing survives.
     [`Square sales: skip zero lines`, "Square sales: skip zero lines"],
     [`iOS notification fix`, "iOS notification fix"],
@@ -41,24 +46,25 @@ test("work that changed no product code is left out, with a reason", () => {
   assert.equal(reasonFor(pr("Replay forecasts to test agreement", { files: [RESEARCH_FILE, "docs/wiki/log.md"] })), "no product code changed");
   assert.equal(reasonFor(pr("Cover the page", { files: [PRODUCT_FILE.replace(".tsx", ".test.tsx")] })), "no product code changed");
   assert.equal(reasonFor(pr("Show the result")), undefined);
-  // Mixed PRs still count, and an unlistably large PR is never hidden on partial evidence.
+  // A PR that touches both still counts.
   assert.equal(reasonFor(pr("Show the result", { files: [RESEARCH_FILE, PRODUCT_FILE] })), undefined);
-  assert.equal(reasonFor(pr("Big redesign", { files: [RESEARCH_FILE], filesTruncated: true })), undefined);
 });
 
 test("internal, unfinished, bot and title-less PRs are left out", () => {
   assert.equal(reasonFor(pr("fix(worker): use a fixed pool")), "internal area");
   assert.equal(reasonFor(pr(`feat(mobile): session controller (${T}-218 Part 2)`)), "one part of unfinished work");
-  assert.equal(reasonFor(pr("Bump next", { author: "dependabot" })), "bot (dependabot)");
+  assert.equal(reasonFor(pr("Bump next", { author: "dependabot" })), "bot");
+  assert.equal(reasonFor(pr("Release phase 2 of the dashboard")), undefined);
   assert.equal(reasonFor(pr(`fix: ${T}-51`)), "no public wording in the title");
+  assert.equal(reasonFor(pr("Fix #206")), "no public wording in the title");
   assert.equal(reasonFor(pr("docs(wiki): record the release")), "docs-only");
 });
 
 test("recap-omit.json leaves out single PRs and records why", () => {
   const omit = JSON.parse(readFileSync(path.join(ROOT, "pipeline/recap-omit.json"), "utf8"));
-  const [number, why] = Object.entries(omit)[0];
+  const [number, why] = Object.entries(omit).find(([key]) => /^\d+$/.test(key));
   assert.equal(reasonFor(pr("Show the result", { number: Number(number) })), `recap-omit.json: ${why}`);
-  for (const [n, reason] of Object.entries(omit)) assert.ok(/^\d+$/.test(n) && reason.trim(), `bad entry ${n}`);
+  for (const [n, reason] of Object.entries(omit)) assert.ok(/^(\d+|[a-z][a-z0-9-]+)$/.test(n) && reason.trim(), `bad entry ${n}`);
 });
 
 test("run logs on GitHub show PR numbers and reasons, never private titles", () => {
@@ -81,6 +87,15 @@ test("entries carry no links or PR numbers and escape MDX", () => {
 test("reviewed entries replace PR titles", () => {
   const entry = renderEntry("X", { reviewed: [{ surface: "Maps", change: "Maps load faster." }], kept: [pr("Add a chart")] });
   assert.equal(entry, "## X\n\n- **Maps:** Maps load faster.\n");
+  // Several changes to one thing can land in a week, so the order is stated; text stays on one line.
+  const two = renderEntry("X", { reviewed: [{ surface: "Maps", change: "New.\n## Not a heading" }, { surface: "Maps", change: "Old." }], kept: [] });
+  assert.equal(two, "## X\n\nNewest first. A later change can replace an earlier one.\n\n- **Maps:** New. ## Not a heading\n- **Maps:** Old.\n");
+});
+
+test("ticket IDs and private links are caught whatever the source", () => {
+  assert.equal(privateReference(`- **Maps:** Faster (${T}-12).`), `${T}-12`);
+  assert.equal(privateReference("- See https://github.com/smynkr/app/pull/9)."), "github.com/smynkr/app/pull/9");
+  assert.equal(privateReference("- Channel 16, GSM-7, #4 on the chart"), null);
 });
 
 test("the reviewed changelog parser is exact or fails", () => {
@@ -90,10 +105,16 @@ test("the reviewed changelog parser is exact or fails", () => {
   assert.deepEqual(parseReviewedChangelog(wrap(field(good))), [
     { slug: "a", date: "2026-12-14", change: 'Says "hi"; date: "no" {x}', surface: 'Maps, it\'s "new"', commit: "abc1234" },
   ]);
+  const single = field({ ...good, change: `'Says \\"hi\\" and "bye"'` });
+  assert.equal(parseReviewedChangelog(wrap(single))[0].change, 'Says "hi" and "bye"');
+  const draft = `  /*\n${field({ ...good, slug: '"draft"' })}\n  */`;
+  assert.deepEqual(parseReviewedChangelog(wrap("  // newest first", field(good), draft, field(good))).map((e) => e.slug), ["a", "a"]);
   assert.throws(() => parseReviewedChangelog("export const OTHER = [];"), /no CHANGELOG_ENTRIES/);
   assert.throws(() => parseReviewedChangelog(wrap()), /did not parse cleanly/);
-  assert.throws(() => parseReviewedChangelog(wrap(field({ ...good, change: "`template`" }))), /did not parse cleanly/);
-  assert.throws(() => parseReviewedChangelog(wrap(field(good), field({ ...good, slug: "SLUG_CONST" }))), /did not parse cleanly/);
+  const { change: _, ...incomplete } = good;
+  assert.throws(() => parseReviewedChangelog(wrap(field(incomplete))), /entry 1 is incomplete/);
+  for (const bad of [field({ ...good, change: "`template`" }), field({ ...good, slug: "SLUG_CONST" }), "  ...olderEntries,", "  LATEST,"])
+    assert.throws(() => parseReviewedChangelog(wrap(field(good), bad)), /did not parse cleanly after 1 entries/);
 });
 
 test("weeks are whole Sunday–Saturday weeks, whatever day the job runs", () => {
@@ -106,11 +127,27 @@ test("weeks are whole Sunday–Saturday weeks, whatever day the job runs", () =>
 });
 
 test("heading dates parse, and unknown headings are ignored", () => {
-  assert.equal(headingEndDate("December 13–19, 2026"), "2026-12-19");
-  assert.equal(headingEndDate("November 29 – December 5, 2026"), "2026-12-05");
-  assert.equal(headingEndDate("October 10, 2026"), "2026-10-10");
-  assert.equal(headingEndDate("2026-08-10 — Documentation rebuild"), "2026-08-10");
-  assert.equal(headingEndDate("Unreleased"), null);
+  assert.deepEqual(headingRange("December 13–19, 2026"), { since: "2026-12-13", until: "2026-12-19" });
+  assert.deepEqual(headingRange("November 29 – December 5, 2026"), { since: "2026-11-29", until: "2026-12-05" });
+  assert.deepEqual(headingRange("December 27 – January 2, 2027"), { since: "2026-12-27", until: "2027-01-02" });
+  assert.deepEqual(headingRange("October 10, 2026"), { since: "2026-10-10", until: "2026-10-10" });
+  assert.deepEqual(headingRange("2026-08-10 — Documentation rebuild"), { since: "2026-08-10", until: "2026-08-10" });
+  assert.equal(headingRange("Unreleased"), null);
+});
+
+test("dates typed by hand cannot add an unfinished, partial or overlapping week", () => {
+  const doc = "## December 13–19, 2026\n\nx\n\n## December 8, 2026\n\nx\n\n## July 1 – August 8, 2026\n\nx\n";
+  const today = "2026-12-25";
+  const problem = (since, until) => windowProblem(doc, { since, until }, today);
+  assert.match(problem("2026-12-20", "2026-12-26"), /not over yet/);
+  assert.match(problem("2026-12-19", "2026-12-25"), /not over yet/);
+  assert.match(problem("2026-12-14", "2026-12-20"), /Sunday–Saturday/);
+  assert.match(problem("2026-11-30", "2026-12-02"), /Sunday–Saturday/);
+  assert.match(problem("2026-07-26", "2026-08-01"), /already covered by "July 1 – August 8, 2026"/);
+  assert.match(problem("2026-12-05", "2026-12-01"), /after/);
+  assert.equal(problem("2026-07-01", "2026-08-08"), null); // rewriting an entry that exists
+  assert.equal(problem("2026-12-06", "2026-12-12"), null); // a one-day note does not cover its week
+  assert.equal(coveringEntry(doc, { since: "2026-12-06", until: "2026-12-12" }), null);
 });
 
 test("a missed week goes into date order and a rewrite stays in place", () => {
