@@ -575,7 +575,8 @@ export function pagesAtRoot(docsRepoPath, product, standalone) {
 // The weekly recap job (recap.mjs) owns this page. A draft that also edits it
 // duplicates those entries and can delete older ones.
 function isWeeklyChangelog(relPath, product, atRoot) {
-  return path.posix.normalize(relPath).toLowerCase() === (atRoot ? "changelog.mdx" : `${product}/changelog.mdx`);
+  const page = atRoot ? "changelog.mdx" : `${product}/changelog.mdx`;
+  return path.posix.normalize(relPath).toLowerCase() === page.toLowerCase();
 }
 
 function findCandidateDocsPages(docsRepoPath, product, keywords, maxPages, standalone) {
@@ -1702,7 +1703,9 @@ async function main() {
   if (fileBlocks.length < emittedBlocks.length) {
     log("ignoring the draft's changelog edit: the weekly recap job writes that page.");
     if (fileBlocks.length === 0) {
-      if (rawOutput.match(/^===FILE:/gm).length > emittedBlocks.length) {
+      // Any marker left outside a complete block means the response was cut off.
+      const leftover = rawOutput.replace(FILE_BLOCK_RE, "").replace("===NO-DOC-CHANGE===", "");
+      if (/^==/m.test(leftover)) {
         fail("the draft's changelog edit was ignored, but another FILE block is incomplete: this is a malformed response, not a changelog-only draft.");
       }
       log("the draft only edited the changelog, so there is no page to update. No PR opened.");

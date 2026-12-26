@@ -644,11 +644,19 @@ test("T14: drafts never touch the changelog the weekly job writes", async (t) =>
     assert.match(result.stdout, /only edited the changelog.*No PR opened/);
     assert.ok(!ghCalls(sandbox.ghLogPath).some((call) => call.startsWith("pr create")));
   });
-  await t.test("a cut-off page edit beside a changelog edit fails", () => {
-    const sandbox = setup(fileBlock("# Changelog\n", "layer/changelog.mdx") + "===FILE: layer/reference.mdx===\n# Refer");
+  for (const cutOff of ["===FILE: layer/reference.mdx===\n# Refer", "===FILE: layer/ref", "===FILE", "==="]) {
+    await t.test(`a changelog edit followed by a response cut off at ${JSON.stringify(cutOff)} fails`, () => {
+      const sandbox = setup(fileBlock("# Changelog\n", "layer/changelog.mdx") + cutOff);
+      const result = sandbox.run({ standalone: true });
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, /another FILE block is incomplete/);
+    });
+  }
+  await t.test("a changelog edit beside the no-change marker is still a no-op", () => {
+    const sandbox = setup(fileBlock("# Changelog\n", "layer/changelog.mdx") + "===NO-DOC-CHANGE===\nOnly release notes.\n");
     const result = sandbox.run({ standalone: true });
-    assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /another FILE block is incomplete/);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /No PR opened/);
   });
   await t.test("the changelog is not offered as a candidate page", () => {
     const sandbox = setup(fileBlock(page));
