@@ -572,6 +572,12 @@ export function pagesAtRoot(docsRepoPath, product, standalone) {
   return Boolean(standalone) && !existsSync(path.join(docsRepoPath, product));
 }
 
+// The weekly recap job (recap.mjs) owns this page. A draft that also edits it
+// duplicates those entries and can delete older ones.
+function isWeeklyChangelog(relPath, product, atRoot) {
+  return path.posix.normalize(relPath).toLowerCase() === (atRoot ? "changelog.mdx" : `${product}/changelog.mdx`);
+}
+
 function findCandidateDocsPages(docsRepoPath, product, keywords, maxPages, standalone) {
   // The CANONICAL authoring surface is the flat <product>/ source tree at the
   // repo root (or the site root itself with --standalone). content/docs/ is
@@ -582,7 +588,8 @@ function findCandidateDocsPages(docsRepoPath, product, keywords, maxPages, stand
   // *.mdx there, generated/structural directories excluded from candidates.
   const atRoot = pagesAtRoot(docsRepoPath, product, standalone);
   const productDir = atRoot ? docsRepoPath : path.join(docsRepoPath, product);
-  const pages = walkMdx(productDir, { excludeDirs: atRoot ? STANDALONE_EXCLUDE_DIRS : null });
+  const pages = walkMdx(productDir, { excludeDirs: atRoot ? STANDALONE_EXCLUDE_DIRS : null })
+    .filter((p) => !isWeeklyChangelog(path.relative(docsRepoPath, p), product, atRoot));
   const scored = pages.map((p) => {
     const content = readFileSync(p, "utf8").toLowerCase();
     let score = 0;
@@ -694,6 +701,8 @@ Rules:
   line containing exactly \`===NO-DOC-CHANGE===\` followed by a one-paragraph
   plain-text explanation of why no doc change is needed. Without that exact
   marker, zero FILE blocks is treated as a malformed response.
+- Never emit \`${atRoot ? "" : `${product}/`}changelog.mdx\`. A weekly job writes the changelog. If a
+  changelog line is all this PR needs, that counts as no doc change.
 - Do not wrap FILE blocks in markdown code fences.
 - Do not invent new pages outside the candidate list unless the diff clearly
   introduces a wholly new feature with no existing page — if you do, briefly
@@ -1672,13 +1681,13 @@ async function main() {
   const rawOutput = await invokeBackendWithBabysitting(opts.backend, prompt, opts.timeoutMs);
   writeFileSync(path.join(logDir, `${runId}-output.txt`), rawOutput, "utf8");
 
-  const fileBlocks = parseFileBlocks(rawOutput, opts.product, opts.standalone, opts.docsRepoPath);
+  const emittedBlocks = parseFileBlocks(rawOutput, opts.product, opts.standalone, opts.docsRepoPath);
   // Fail-closed no-op contract: zero FILE blocks is a legitimate no-op ONLY
   // when the model emitted the explicit ===NO-DOC-CHANGE=== sentinel (and no
   // stray ===FILE fragments). Fuzzy phrase-matching was rejected in review —
   // "No documentation update was generated: output truncated" must FAIL.
   if (
-    fileBlocks.length === 0 &&
+    emittedBlocks.length === 0 &&
     (rawOutput.includes("===FILE") || !rawOutput.includes("===NO-DOC-CHANGE==="))
   ) {
     fail(
@@ -1686,6 +1695,19 @@ async function main() {
       `===NO-DOC-CHANGE=== sentinel — this is a malformed response, not a real no-op. Full output ` +
       `saved to ${path.join(logDir, `${runId}-output.txt`)} for inspection.`
     );
+  }
+
+  const atRoot = pagesAtRoot(opts.docsRepoPath, opts.product, opts.standalone);
+  const fileBlocks = emittedBlocks.filter((b) => !isWeeklyChangelog(b.relPath, opts.product, atRoot));
+  if (fileBlocks.length < emittedBlocks.length) {
+    log("ignoring the draft's changelog edit: the weekly recap job writes that page.");
+    if (fileBlocks.length === 0) {
+      if (rawOutput.match(/^===FILE:/gm).length > emittedBlocks.length) {
+        fail("the draft's changelog edit was ignored, but another FILE block is incomplete: this is a malformed response, not a changelog-only draft.");
+      }
+      log("the draft only edited the changelog, so there is no page to update. No PR opened.");
+      return;
+    }
   }
 
   const result = applyChangesAndOpenPR(opts, {

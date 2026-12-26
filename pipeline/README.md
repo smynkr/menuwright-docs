@@ -33,7 +33,8 @@ root (`layer/`, `overwatch/`, `locus/`, `routeshift/`, `codex/`, `invest/`);
 
 1. **Candidate discovery reads the flat sources** (`<product>/**.mdx`), scored
    by keyword overlap with the filtered diff (falling back to the product
-   index page when nothing matches).
+   index page when nothing matches). `<product>/changelog.mdx` is left out:
+   `recap.mjs` writes it every week, so any draft edit to it is ignored.
 2. **The output contract only permits canonical paths**: `<product>/**/*.mdx`
    for the run's product, plus `docs.json` when a brand-new page needs a
    navigation entry. Anything else — another product's pages, `content/docs/`,
