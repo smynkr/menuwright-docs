@@ -14,7 +14,7 @@ interface MermaidProps {
 
 /**
  * Renders a Mermaid diagram themed to the MenuWright palette. Re-renders on
- * theme change so diagrams stay legible in both the void and on paper.
+ * theme change so diagrams stay legible in both the light and the dark theme.
  *
  * Usage in MDX:
  *   <Mermaid chart={`flowchart LR\n  A --> B`} caption="Request flow" />
@@ -31,27 +31,27 @@ export function Mermaid({ chart, caption, mobileScroll = false }: MermaidProps) 
     async function render() {
       try {
         const mermaid = (await import('mermaid')).default;
-        const dark = resolvedTheme !== 'light';
+        const dark = resolvedTheme === 'dark';
 
         mermaid.initialize({
           startOnLoad: false,
           theme: 'base',
           securityLevel: 'loose',
           themeVariables: {
-            fontFamily: 'Inter, system-ui, sans-serif',
+            fontFamily: 'var(--font-geist-sans), system-ui, sans-serif',
             background: 'transparent',
-            primaryColor: dark ? '#161616' : '#f4f4f5',
-            primaryTextColor: dark ? '#e8e8e8' : '#161616',
-            primaryBorderColor: dark ? '#3a3a3a' : '#d4d4d8',
-            lineColor: dark ? '#6a6a6a' : '#9ca3af',
-            secondaryColor: dark ? '#111111' : '#ececee',
-            tertiaryColor: dark ? '#0f0f0f' : '#fafafa',
-            mainBkg: dark ? '#161616' : '#f4f4f5',
-            nodeBorder: dark ? '#3a3a3a' : '#d4d4d8',
-            clusterBkg: dark ? '#101010' : '#f7f7f8',
-            clusterBorder: dark ? '#2a2a2a' : '#e2e2e4',
-            edgeLabelBackground: dark ? '#0a0a0a' : '#fafafa',
-            textColor: dark ? '#b0b0b0' : '#52525b',
+            primaryColor: dark ? '#1b302a' : '#f5eedc',
+            primaryTextColor: dark ? '#e3e6dc' : '#21231d',
+            primaryBorderColor: dark ? '#5f766b' : '#a69c82',
+            lineColor: dark ? '#b1bdb4' : '#5b5a4b',
+            secondaryColor: dark ? '#20372f' : '#f1e9d5',
+            tertiaryColor: dark ? '#12231e' : '#faf5e8',
+            mainBkg: dark ? '#1b302a' : '#f5eedc',
+            nodeBorder: dark ? '#5f766b' : '#a69c82',
+            clusterBkg: dark ? '#162a24' : '#f8f2e2',
+            clusterBorder: dark ? '#32483f' : '#dcd2ba',
+            edgeLabelBackground: dark ? '#12231e' : '#faf5e8',
+            textColor: dark ? '#b1bdb4' : '#5b5a4b',
           },
           flowchart: { curve: 'basis', htmlLabels: true },
           sequence: { mirrorActors: false },
@@ -79,7 +79,7 @@ export function Mermaid({ chart, caption, mobileScroll = false }: MermaidProps) 
   }, [chart, resolvedTheme, id]);
 
   return (
-    <figure className="ax-figure not-prose my-8">
+    <figure className="not-prose my-8 overflow-hidden rounded-xl border border-fd-border bg-fd-card">
       {error ? (
         <div className="border-b border-fd-border bg-fd-card/60 p-6 text-sm text-fd-muted-foreground">
           <p className="font-medium text-fd-card-foreground">{error}</p>
@@ -99,7 +99,9 @@ export function Mermaid({ chart, caption, mobileScroll = false }: MermaidProps) 
           </div>
         </div>
       )}
-      {caption ? <figcaption>{caption}</figcaption> : null}
+      {caption ? (
+        <figcaption className="border-t border-fd-border px-5 py-3 text-sm leading-6 text-fd-muted-foreground">{caption}</figcaption>
+      ) : null}
     </figure>
   );
 }

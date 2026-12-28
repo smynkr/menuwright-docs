@@ -2,12 +2,12 @@ import { GuideNavigation } from '@/components/guide-navigation';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 import { ScrollProgress } from '@/components/scroll-progress';
-import { source } from '@/lib/source';
+import { getGuideTree } from '@/lib/guides';
 
 export default function Layout({ children }: LayoutProps<'/[...slug]'>) {
   return (
     <GuideNavigation>
-      <DocsLayout tree={source.getPageTree()} {...baseOptions()}>
+      <DocsLayout tree={getGuideTree()} {...baseOptions()}>
         <ScrollProgress />
         {children}
       </DocsLayout>

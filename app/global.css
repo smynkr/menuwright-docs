@@ -3,29 +3,96 @@
 @import 'fumadocs-ui/css/preset.css';
 
 /* ---------------------------------------------------------------------------
- * MenuWright brand theme
+ * MenuWright help, set like the printed menu on menuwright.com.
  *
- * The brand is a quiet instrument panel: a near-black void with a single,
- * deliberate point of light. Purple (#5D3EFB) is the signal — the one
- * interaction color.
- *
- * Palette (from DESIGN.md):
- *   void #0A0A0A · surface #111111 · elevated #1A1A1A
- *   border-subtle #222222 · border-strong #3A3A3A
- *   signal purple #5D3EFB · light #7A63FF · dark #3B1FD8
+ * Light: cream paper, ink and tomato. Dark: the app's deep green workspace.
+ * The values come from the app (DESIGN.md and frontend/src/app/globals.css in
+ * smynkr/MenuMakeover). DESIGN.md in this repository lists the rules.
  * ------------------------------------------------------------------------- */
 
 @theme {
-  /* Typography — Playfair for the brand voice, Inter for everything functional */
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-lg: 0.35rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.65rem;
+}
 
-  /* Product accent palette, exposed as Tailwind colors */
-  --color-mw-primary: #5d3efb;
-  --color-mw-primary-light: #7a63ff;
-  --color-mw-primary-dark: #3b1fd8;
-  --color-mw-ink: #0a0a0a;
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --color-fd-background: #faf5e8;
+  --color-fd-foreground: #21231d;
+  --color-fd-muted: #f1e9d5;
+  --color-fd-muted-foreground: #5b5a4b;
+  --color-fd-popover: #fffcf4;
+  --color-fd-popover-foreground: #21231d;
+  --color-fd-card: #f5eedc;
+  --color-fd-card-foreground: #21231d;
+  --color-fd-border: #dcd2ba;
+  --color-fd-primary: #bc321c;
+  --color-fd-primary-foreground: #fffaf0;
+  --color-fd-secondary: #f1e9d5;
+  --color-fd-secondary-foreground: #21231d;
+  --color-fd-accent: rgb(188 50 28 / 0.08);
+  --color-fd-accent-foreground: #932e1f;
+  --color-fd-ring: #bc321c;
+  --color-fd-overlay: rgb(33 35 29 / 0.2);
+  --color-fd-info: #02578b;
+  --color-fd-success: #197b5b;
+  --color-fd-warning: #9a5f0f;
+  --color-fd-error: #bc321c;
+  --color-fd-idea: #9a5f0f;
+
+  /* Heavier rule, for the lines a printed menu draws above and below a section. */
+  --mw-rule: #21231d;
+  --mw-leader: #a69c82;
+
+  /* The main button is tomato in both themes, as in the app. */
+  --mw-button: #bc321c;
+  --mw-button-hover: #932e1f;
+  --mw-button-text: #fffaf0;
+
+  /* The four groups of the dish map, checked against this paper for color-blind readers. */
+  --mw-star: #197b5b;
+  --mw-gem: #02578b;
+  --mw-crowd: #c48225;
+  --mw-leftover: #bc321c;
+}
+
+.dark {
+  --color-fd-background: #12231e;
+  --color-fd-foreground: #e3e6dc;
+  --color-fd-muted: #1b302a;
+  --color-fd-muted-foreground: #b1bdb4;
+  --color-fd-popover: #1b302a;
+  --color-fd-popover-foreground: #faf5e8;
+  --color-fd-card: #1b302a;
+  --color-fd-card-foreground: #faf5e8;
+  --color-fd-border: #32483f;
+  --color-fd-primary: #ffac83;
+  --color-fd-primary-foreground: #12231e;
+  --color-fd-secondary: #20372f;
+  --color-fd-secondary-foreground: #faf5e8;
+  --color-fd-accent: rgb(255 172 131 / 0.1);
+  --color-fd-accent-foreground: #ffc79e;
+  --color-fd-ring: #ffac83;
+  --color-fd-overlay: rgb(6 14 11 / 0.6);
+  --color-fd-info: #96c6dd;
+  --color-fd-success: #a7d297;
+  --color-fd-warning: #f1c369;
+  --color-fd-error: #ff998a;
+  --color-fd-idea: #f1c369;
+
+  --mw-rule: #b1bdb4;
+  --mw-leader: #5f766b;
+
+  --mw-star: #4fad83;
+  --mw-gem: #4286be;
+  --mw-crowd: #c58d04;
+  --mw-leftover: #d24d47;
 }
 
 html {
@@ -33,193 +100,311 @@ html {
 }
 
 html > body[data-scroll-locked] {
-  margin-right: 0px !important;
-  --removed-body-scroll-bar-size: 0px !important;
+  margin-right: 0 !important;
+  --removed-body-scroll-bar-size: 0 !important;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-fd-primary) 24%, transparent);
 }
 
 /* ---------------------------------------------------------------------------
- * Light theme — paper, but still MenuWright. Purple darkens for contrast.
- * (Declared before .dark so the dark void wins when .dark is present —
- *  both selectors have equal specificity, so source order decides.)
+ * Shared pieces
  * ------------------------------------------------------------------------- */
-:root {
-  --color-fd-background: #fafafa;
-  --color-fd-foreground: #161616;
-  --color-fd-muted: #f1f1f2;
-  --color-fd-muted-foreground: #5c5c5c;
-  --color-fd-popover: #ffffff;
-  --color-fd-popover-foreground: #1a1a1a;
-  --color-fd-card: #f4f4f5;
-  --color-fd-card-foreground: #161616;
-  --color-fd-border: #e2e2e4;
-  --color-fd-primary: #3b1fd8;
-  --color-fd-primary-foreground: #ffffff;
-  --color-fd-secondary: #ececee;
-  --color-fd-secondary-foreground: #161616;
-  --color-fd-accent: rgba(59, 31, 216, 0.1);
-  --color-fd-accent-foreground: #2e18a8;
-  --color-fd-ring: #3b1fd8;
-  --color-fd-overlay: rgba(0, 0, 0, 0.25);
+
+.mw-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-fd-foreground);
+}
+.mw-eyebrow::before {
+  content: '';
+  flex: none;
+  width: 2rem;
+  height: 2px;
+  background: var(--color-fd-primary);
+}
+
+/* A menu line: a name, a dotted leader, and a figure or an action. */
+.mw-leader {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.mw-leader::before {
+  content: '';
+  order: 1;
+  flex: 1;
+  min-width: 1.25rem;
+  border-bottom: 2px dotted var(--mw-leader);
+  transform: translateY(-0.2em);
+}
+.mw-leader > :last-child:not(:first-child) {
+  order: 2;
+}
+
+.mw-minutes {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-fd-muted-foreground);
+}
+
+.mw-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: var(--radius-lg);
+  background: var(--mw-button);
+  padding-inline: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--mw-button-text);
+  transition: background-color 150ms ease;
+}
+.mw-button:hover {
+  background: var(--mw-button-hover);
+}
+
+.mw-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--color-fd-primary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.35em;
+}
+.mw-link:hover {
+  color: var(--color-fd-primary);
+}
+
+:is(.mw-button, .mw-link, .mw-guide):focus-visible {
+  outline: 2px solid var(--color-fd-ring);
+  outline-offset: 3px;
 }
 
 /* ---------------------------------------------------------------------------
- * Dark theme — the void. This is the brand at home.
+ * Reading
  * ------------------------------------------------------------------------- */
-.dark {
-  --color-fd-background: #0a0a0a;
-  --color-fd-foreground: #e8e8e8;
-  --color-fd-muted: #111111;
-  --color-fd-muted-foreground: #8f8f8f;
-  --color-fd-popover: #141414;
-  --color-fd-popover-foreground: #e0e0e0;
-  --color-fd-card: #111111;
-  --color-fd-card-foreground: #f2f2f2;
-  --color-fd-border: #232323;
-  --color-fd-primary: #5d3efb;
-  --color-fd-primary-foreground: #f5f3ff;
-  --color-fd-secondary: #161616;
-  --color-fd-secondary-foreground: #e8e8e8;
-  --color-fd-accent: rgba(93, 62, 251, 0.14);
-  --color-fd-accent-foreground: #b3a6ff;
-  --color-fd-ring: #5d3efb;
-  --color-fd-overlay: rgba(0, 0, 0, 0.6);
+
+#nd-page h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.55rem + 1.9vw, 2.75rem);
+  font-weight: 560;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--color-fd-card-foreground);
 }
 
-.dark #nd-sidebar {
-  --color-fd-muted: #0f0f0f;
-  --color-fd-secondary: #131313;
-  --color-fd-muted-foreground: #8a8a8a;
+.mw-lead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--color-fd-muted-foreground);
+  text-wrap: pretty;
 }
 
-/* ---------------------------------------------------------------------------
- * Prose — the reading experience.
- * Per DESIGN.md: Playfair is reserved for the display moment (the page
- * title, rendered as the article h1). Prose section headings (h2, h3) use
- * Inter, the workhorse. Body stays Inter.
- * ------------------------------------------------------------------------- */
 .prose {
   --tw-prose-body: var(--color-fd-foreground);
   color: var(--color-fd-foreground);
 }
 
-/* Page title — the single serif moment on every docs page */
-.prose :where(h1):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+.prose :where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-fd-border);
+  padding-top: 1.75rem;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-size: 1.625rem;
+  font-weight: 560;
   letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--color-fd-card-foreground);
 }
 
-/* Section headings — Inter, not serif */
-.prose :where(h2, h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+.prose :where(h3, h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   font-family: var(--font-sans);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   color: var(--color-fd-card-foreground);
 }
 
-.dark .prose :where(h1, h2, h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  color: #ffffff;
-}
-
-/* Links are the signal */
 .prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  color: var(--color-fd-primary);
-  text-decoration: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-fd-primary) 35%, transparent);
-  transition: border-color 150ms ease, color 150ms ease;
+  border-bottom: 0;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-fd-primary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  transition: color 150ms ease;
 }
 .prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)):hover {
-  border-bottom-color: var(--color-fd-primary);
+  color: var(--color-fd-primary);
 }
 
-/* Heading self-anchors are NOT links. Fumadocs wraps each heading's text in an
-   <a href="#slug"> so the copy-anchor control has a target, which means the
-   "links are the signal" rule above would paint every h1–h6 purple + underlined —
-   an affordance lie (a heading that looks clickable) that also inverts
-   hierarchy, making an h2 shout louder than the white serif h1.    Purple stays reserved for real, navigational links; a heading's own anchor
-   inherits the heading's ink (white in the void, near-black on paper) with no
-   underline. Specificity is the load-bearing detail: the heading names sit
-   inside :where(), which contributes ZERO specificity, but the `a` is a bare
-   element selector, so this rule lands at (0,1,1) and beats the link rule
-   above at (0,1,0) regardless of source order, in both themes (verified on the
-   built site and cross-checked by two independent reviewers). Do not "tidy" the
-   heading names into :is() on the assumption that :where() zeroed the rule — the
-   winning specificity comes from the `a`, not the heading names. */
-.prose :where(h1, h2, h3, h4, h5, h6) a:not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  color: inherit;
-  border-bottom: 0;
-}
+/* Fumadocs wraps each heading in a link to itself. It is an anchor, not a way
+   to another page, so it keeps the heading's own look. The bare `a` selector
+   is what makes this rule win over the link rule above. */
+.prose :where(h1, h2, h3, h4, h5, h6) a:not(:where([class~='not-prose'], [class~='not-prose'] *)),
 .prose :where(h1, h2, h3, h4, h5, h6) a:not(:where([class~='not-prose'], [class~='not-prose'] *)):hover {
+  font-weight: inherit;
   color: inherit;
+  text-decoration: none;
 }
 
-/* Inline code — a quiet, neutral chip. Purple is reserved for interaction,
-   and inline code is not interactive. */
-.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+.prose :where(code):not(:where([class~='not-prose'], [class~='not-prose'] *, pre *)) {
+  border: 1px solid var(--color-fd-border);
+  border-radius: 4px;
+  background: var(--color-fd-muted);
+  padding: 0.1em 0.35em;
   font-family: var(--font-mono);
   font-size: 0.85em;
-  border-radius: 6px;
-  padding: 0.15em 0.4em;
-  background: color-mix(in srgb, var(--color-fd-foreground) 7%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-fd-foreground) 14%, transparent);
-  color: var(--color-fd-foreground);
   font-weight: 500;
+  color: var(--color-fd-foreground);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 .prose :where(code)::before,
 .prose :where(code)::after {
   content: none;
 }
 
-/* Tables — precision instrument, hairline rules */
-.prose :where(table):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-size: 0.875rem;
-}
-.prose :where(th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-fd-muted-foreground);
-}
-
-/* Blockquote — the margin note. Neutral border, not purple. */
 .prose :where(blockquote):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  border-inline-start: 2px solid var(--color-fd-border);
+  border-inline-start: 2px solid var(--color-fd-primary);
   font-style: normal;
   color: var(--color-fd-muted-foreground);
 }
 
-/* ---------------------------------------------------------------------------
- * Docs page title — the single serif moment on every page.
- * ------------------------------------------------------------------------- */
-#nd-page h1,
-[data-fumadocs='docs-title'],
-.nd-docs-title,
-article h1:first-of-type {
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
+/* Tables: ruled like a price list, without a box around them. */
+.prose :where(table):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border: 0;
+  border-block: 2px solid var(--mw-rule);
+  border-radius: 0;
+  background: none;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.prose :where(th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border-inline: 0;
+  background: none;
+  padding: 0.7rem 1rem 0.7rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+}
+.prose :where(td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  border-inline: 0;
+  padding: 0.75rem 1rem 0.75rem 0;
+  vertical-align: top;
+}
+
+/* Formulas and samples sit flat on the same light paper as the dish map. */
+.prose figure:has(> [role='region'] pre) {
+  border-radius: var(--radius-lg);
+  background: var(--color-fd-popover);
+  box-shadow: none;
+}
+
+/* Numbered instructions inside a guide. */
+.prose .fd-step::before {
+  border: 1px solid var(--mw-leader);
+  background: var(--color-fd-background);
+  font-family: var(--font-mono);
+  color: var(--color-fd-primary);
+}
+
+/* Notes: a rule in the note's color on the start edge, no shadow. */
+.prose div[style*='--callout-color'] {
+  gap: 0.75rem;
+  margin-block: 1.75rem;
+  border: 0;
+  border-inline-start: 3px solid var(--callout-color);
+  border-radius: 0;
+  background: var(--color-fd-card);
+  box-shadow: none;
+  padding: 0.95rem 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+.prose div[style*='--callout-color'] > [role='none'] {
+  display: none;
+}
+.prose div[style*='--callout-color'] > svg {
+  margin-top: 0.15rem;
+}
+
+/* Questions: hairlines, like the list on menuwright.com. */
+.prose [data-orientation]:has(> * > h3 [aria-expanded]) {
+  border: 0;
+  border-block: 1px solid var(--color-fd-border);
+  border-radius: 0;
+  background: none;
 }
 
 /* ---------------------------------------------------------------------------
- * Sidebar — product sections read as instruments, not folders.
+ * Page frame
  * ------------------------------------------------------------------------- */
+
 #nd-sidebar {
-  font-family: var(--font-sans);
+  background: var(--color-fd-card);
+}
+.dark #nd-sidebar {
+  --color-fd-muted: #20372f;
+  --color-fd-secondary: #20372f;
+  --color-fd-muted-foreground: #b1bdb4;
+  background: #162a24;
 }
 
-/* Fumadocs 16.12.0 marks the compact mobile controls with these stable
-   attributes. Keep their touch target at the platform-recommended 44px
-   without replacing the library header or drawer. */
+.mw-side-heading {
+  margin: 1.35rem 0 0.35rem;
+  padding-inline: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-fd-foreground);
+}
+.mw-side-heading:first-child {
+  margin-top: 0.5rem;
+}
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active] {
+  padding-block: 0.4rem;
+}
+/* On its own tint, tomato is just under the 4.5:1 text needs; the darker step is not. */
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active='true'] {
+  font-weight: 500;
+  color: var(--color-fd-accent-foreground);
+}
+
+#nd-toc a:not([data-active='true']) {
+  color: var(--color-fd-muted-foreground);
+}
+
+/* Compact mobile controls keep a 44 px touch target. The selectors use the
+   library's stable attributes, so its header and drawer stay as they are. */
 @media (max-width: 767px) {
   #nd-subnav [data-search],
-  #nd-subnav button[aria-controls='nd-sidebar-mobile'] {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-  }
-
+  #nd-subnav button[aria-controls='nd-sidebar-mobile'],
   #nd-sidebar-mobile [data-search],
   #nd-sidebar-mobile button[aria-controls='nd-sidebar-mobile'] {
     width: 44px;
@@ -228,237 +413,304 @@ article h1:first-of-type {
   }
 }
 
-/* Page actions stay grouped and comfortable when labels wrap on narrow screens. */
-.ax-page-actions {
-  flex-wrap: wrap;
+/* The page's head ends in a menu line and the double rule of the printed menu. */
+.mw-page-head {
+  border-bottom: 3px double var(--mw-rule);
+  padding-bottom: 1.1rem;
 }
-.ax-page-actions > :where(a, button) {
+.mw-page-head h1 {
+  margin-top: 0.9rem;
+}
+.mw-page-head .mw-lead {
+  margin-top: 0.9rem;
+}
+.mw-page-actions {
+  margin-top: 1.4rem;
+  align-items: center;
+}
+.mw-page-actions::before {
+  transform: none;
+}
+.mw-page-actions > :last-child {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+}
+.mw-page-actions :is(a, button) {
   min-height: 2.75rem;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+.mw-page-actions :is(a, button):hover {
+  background: var(--color-fd-accent);
 }
 @media (min-width: 640px) {
-  .ax-page-actions > :where(a, button) {
+  .mw-page-actions :is(a, button) {
     min-height: 2.25rem;
   }
 }
 
 /* ---------------------------------------------------------------------------
- * Signature components
+ * Front page
  * ------------------------------------------------------------------------- */
 
-/* Metric block — the brand asserts a number */
-.ax-metric-label {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-fd-muted-foreground);
+.mw-home-intro {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  border-bottom: 3px double var(--mw-rule);
+  padding-bottom: 2.5rem;
 }
-
-/* Glow — reserved for the single most important interaction */
-.ax-glow {
-  box-shadow: 0 0 20px rgba(93, 62, 251, 0.3), 0 0 40px rgba(93, 62, 251, 0.1);
+#nd-page .mw-home-intro h1 {
+  margin-top: 1.1rem;
+  font-size: clamp(2.4rem, 1.9rem + 2vw, 3.3rem);
+  line-height: 1.02;
 }
-
-/* Constellation canvas sits behind dead-end surfaces. A <canvas> is a replaced
-   element, so `inset: 0` alone does NOT stretch it — with width/height left
-   auto it falls back to its intrinsic 300×150 and the star field renders in a
-   small patch at the panel's top-left instead of filling it. Size it
-   explicitly so the field always covers its panel. */
-.ax-constellation {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: hidden;
+.mw-home-intro .mw-lead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
 }
-
-/* Diagram figure frame */
-.ax-figure {
-  border: 1px solid var(--color-fd-border);
-  border-radius: 16px;
-  background: var(--color-fd-card);
-  overflow: hidden;
-}
-.ax-figure figcaption {
-  font-size: 0.8rem;
-  color: var(--color-fd-muted-foreground);
-  padding: 0.75rem 1.25rem;
-  border-top: 1px solid var(--color-fd-border);
-  font-family: var(--font-sans);
-}
-
-/* ---------------------------------------------------------------------------
- * Cards — the instrument's controls. Quiet at rest; the signal lights up on
- * hover/focus. The start-edge notch echoes the nameplate hairline.
- * `a[data-card="true"]` (not bare [data-card]) — Fumadocs also sets
- * data-card="" on heading self-anchors, which must stay untouched.
- * ------------------------------------------------------------------------- */
-a[data-card="true"] {
-  position: relative;
-  transition:
-    border-color 200ms ease,
-    background-color 200ms ease,
-    transform 200ms ease,
-    box-shadow 200ms ease;
-}
-a[data-card="true"]::before {
-  content: '';
-  position: absolute;
-  inset-block: 12px;
-  inset-inline-start: 0;
-  width: 2px;
-  border-radius: 2px;
-  background: linear-gradient(
-    to bottom,
-    var(--color-fd-primary),
-    color-mix(in srgb, var(--color-fd-primary) 30%, transparent)
-  );
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-a[data-card="true"]:hover::before,
-a[data-card="true"]:focus-visible::before {
-  opacity: 1;
-}
-a[data-card="true"]:hover {
-  border-color: color-mix(in srgb, var(--color-fd-primary) 40%, var(--color-fd-border));
-  transform: translateY(-1px);
-  box-shadow: 0 10px 28px -14px color-mix(in srgb, var(--color-fd-primary) 45%, transparent);
-}
-a[data-card="true"]:focus-visible {
-  outline: 2px solid var(--color-fd-ring);
-  outline-offset: 2px;
-}
-/* Icon chip — muted at rest, lit on hover/focus (first child when an icon is
-   passed; cards without icons are untouched). */
-a[data-card="true"] > div:first-child {
-  border-color: color-mix(in srgb, var(--color-fd-primary) 28%, var(--color-fd-border));
-  background: color-mix(in srgb, var(--color-fd-primary) 7%, var(--color-fd-muted));
-  color: color-mix(in srgb, var(--color-fd-primary) 72%, var(--color-fd-muted-foreground));
-  transition:
-    color 200ms ease,
-    border-color 200ms ease,
-    background 200ms ease,
-    box-shadow 200ms ease;
-}
-a[data-card="true"]:hover > div:first-child,
-a[data-card="true"]:focus-visible > div:first-child {
-  color: var(--color-fd-primary);
-  border-color: color-mix(in srgb, var(--color-fd-primary) 55%, transparent);
-  background: color-mix(in srgb, var(--color-fd-primary) 13%, var(--color-fd-muted));
-  box-shadow: 0 0 14px -4px color-mix(in srgb, var(--color-fd-primary) 45%, transparent);
-}
-a[data-card="true"] h3 {
-  transition: color 200ms ease;
-}
-a[data-card="true"]:hover h3,
-a[data-card="true"]:focus-visible h3 {
-  /* MenuWright's dark primary (#5d3efb) is 3.19:1 on the dark card —
-     below AA for 14px text, so hover titles use the accessible accent
-     foreground (8.83:1) instead. */
-  color: var(--color-fd-accent-foreground);
-}
-
-/* ---------------------------------------------------------------------------
- * Landing stage — the front door is an instrument panel: constellation drift
- * behind the hero fading before the cards, plus a radial accent wash at the
- * top. Applied to the DocsPage article itself (grid-area:main is preserved —
- * never wrap the page in a div, or the grid placement breaks). The canvas is
- * bounded to the hero height so star density stays and GPU cost stays flat.
- * ------------------------------------------------------------------------- */
-.ax-index-stage {
-  position: relative;
-}
-.ax-index-constellation {
-  top: 0;
-  bottom: auto;
-  inset-inline: 0;
-  width: 100%;
-  height: min(52vh, 520px);
-  opacity: 0.55;
-  z-index: 0;
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 30%, transparent 75%);
-  mask-image: linear-gradient(to bottom, black 0%, black 30%, transparent 75%);
-}
-.ax-index-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 65% 40% at 50% 0%,
-    color-mix(in srgb, var(--color-fd-primary) 10%, transparent),
-    transparent 72%
-  );
-}
-/* Content stays above the decorations; relative positioning is inert for
-   static children but gives the canvas/wash a deterministic paint order. */
-.ax-index-stage > :not(.ax-index-constellation) {
-  position: relative;
-  z-index: 1;
-}
-
-/* ---------------------------------------------------------------------------
- * Ambient chrome — selection, scrollbars, table hover.
- * ------------------------------------------------------------------------- */
-
-/* Selection — the signal at low alpha so it stays readable in both themes */
-::selection {
-  background: color-mix(in srgb, var(--color-fd-primary) 30%, transparent);
-}
-
-/* Scrollbars — quiet instrument rails */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--color-fd-muted-foreground) 70%, var(--color-fd-border)) transparent;
-}
-*::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-*::-webkit-scrollbar-thumb {
-  background-color: color-mix(in srgb, var(--color-fd-muted-foreground) 70%, var(--color-fd-border));
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-*::-webkit-scrollbar-thumb:hover {
-  background-color: color-mix(in srgb, var(--color-fd-primary) 45%, var(--color-fd-border));
-}
-
-/* Table rows — hover lifts the row out of the grid */
-.prose tbody tr {
-  transition: background-color 150ms ease;
-}
-.prose tbody tr:hover {
-  background-color: color-mix(in srgb, var(--color-fd-foreground) 4%, transparent);
-}
-
-/* 404 numeral — the signal fading into the void */
-.ax-404-numeral {
-  background: linear-gradient(
-    180deg,
-    var(--color-fd-primary) 0%,
-    var(--color-fd-card-foreground) 80%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
-  .ax-404-numeral {
-    color: var(--color-fd-card-foreground);
-    background: none;
+@media (min-width: 1100px) {
+  .mw-home-intro {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    gap: 3.5rem;
   }
 }
 
-/* Reduced motion — pause every decorative and interaction animation. */
+/* The front page has no side column, so its running text keeps a readable width. */
+#nd-page[data-full='true'] .prose > :is(p, div[style*='--callout-color'], [data-orientation]) {
+  max-width: 46rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Guide lists
+ * ------------------------------------------------------------------------- */
+
+.mw-guide-menu {
+  margin-block: 0.5rem 3rem;
+}
+@media (min-width: 900px) {
+  .mw-guide-menu {
+    columns: 2;
+    column-gap: 3.5rem;
+  }
+}
+.mw-guide-menu .mw-guides {
+  break-inside: avoid;
+  margin-block: 0;
+  padding-top: 1.75rem;
+}
+
+.mw-guides {
+  margin-block: 1.25rem 2rem;
+}
+.mw-guides ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mw-guide {
+  display: block;
+  padding-block: 0.7rem;
+}
+.mw-guide-title {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--color-fd-card-foreground);
+  transition: color 150ms ease;
+}
+.mw-guide-text {
+  display: block;
+  margin-top: 0.15rem;
+  max-width: 38rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-fd-muted-foreground);
+}
+a.mw-guide:hover .mw-guide-title,
+a.mw-guide:focus-visible .mw-guide-title {
+  color: var(--color-fd-primary);
+}
+a.mw-guide:hover .mw-leader::before {
+  border-color: var(--color-fd-primary);
+}
+
+/* ---------------------------------------------------------------------------
+ * Numbered steps
+ * ------------------------------------------------------------------------- */
+
+.mw-steps {
+  margin-block: 1.75rem 2.5rem;
+}
+.mw-steps ol {
+  display: grid;
+  gap: 1.75rem 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .mw-steps ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  #nd-page[data-full='true'] .mw-steps ol[data-count='4'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.mw-step-number {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-fd-primary);
+}
+.mw-step-title {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--color-fd-card-foreground);
+}
+.mw-step-text {
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-fd-muted-foreground);
+}
+.mw-steps figcaption {
+  margin-top: 1.5rem;
+  max-width: 46rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-fd-muted-foreground);
+}
+
+/* ---------------------------------------------------------------------------
+ * Dish map
+ * ------------------------------------------------------------------------- */
+
+.mw-map {
+  min-width: 0;
+}
+.mw-map-y,
+.mw-map-x {
+  font-size: 0.8125rem;
+  color: var(--color-fd-muted-foreground);
+}
+.mw-map-y {
+  margin-bottom: 0.4rem;
+}
+.mw-map-x {
+  margin-top: 0.4rem;
+  text-align: end;
+}
+.mw-map-plot {
+  position: relative;
+  /* On a phone the names need the minimum height to stay clear of each other.
+     Without a set width, that height would widen the map past its column. */
+  width: 100%;
+  min-height: 22rem;
+  aspect-ratio: 8 / 7;
+  overflow: hidden;
+  border: 1px solid var(--mw-rule);
+  background:
+    linear-gradient(var(--mw-leader), var(--mw-leader)) 0 0 / 0 0 no-repeat,
+    var(--color-fd-popover);
+}
+/* The two cutoffs. */
+.mw-map-plot::before,
+.mw-map-plot::after {
+  content: '';
+  position: absolute;
+}
+.mw-map-plot::before {
+  inset-block: 0;
+  left: var(--x);
+  border-left: 1px dashed var(--mw-leader);
+}
+.mw-map-plot::after {
+  inset-inline: 0;
+  bottom: var(--y);
+  border-bottom: 1px dashed var(--mw-leader);
+}
+.mw-map-plot [data-group='star'] {
+  --dot: var(--mw-star);
+}
+.mw-map-plot [data-group='gem'] {
+  --dot: var(--mw-gem);
+}
+.mw-map-plot [data-group='crowd'] {
+  --dot: var(--mw-crowd);
+}
+.mw-map-plot [data-group='leftover'] {
+  --dot: var(--mw-leftover);
+}
+.mw-map-group {
+  position: absolute;
+  z-index: 1;
+  padding: 0.6rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-fd-foreground);
+}
+.mw-map-dish {
+  position: absolute;
+  z-index: 2;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0 0 -0.375rem -0.375rem;
+  border-radius: 999px;
+  background: var(--dot);
+  box-shadow: 0 0 0 2px var(--color-fd-popover);
+}
+.mw-map-dish > span {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.35rem);
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: var(--color-fd-popover);
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--color-fd-foreground);
+}
+.mw-map-dish[data-side='left'] > span {
+  left: auto;
+  right: calc(100% + 0.35rem);
+}
+.mw-map-dish[data-side='above'] > span {
+  top: auto;
+  bottom: calc(100% + 0.3rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.mw-map-dish[data-side='below'] > span {
+  top: calc(100% + 0.3rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.mw-map-dish[data-side='below-start'] > span {
+  top: calc(100% + 0.3rem);
+  left: -0.6rem;
+  transform: none;
+}
+.mw-map figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-fd-muted-foreground);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -467,9 +719,5 @@ a[data-card="true"]:focus-visible h3 {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .ax-constellation {
-    display: none;
   }
 }

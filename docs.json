@@ -4,9 +4,9 @@
   "name": "MenuWright",
   "description": "MenuWright documentation \u2014 menu engineering for independent restaurants: matrix analysis, dollar-impact recommendations, and POS or CSV integration.",
   "colors": {
-    "primary": "#5D3EFB",
-    "light": "#7A63FF",
-    "dark": "#3B1FD8"
+    "primary": "#BC321C",
+    "light": "#FFAC83",
+    "dark": "#932E1F"
   },
   "favicon": "/favicon.svg",
   "logo": {

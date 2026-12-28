@@ -13,7 +13,7 @@
     "memory:generate": "python3 scripts/sot_wiki/wiki_reindex.py --write docs/wiki && python3 scripts/sot_wiki/wiki_index.py --out docs/wiki/_sources.json docs/wiki && python3 scripts/sot_wiki/wiki_to_agent_sot.py --out docs/AGENT_SOT.md docs/wiki",
     "links:check": "node scripts/check-internal-links.mjs",
     "prebuild": "npm run test:links && npm run links:check",
-    "test:links": "node --test scripts/check-internal-links.test.mjs scripts/docs-contracts.test.mjs scripts/next-config.test.mjs && node --experimental-strip-types --test scripts/page-context.test.mjs",
+    "test:links": "node --test scripts/check-internal-links.test.mjs scripts/docs-contracts.test.mjs scripts/next-config.test.mjs && node --experimental-strip-types --test scripts/page-context.test.mjs scripts/look.test.mjs",
     "start": "next start",
     "test:weekly-recap": "node --test pipeline/test/recap.test.mjs",
     "test:pipeline": "node --test pipeline/test/recap.test.mjs pipeline/test/regression.test.mjs",

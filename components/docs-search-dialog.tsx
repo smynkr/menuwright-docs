@@ -16,11 +16,11 @@ import {
   useSearch,
 } from 'fumadocs-ui/components/dialog/search';
 import type { DefaultSearchDialogProps } from 'fumadocs-ui/components/dialog/search-default';
-import { PRODUCTS as AXIOM_PRODUCTS } from './brand/products';
+import { PRODUCTS as PRODUCT_LIST } from './brand/products';
 import { captureDocsSearch } from './posthog-provider';
 
 const PRODUCTS = new Set([
-  ...AXIOM_PRODUCTS.map((product) => product.match.replace(/^\//, '')),
+  ...PRODUCT_LIST.map((product) => product.match.replace(/^\//, '')),
   'changelog',
 ]);
 
@@ -29,8 +29,16 @@ function currentProduct() {
   return segment && PRODUCTS.has(segment) ? segment : 'root';
 }
 
+/** The guides people reach for first, offered when a search comes up empty. */
+const COMMON_GUIDES = [
+  { title: 'Get started', href: '/menuwright/getting-started' },
+  { title: 'Import sales', href: '/menuwright/csv-import' },
+  { title: 'Menu matrix', href: '/menuwright/menu-matrix' },
+  { title: 'Billing and plans', href: '/menuwright/billing' },
+];
+
 const shortcutClass =
-  'inline-flex items-center gap-1.5 rounded-full border border-fd-border bg-fd-secondary px-3 py-1.5 text-xs font-semibold text-fd-secondary-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring';
+  'inline-flex items-center rounded-lg border border-fd-border bg-fd-secondary px-3 py-1.5 text-xs font-semibold text-fd-secondary-foreground transition-colors hover:border-fd-primary/50 hover:text-fd-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring';
 
 function SearchEmpty({ query, searching }: { query: string; searching: boolean }) {
   const { onOpenChange } = useSearch();
@@ -42,29 +50,19 @@ function SearchEmpty({ query, searching }: { query: string; searching: boolean }
         ) : query ? (
           <>
             No matches for{' '}
-            <span className="font-medium text-fd-foreground">&ldquo;{query}&rdquo;</span>. Jump to
-            a product guide instead:
+            <span className="font-medium text-fd-foreground">&ldquo;{query}&rdquo;</span>. Try one of
+            these guides:
           </>
         ) : (
-          'Jump to a product guide:'
+          'Common guides:'
         )}
       </p>
       {searching && query ? null : (
         <>
           <div className="mt-4 flex max-w-md flex-wrap justify-center gap-2">
-            {AXIOM_PRODUCTS.map((product) => (
-              <Link
-                key={product.name}
-                href={`${product.match}/getting-started`}
-                onClick={() => onOpenChange(false)}
-                className={shortcutClass}
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ background: product.accent }}
-                />
-                {product.name}
+            {COMMON_GUIDES.map((guide) => (
+              <Link key={guide.href} href={guide.href} onClick={() => onOpenChange(false)} className={shortcutClass}>
+                {guide.title}
               </Link>
             ))}
           </div>
@@ -106,6 +104,11 @@ export function DocsSearchDialog({ api = '/api/search', delayMs = 500, ...props 
     return () => clearTimeout(timer);
   }, [search, delayMs]);
   const searching = debouncing || query.isLoading;
+  // Every guide sits under "MenuWright", so only the section tells results apart.
+  const results = query.data === 'empty' ? [] : query.data?.map((item) => ({
+    ...item,
+    breadcrumbs: item.breadcrumbs?.filter((name) => name !== 'MenuWright'),
+  }));
 
   useEffect(() => {
     const searchQuery = search.trim();
@@ -145,7 +148,7 @@ export function DocsSearchDialog({ api = '/api/search', delayMs = 500, ...props 
           <SearchDialogClose />
         </SearchDialogHeader>
         <SearchDialogList
-          items={query.data === 'empty' ? [] : query.data}
+          items={results}
           Empty={() => <SearchEmpty query={search.trim()} searching={searching} />}
         />
       </SearchDialogContent>
