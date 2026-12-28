@@ -221,7 +221,10 @@ test("a visitor's browser keeps nothing, and the chat loads only when asked", ()
   ]) {
     assert.ok(analytics.includes(setting), setting);
   }
-  // Intercom's script sets cookies, so nothing may load it as a page opens.
+  // Intercom's script sets cookies, so only the button's click may add it.
   const chat = fs.readFileSync(path.join(root, "components/intercom.tsx"), "utf8");
-  assert.ok(chat.includes("onClick={open}") && !chat.includes("useEffect"), "the chat must wait for a click");
+  const onClick = chat.slice(chat.indexOf("function open()"), chat.indexOf("if (chat === 'open')"));
+  assert.ok(chat.includes("onClick={open}"), "the button opens the chat");
+  assert.equal(chat.split("createElement('script')").length, 2, "one place adds the script");
+  assert.ok(onClick.includes("createElement('script')"), "and it is the click");
 });

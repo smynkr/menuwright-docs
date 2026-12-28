@@ -458,14 +458,14 @@ body {
   }
 }
 
-/* The last line of every page: who makes this, and the two policies. The right
-   padding keeps it clear of the chat button. */
+/* The last line of every page: who makes this, and the two policies. The space
+   below keeps it clear of the chat button, and of its wider "didn't load" message. */
 .mw-foot {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
   margin-top: 2.5rem;
-  padding: 1.25rem 4.5rem 0 0;
+  padding: 1.25rem 0 3.5rem;
   border-top: 1px solid var(--color-fd-border);
   font-size: 0.8125rem;
   line-height: 1.5rem;
