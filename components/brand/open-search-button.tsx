@@ -19,11 +19,10 @@ export function OpenSearchButton({ className }: { className?: string }) {
     <button
       type="button"
       onClick={() => setOpenSearch(true)}
-      aria-label="Search the documentation"
       className={className}
     >
-      <Search className="h-4 w-4" strokeWidth={2} />
-      Search the docs
+      <Search aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+      Search the guides
     </button>
   );
 }

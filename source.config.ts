@@ -19,6 +19,10 @@ export const docs = defineDocs({
 
 export default defineConfig({
   mdxOptions: {
+    // The standard GitHub themes assume a white page; on cream their red drops below AA.
+    rehypeCodeOptions: {
+      themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
+    },
     // Adjacent ```lang tab="Label" fences render as tabbed code blocks
     // (CodeBlockTabs components, registered via fumadocs-ui/mdx defaults).
     // The 'fumadocs' preset already ships remarkCodeTab; it is registered

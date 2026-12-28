@@ -1,6 +1,7 @@
+import { GuideNavigation } from '@/components/guide-navigation';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
-import { source } from '@/lib/source';
+import { getGuideTree } from '@/lib/guides';
 
 /**
  * Root-page layout for the docs chrome (sidebar, nav, TOC rail). Mirrors
@@ -9,5 +10,9 @@ import { source } from '@/lib/source';
  * served without a URL prefix.
  */
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
-  return <DocsLayout tree={source.getPageTree()} {...baseOptions()}>{children}</DocsLayout>;
+  return (
+    <GuideNavigation>
+      <DocsLayout tree={getGuideTree()} {...baseOptions()}>{children}</DocsLayout>
+    </GuideNavigation>
+  );
 }

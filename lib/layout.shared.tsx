@@ -1,13 +1,16 @@
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { NavTitle } from '@/components/nav-title';
+import type { DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import { Wordmark } from '@/components/brand/wordmark';
+import { SideHeading } from '@/components/side-heading';
 import { gitConfig } from './shared';
 
-export function baseOptions(): BaseLayoutProps {
+/** Everything both layouts share except the guide list itself. */
+export function baseOptions(): Omit<DocsLayoutProps, 'tree'> {
   return {
     nav: {
-      title: <NavTitle />,
+      title: <Wordmark />,
       url: 'https://menuwright.com',
     },
+    sidebar: { components: { Separator: SideHeading } },
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };
 }

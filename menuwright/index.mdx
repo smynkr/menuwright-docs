@@ -1,70 +1,63 @@
 ---
-title: MenuWright
-description: AI menu engineering for independent restaurants — sales and cost-based classification, measured recommendations, and separate POS or file-import paths.
+title: How MenuWright works
+description: Bring your sales and food costs. See which dishes earn their place on the menu, then test a change before you print it.
+full: true
 ---
 
-import { Calculator, Database, DollarSign, LineChart, ShieldCheck, Sparkles, Target, UtensilsCrossed, Workflow } from 'lucide-react';
-
-<ProductPreview
-  src="/screenshots/menuwright.png"
-  alt="MenuWright landing page with the menu-matrix dashboard: classify every item by profitability and popularity, then act on the AI recommendations"
-  accent="#5D3EFB"
-  caption="MenuWright classifies items using available cost and sales data, then surfaces prioritized recommendations with estimated impact where supported."
-  highlights={[
-    { text: "Classify items by popularity and contribution margin when costs are available; missing costs are handled as provisional or revenue-only inputs.", icon: Target },
-    { text: "AI recommendations include an estimated monthly contribution change where your data supports one.", icon: Sparkles },
-    { text: "Square POS sync remains in sandbox pending production review; file imports are available.", icon: Database },
-    { text: "A weekly email digest on every plan, and a monthly PDF report on Pro.", icon: LineChart },
-  ]}
-/>
+<GuideMenu>
+  <Cards title="Start here">
+    <Card title="Get started" href="/menuwright/getting-started">
+      Prepare a restaurant and run a first analysis.
+    </Card>
+    <Card title="Menu matrix" href="/menuwright/menu-matrix">
+      How each dish is sorted by how often it sells and what it earns.
+    </Card>
+  </Cards>
+  <Cards title="Bring your data">
+    <Card title="CSV and Excel import" href="/menuwright/csv-import">
+      Upload a sales report, match its columns and review skipped rows.
+    </Card>
+    <Card title="Data import and menu items" href="/menuwright/data-import">
+      Manage items, upload matching food costs, and review AI estimates.
+    </Card>
+    <Card title="Square connection" href="/menuwright/square">
+      How the test connection works while Square reviews the app.
+    </Card>
+  </Cards>
+  <Cards title="Read the results">
+    <Card title="Insights and trends" href="/menuwright/insights-trends">
+      Bundle ideas, similar dishes, a sales forecast and your past analyses.
+    </Card>
+    <Card title="Reports" href="/menuwright/reports">
+      What the full report, the weekly email on every plan, and the monthly PDF on Pro contain.
+    </Card>
+    <Card title="Menu Design" href="/menuwright/menu-scan">
+      Scan a menu photo or PDF page and preview a redesigned menu.
+    </Card>
+  </Cards>
+  <Cards title="Your account">
+    <Card title="Billing and plans" href="/menuwright/billing">
+      Free, Core, and Pro plan limits, the $19 report and payment options.
+    </Card>
+    <Card title="Account, branding, and team" href="/menuwright/account-branding">
+      Your restaurant profile, logo and colors, team and password.
+    </Card>
+  </Cards>
+</GuideMenu>
 
 <Callout>
   MenuWright is in active development. Square is connected in **sandbox mode** while production app review is pending — see [the Square guide](/menuwright/square).
 </Callout>
 
-<Cards>
-  <Card icon={<Workflow />} title="Get started" href="/menuwright/getting-started">
-    Prepare a restaurant and run a first analysis.
-  </Card>
-  <Card icon={<Calculator />} title="Menu matrix" href="/menuwright/menu-matrix">
-    See how costs, sales mix, and partial-cost cases affect classification.
-  </Card>
-  <Card icon={<Sparkles />} title="Menu Design (menu scan)" href="/menuwright/menu-scan">
-    Scan a menu photo or PDF page and preview a redesigned menu.
-  </Card>
-  <Card icon={<UtensilsCrossed />} title="Square connection" href="/menuwright/square">
-    Review the sandbox connection and production-review boundary.
-  </Card>
-  <Card icon={<Database />} title="CSV and Excel import" href="/menuwright/csv-import">
-    Import sales history separately from menu-item cost management.
-  </Card>
-  <Card icon={<Database />} title="Data import and menu items" href="/menuwright/data-import">
-    Manage items, upload matching food costs, and review AI estimates.
-  </Card>
-  <Card icon={<LineChart />} title="Insights and trends" href="/menuwright/insights-trends">
-    Explore analysis-backed insights and comparisons across analysis history.
-  </Card>
-  <Card icon={<ShieldCheck />} title="Account, branding, and team" href="/menuwright/account-branding">
-    Manage the restaurant profile, branding, and owner-controlled memberships.
-  </Card>
-  <Card icon={<DollarSign />} title="Billing and plans" href="/menuwright/billing">
-    Free, Core, and Pro plan limits, the $19 report and payment options.
-  </Card>
-  <Card icon={<LineChart />} title="Reports" href="/menuwright/reports">
-    See what the full report, the weekly digest and the Pro monthly PDF contain.
-  </Card>
-</Cards>
-
 ## The decision path
 
 <ProcessFlow
-  accent="#5D3EFB"
   caption="Sales and cost data feed the menu-engineering matrix; prioritized AI actions include an estimated dollar impact where supported."
   steps={[
     { title: "Bring your data", description: "Use sample data, import menu and sales files, or test the Square connection in its current sandbox." },
-    { title: "Classify the menu", description: "Use contribution margins where costs are available; missing-cost items receive provisional revenue-share classifications." },
+    { title: "Classify the menu", description: "Dishes with a food cost are sorted by what each order earns. Dishes without one are sorted by revenue share until you add it." },
     { title: "Get recommendations", description: "AI suggests reprice, promote, bundle, or cut actions with projected monthly impact where one can be estimated." },
-    { title: "Act and track", description: "Log the date a change goes on the menu, then compare sales before and after. The difference is not proof of causal impact." },
+    { title: "Act and track", description: "Log the date a change goes on the menu, then compare sales before and after. The difference alone does not prove the change caused it." },
   ]}
 />
 

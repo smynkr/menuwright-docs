@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { captureDocsEvent } from './posthog-provider';
 
 const buttonClass =
-  'inline-flex h-8 items-center rounded-full border border-fd-border bg-fd-secondary px-4 text-[13px] font-semibold text-fd-secondary-foreground transition-colors duration-150 hover:border-fd-primary/50 hover:text-fd-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background';
+  'inline-flex h-11 items-center rounded-lg border border-fd-border bg-transparent px-5 sm:h-9 text-[13px] font-semibold text-fd-secondary-foreground transition-colors duration-150 hover:border-fd-primary/50 hover:text-fd-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background';
 
 /**
  * A single yes/no signal on whether the page helped, captured through the
@@ -31,14 +31,14 @@ export function PageFeedback() {
   }
 
   return (
-    <div className="not-prose border-t border-fd-border pt-6">
+    <div className="not-prose mt-6 border-t border-fd-border pt-6">
       {vote === null ? (
         <div
           role="group"
           aria-label="Page feedback"
           className="flex flex-wrap items-center gap-x-4 gap-y-3"
         >
-          <span className="ax-metric-label">Was this page helpful?</span>
+          <span className="text-[0.9375rem] font-medium">Was this page helpful?</span>
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => submit(true)} className={buttonClass}>
               Yes

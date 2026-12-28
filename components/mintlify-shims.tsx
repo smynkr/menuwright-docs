@@ -22,7 +22,7 @@ export interface UpdateProps {
  * Mintlify changelog pages 1:1 — see docs.json's `changelog/` product for
  * the source usage this backs.
  *
- * Product tags (Layer, Overwatch, …) carry their brand accent so a reader can
+ * Product tags (MenuWright) carry the brand color so a reader can
  * scan "what shipped for my product" at a glance; category tags (Feature,
  * Fix, Weekly, …) stay neutral. Accents come from the shared product-identity
  * module so the chrome and the changelog never drift apart.
@@ -37,8 +37,7 @@ export function Update({ label, tags, children }: UpdateProps) {
           return accent ? (
             <span
               key={tag}
-              className="rounded-full border px-2 py-0.5 text-xs font-medium"
-              style={{ color: accent, borderColor: `${accent}40`, background: `${accent}14` }}
+              className="rounded-full border border-fd-primary/30 bg-fd-primary/8 px-2 py-0.5 text-xs font-medium text-fd-primary"
             >
               {tag}
             </span>

@@ -9,8 +9,9 @@ import type { ReactNode } from 'react';
 // The public /csv-import rewrite and /menuwright/csv-import resolve to the
 // same catch-all segments. Use that page identity for the sidebar and footer
 // on both renders so hydration keeps the active item and the adjacent links.
+// The front page `/` has no slug; it is the product index, /menuwright.
 function useGuidePath() {
-  const { slug } = useParams<{ slug: string[] }>();
+  const { slug = ['menuwright'] } = useParams<{ slug?: string[] }>();
   return '/' + slug.join('/');
 }
 

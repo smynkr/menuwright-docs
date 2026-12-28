@@ -1,6 +1,3 @@
-import type { LucideIcon } from 'lucide-react';
-import { UtensilsCrossed } from 'lucide-react';
-
 /**
  * Canonical MenuWright identity — name, accent color, and docs path prefix.
  * The accent hex is the single source of truth for product-identity color in
@@ -10,11 +7,10 @@ export interface ProductIdentity {
   name: string;
   /**
    * Product accent hex — identity, not interaction. Must be a 6-digit hex
-   * (e.g. "#5D3EFB"): consumers append alpha digits (`${accent}40`), so a
+   * (e.g. "#BC321C"): consumers append alpha digits (`${accent}40`), so a
    * 3-digit hex would produce invalid CSS.
    */
   accent: string;
-  icon: LucideIcon;
   /** Destination intent for product navigation. */
   destination: 'product-site' | 'docs';
   /** Marketing site or internal documentation destination. */
@@ -24,7 +20,7 @@ export interface ProductIdentity {
 }
 
 export const PRODUCTS: ProductIdentity[] = [
-  { name: 'MenuWright', accent: '#5D3EFB', icon: UtensilsCrossed, destination: 'product-site', href: 'https://menuwright.com', match: '/menuwright' },
+  { name: 'MenuWright', accent: '#BC321C', destination: 'product-site', href: 'https://menuwright.com', match: '/menuwright' },
 ];
 
 /**

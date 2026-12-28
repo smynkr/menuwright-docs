@@ -1,28 +1,16 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
-import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google';
+import { Fraunces, Geist, Geist_Mono } from 'next/font/google';
 import { DocsSearchDialog } from '@/components/docs-search-dialog';
 import { Intercom } from '@/components/intercom';
 import { PostHogProvider } from '@/components/posthog-provider';
 import type { Metadata } from 'next';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
-});
-
-// global.css declares `--font-mono: 'JetBrains Mono', …` but never loaded it,
-// so code silently fell back to system mono. Load it like Inter/Playfair.
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-});
+// The same three families as menuwright.com. global.css maps them to the
+// display, sans and mono roles.
+const fraunces = Fraunces({ subsets: ['latin'], axes: ['opsz'], variable: '--font-fraunces' });
+const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' });
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' });
 
 const siteDescription =
   'MenuWright documentation — menu engineering for independent restaurants: matrix analysis, dollar-impact recommendations, and POS or CSV integration.';
@@ -36,10 +24,7 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   category: 'technology',
-  icons: {
-    icon: '/favicon.svg',
-    apple: '/favicon.svg',
-  },
+  icons: { icon: '/favicon.svg' },
   openGraph: {
     type: 'website',
     siteName: 'MenuWright Docs',
@@ -57,12 +42,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className="scroll-smooth"
+      className={[fraunces.variable, geistSans.variable, geistMono.variable, 'scroll-smooth'].join(' ')}
       suppressHydrationWarning
     >
-      <body className={[inter.variable, playfair.variable, jetbrainsMono.variable].join(' ')}>
+      <body>
         <PostHogProvider>
-          <RootProvider search={{ SearchDialog: DocsSearchDialog }} theme={{ defaultTheme: 'dark' }}>
+          <RootProvider search={{ SearchDialog: DocsSearchDialog }} theme={{ defaultTheme: 'light' }}>
             {children}
           </RootProvider>
           <Intercom />

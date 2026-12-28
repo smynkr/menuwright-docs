@@ -1,38 +1,30 @@
 import Link from 'next/link';
-import { Constellation } from '@/components/brand/constellation';
 import { OpenSearchButton } from '@/components/brand/open-search-button';
+import { Wordmark } from '@/components/brand/wordmark';
 import { FocusDeadEndHeading } from '@/components/focus-dead-end-heading';
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden px-6 text-center">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(93,62,251,0.08),transparent_60%)]"
-      />
-      <Constellation className="absolute inset-0 -z-10 h-full w-full" count={50} />
-
-      <div className="ax-metric-label mb-4">page not on the menu</div>
-      <FocusDeadEndHeading>
-        <h1 className="ax-404-numeral font-display text-6xl font-semibold tracking-[-0.02em] sm:text-7xl">
-          404
-        </h1>
-      </FocusDeadEndHeading>
-      <p className="mt-4 max-w-md text-base leading-relaxed text-fd-muted-foreground">
-        This page isn&apos;t on the menu. The dish you requested doesn&apos;t
-        exist in the current lineup — check the URL, or search for what you
-        meant.
-      </p>
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-        {/* A lost reader's best recovery is to search for what they meant, so
-            the primary action opens the shared docs search dialog. */}
-        <OpenSearchButton className="ax-glow inline-flex items-center gap-2 rounded-full bg-fd-primary px-6 py-3 text-sm font-semibold text-fd-primary-foreground transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background" />
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-fd-border bg-fd-secondary px-6 py-3 text-sm font-semibold text-fd-secondary-foreground transition-colors duration-200 hover:border-fd-primary/50 hover:text-fd-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background"
-        >
-          Back to the menu
-        </Link>
+    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col px-6 py-8">
+      <Link href="/" aria-label="MenuWright help, front page" className="self-start">
+        <Wordmark />
+      </Link>
+      <div className="my-auto py-16">
+        <p className="mw-eyebrow">Page not found</p>
+        <FocusDeadEndHeading>
+          <h1 className="mt-5 font-display text-[clamp(2.5rem,1.8rem+2.9vw,3.75rem)] font-[560] leading-none tracking-[-0.025em]">
+            This one is off the menu.
+          </h1>
+        </FocusDeadEndHeading>
+        <p className="mw-lead mt-5">
+          The link may be old, or the address may have a typo. Search for what you need, or start from the front page.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <OpenSearchButton className="mw-button" />
+          <Link href="/" className="mw-link">
+            All help guides
+          </Link>
+        </div>
       </div>
     </main>
   );

@@ -23,9 +23,8 @@ async function check(browser, base, width) {
       assert.equal(await page.evaluate(() =>
         document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, route);
       const article = page.locator('article');
-      // Fumadocs renders the footer as direct links in the page's last grid.
-      // The prose and the related-guides section repeat those destinations.
-      const nextPage = href => page.locator('article > div > a[href="' + href + '"]');
+      // The prose can link to the same guide, so look only in the "Keep reading" list.
+      const nextPage = href => page.locator('section[aria-labelledby="related-guides-title"] a[href="' + href + '"]');
       const canonical = '/menuwright/' + route.split('/').at(-1);
       if (width >= 1280) {
         await page.locator('aside a[data-active="true"][href="' + canonical + '"]').first().waitFor();
