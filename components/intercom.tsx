@@ -20,6 +20,12 @@ const placed = 'fixed bottom-5 right-5 z-30 text-white shadow-lg print:hidden';
 const focusRing =
   'transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background motion-reduce:transition-none';
 
+// The email link replaces the button that was just pressed, so it takes over the
+// focus and is read out, unless the reader has moved on by then.
+function takeOverFocus(link: HTMLAnchorElement | null) {
+  if (document.activeElement === document.body) link?.focus();
+}
+
 /**
  * The chat button. Intercom's script sets cookies for all of menuwright.com and
  * tells Intercom who is reading, so it loads only when a visitor opens the chat.
@@ -51,8 +57,7 @@ export function Intercom() {
     return (
       <a
         href="mailto:support@menuwright.com"
-        // It replaces the button that was just pressed, so it takes the focus and is read out.
-        ref={(link) => link?.focus()}
+        ref={takeOverFocus}
         style={{ backgroundColor: TOMATO }}
         className={`${placed} ${focusRing} rounded-full px-5 py-3 text-sm font-medium`}
       >
@@ -70,7 +75,7 @@ export function Intercom() {
       style={{ backgroundColor: TOMATO }}
       className={`${placed} ${focusRing} flex size-12 items-center justify-center rounded-full enabled:hover:scale-105`}
     >
-      <Icon aria-hidden="true" className={chat === 'opening' ? 'size-5 animate-spin' : 'size-5'} />
+      <Icon aria-hidden="true" className={chat === 'opening' ? 'size-5 animate-spin motion-reduce:animate-none' : 'size-5'} />
     </button>
   );
 }
