@@ -9,7 +9,7 @@ export const contentType = 'image/png';
 export default function Image() {
   const home = source.getPage(['menuwright']);
   // The front page and the changelog are not guides.
-  const guides = source.getPages().filter((page) => page !== home && page.slugs.at(-1) !== CHANGELOG_SLUG);
+  const guides = source.getPages().filter((page) => page !== home && !page.slugs.includes(CHANGELOG_SLUG));
   return shareImage({
     section: 'Help',
     title: home?.data.title ?? 'How MenuWright works',

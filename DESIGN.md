@@ -12,8 +12,9 @@ brand; this page says how the help site applies it. If they differ, the app wins
 
 - **Light is the default:** cream paper `#faf5e8`, ink `#21231d`, tomato `#bc321c`.
   Dark is the app's workspace: deep green `#12231e` and `#1b302a`, with peach
-  `#ffac83` in place of tomato. Both live in `app/global.css` as `--color-fd-*`
-  values; components use those and never a hex of their own.
+  `#ffac83` in place of tomato, except the main button, which stays tomato as in
+  the app. Colors live in `app/global.css` as `--color-fd-*` and `--mw-*` values;
+  components use those and never a hex of their own.
 - **Type:** Fraunces for page titles, section titles and guide names. Geist for
   everything read or pressed. Geist Mono for labels, figures and code.
 - **The menu line is the signature:** a name, a dotted leader, and a figure where

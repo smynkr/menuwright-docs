@@ -11,8 +11,10 @@ type SourcePage = NonNullable<ReturnType<typeof source.getPage>>;
  */
 export function getGuideTree(): PageTree.Root {
   const tree = source.getPageTree();
-  const folder = tree.children.find((node) => node.type === 'folder' && node.root);
-  return folder?.type === 'folder' ? { ...tree, name: folder.name, children: folder.children } : tree;
+  return {
+    ...tree,
+    children: tree.children.flatMap((node) => (node.type === 'folder' && node.root ? node.children : [node])),
+  };
 }
 
 /** The sidebar heading a page sits under, such as "Integrations". */

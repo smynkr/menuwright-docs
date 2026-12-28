@@ -50,6 +50,11 @@
   --mw-rule: #21231d;
   --mw-leader: #a69c82;
 
+  /* The main button is tomato in both themes, as in the app. */
+  --mw-button: #bc321c;
+  --mw-button-hover: #932e1f;
+  --mw-button-text: #fffaf0;
+
   /* The four groups of the dish map, checked against this paper for color-blind readers. */
   --mw-star: #197b5b;
   --mw-gem: #02578b;
@@ -163,15 +168,15 @@ body {
   align-items: center;
   gap: 0.6rem;
   border-radius: var(--radius-lg);
-  background: #bc321c;
+  background: var(--mw-button);
   padding-inline: 1.25rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #fffaf0;
+  color: var(--mw-button-text);
   transition: background-color 150ms ease;
 }
 .mw-button:hover {
-  background: #932e1f;
+  background: var(--mw-button-hover);
 }
 
 .mw-link {
