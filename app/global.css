@@ -237,6 +237,13 @@ body {
   color: var(--color-fd-card-foreground);
 }
 
+/* The page head already ends in a rule. */
+.prose > h2:first-child {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
 .prose :where(h3, h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   font-family: var(--font-sans);
   font-weight: 600;
