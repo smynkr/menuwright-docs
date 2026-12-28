@@ -206,3 +206,22 @@ for (const folder of ["menuwright", "content/docs/menuwright"]) {
     assert.doesNotMatch(guide, /all-or-nothing|bad row fails/i);
   });
 }
+
+test("a visitor's browser keeps nothing, and the chat loads only when asked", () => {
+  // menuwright.com/privacy, sections 2 and 9, promises this for the whole site.
+  const analytics = fs.readFileSync(path.join(root, "components/posthog-provider.tsx"), "utf8");
+  for (const setting of [
+    "persistence: 'memory'",
+    "disable_persistence: true",
+    "disable_session_recording: true",
+    "mask_all_text: true",
+    "mask_all_element_attributes: true",
+    "respect_dnt: true",
+    "advanced_disable_flags: true",
+  ]) {
+    assert.ok(analytics.includes(setting), setting);
+  }
+  // Intercom's script sets cookies, so nothing may load it as a page opens.
+  const chat = fs.readFileSync(path.join(root, "components/intercom.tsx"), "utf8");
+  assert.ok(chat.includes("onClick={open}") && !chat.includes("useEffect"), "the chat must wait for a click");
+});

@@ -451,6 +451,27 @@ body {
   }
 }
 
+/* The last line of every page: who makes this, and the two policies. The right
+   padding keeps it clear of the chat button. */
+.mw-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 2.5rem;
+  padding: 1.25rem 4.5rem 0 0;
+  border-top: 1px solid var(--color-fd-border);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: var(--color-fd-muted-foreground);
+}
+.mw-foot a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mw-foot a:hover {
+  color: var(--color-fd-primary);
+}
+
 /* ---------------------------------------------------------------------------
  * Front page
  * ------------------------------------------------------------------------- */
