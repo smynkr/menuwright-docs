@@ -50,7 +50,7 @@ Core and Pro show the full report on the page for every analysis. The PDF copy o
 One counter tracks analysis runs for the current billing cycle.
 
 - **Free**: the plan allows 1 analysis per month. Hitting the limit returns a clear `usage_limit_exceeded` error with an upgrade call to action. The atomic claim means a run that fails validation **does not** burn your allowance.
-- **Free recommendations**: the free plan shows one idea per analysis, the highest-impact one. The rest stay locked. Accepting or dismissing the idea does not reveal another. A new analysis brings a new one. The weekly digest carries the same single idea.
+- **Free recommendations**: the free plan shows one idea per analysis, the highest-impact one. The rest stay locked unless you buy that report. Accepting or dismissing the idea does not reveal another. A new analysis brings a new one. The weekly digest carries the same single idea.
 - **Core and Pro**: unlimited analyses and the complete AI recommendation set with dollar-impact projections.
 
 Counters reset monthly via the `reset_all_usage_counters` task. Stripe subscribers reset on `invoice.paid` instead, and the calendar reset excludes them.
@@ -70,12 +70,12 @@ Core and Pro are month-to-month with no long-term commitment. Cancel anytime fro
 
 ## Enforcement behavior
 
-| Action                    | Free                                                    | Core         | Pro          |
-| ------------------------- | ------------------------------------------------------- | ------------ | ------------ |
-| Run analysis              | Allowed while count \< 1, else blocked with upgrade CTA | Allowed      | Allowed      |
-| View recommendation set   | 1 idea per analysis; rest locked                        | Full set     | Full set     |
-| Receive the weekly digest | Preview content                                         | Full content | Full content |
-| Receive the monthly PDF   | Not sent                                                | Not sent     | Full content |
+| Action                    | Free                                                       | Core         | Pro          |
+| ------------------------- | ---------------------------------------------------------- | ------------ | ------------ |
+| Run analysis              | Allowed while count \< 1, else blocked with upgrade CTA    | Allowed      | Allowed      |
+| View recommendation set   | 1 idea per analysis, or all of them in a report you bought | Full set     | Full set     |
+| Receive the weekly digest | Preview content                                            | Full content | Full content |
+| Receive the monthly PDF   | Not sent                                                   | Not sent     | Full content |
 
 ## Related
 
