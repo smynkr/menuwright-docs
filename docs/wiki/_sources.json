@@ -98,7 +98,7 @@
     "_migration/tools/lib/shared.mjs": "d688253f2e5eddc449b1cf5b9f5d4f1ee20b894ca9eb98ec634627f093916310",
     "app/(home)/page.tsx": "0cf95219885dee33746ca842f8da2a8bb360294c54573c1da3e30f8780dfa81e",
     "app/[...slug]/layout.tsx": "d5417f7929599c9287bfffd7c194ad48d67dd6752252b13d45b136ffa8141b54",
-    "app/global.css": "f4be4aec20f674fdd57adc26e2c7706bedd63fdabde93bea3f9ea15bf44dd0d7",
+    "app/global.css": "fce63e46c569ddfa4ad536bb0c285b34f8223b78e2ecd4f33e755c768c844d7c",
     "components/brand/products.ts": "fdced3fce76bfcc9ba3f94f0345a6a3615633882dfd13e26d8dd7a77addfd702",
     "components/guide-navigation.tsx": "d564d4874fac8be6e592930d6a3ad3862122aa13a3107f7f04c4681c3a1be43f",
     "docs.json": "95a841af2a5028abf484a4be4d828459380305d199ceda60d652782c9049516e",
