@@ -97,6 +97,11 @@ export async function DocsContentPage({ page }: { page: SourcePage }) {
       </DocsBody>
       <RelatedGuides data={related} />
       {isChangelog ? null : <PageFeedback key={page.url} />}
+      <footer className="mw-foot">
+        <span>MenuWright is made by Axiomancer Labs LLC.</span>
+        <a href="https://menuwright.com/privacy">Privacy</a>
+        <a href="https://menuwright.com/terms">Terms</a>
+      </footer>
     </DocsPage>
   );
 }

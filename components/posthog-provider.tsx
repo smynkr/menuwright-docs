@@ -45,7 +45,17 @@ export function PostHogProvider({ children }: { children: ReactNode }) {
       capture_pageview: true,
       capture_pageleave: true,
       autocapture: true,
-      persistence: 'localStorage',
+      // The privacy page's promises, and the same settings as menuwright.com:
+      // nothing kept in the browser, no page text, no recordings, and nothing
+      // at all from a visitor who asks not to be tracked.
+      persistence: 'memory',
+      disable_persistence: true,
+      disable_session_recording: true,
+      mask_all_text: true,
+      mask_all_element_attributes: true,
+      respect_dnt: true,
+      // Nothing here uses feature flags, and asking for them ignores Do Not Track.
+      advanced_disable_flags: true,
       // Search terms can include customer identifiers. Apply the same
       // redaction discipline as the provided Axiomancer reference provider.
       before_send: (event: CaptureResult | null) => {

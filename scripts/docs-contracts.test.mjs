@@ -206,3 +206,25 @@ for (const folder of ["menuwright", "content/docs/menuwright"]) {
     assert.doesNotMatch(guide, /all-or-nothing|bad row fails/i);
   });
 }
+
+test("a visitor's browser keeps nothing, and the chat loads only when asked", () => {
+  // menuwright.com/privacy, sections 2 and 9, promises this for the whole site.
+  const analytics = fs.readFileSync(path.join(root, "components/posthog-provider.tsx"), "utf8");
+  for (const setting of [
+    "persistence: 'memory'",
+    "disable_persistence: true",
+    "disable_session_recording: true",
+    "mask_all_text: true",
+    "mask_all_element_attributes: true",
+    "respect_dnt: true",
+    "advanced_disable_flags: true",
+  ]) {
+    assert.ok(analytics.includes(setting), setting);
+  }
+  // Intercom's script sets cookies, so only the button's click may add it.
+  const chat = fs.readFileSync(path.join(root, "components/intercom.tsx"), "utf8");
+  const onClick = chat.slice(chat.indexOf("function open()"), chat.indexOf("if (chat === 'open')"));
+  assert.ok(chat.includes("onClick={open}"), "the button opens the chat");
+  assert.equal(chat.split("createElement('script')").length, 2, "one place adds the script");
+  assert.ok(onClick.includes("createElement('script')"), "and it is the click");
+});

@@ -1,5 +1,5 @@
 import { DocsContentPage } from '@/components/docs-content-page';
-import { getPageImage, source } from '@/lib/source';
+import { source } from '@/lib/source';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
@@ -11,6 +11,8 @@ import { notFound } from 'next/navigation';
  * apply rewrites, so a rewrite-only `/` 404'd on logo click until reload.
  */
 const HOME_SLUG = ['menuwright'];
+// app/opengraph-image.tsx: it counts the guides, where a guide's own picture gives its reading time.
+const SHARE_IMAGE = '/opengraph-image';
 
 export default function HomePage() {
   const page = source.getPage(HOME_SLUG);
@@ -29,13 +31,13 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: 'MenuWright Docs',
       title: page.data.title,
       description: page.data.description,
-      images: getPageImage(page).url,
+      images: SHARE_IMAGE,
     },
     twitter: {
       card: 'summary_large_image',
       title: page.data.title,
       description: page.data.description,
-      images: getPageImage(page).url,
+      images: SHARE_IMAGE,
     },
   };
 }
