@@ -4,6 +4,12 @@
 const assert = require('node:assert/strict');
 const { chromium, firefox, webkit } = require('playwright');
 
+async function checkPageURL(page, path) {
+  const url = 'https://docs.menuwright.com' + path;
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), url);
+  assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), url);
+}
+
 async function check(browser, base, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [];
@@ -17,6 +23,8 @@ async function check(browser, base, width) {
     new URL(route.request().url()).origin === base ? route.continue() : route.abort());
   page.setDefaultTimeout(12000);
   try {
+    await page.goto(base + '/', { waitUntil: 'networkidle' });
+    await checkPageURL(page, '/menuwright');
     for (const route of ['/csv-import', '/menuwright/csv-import', '/getting-started', '/faq']) {
       const response = await page.goto(base + route, { waitUntil: 'networkidle' });
       assert.equal(response.status(), 200, route);
@@ -26,6 +34,7 @@ async function check(browser, base, width) {
       // The prose can link to the same guide, so look only in the "Keep reading" list.
       const nextPage = href => page.locator('section[aria-labelledby="related-guides-title"] a[href="' + href + '"]');
       const canonical = '/menuwright/' + route.split('/').at(-1);
+      await checkPageURL(page, canonical);
       if (width >= 1280) {
         await page.locator('aside a[data-active="true"][href="' + canonical + '"]').first().waitFor();
       }
@@ -35,9 +44,11 @@ async function check(browser, base, width) {
         await next.click();
         await page.waitForURL('**/menuwright/data-import');
         await page.getByRole('heading', { name: 'Data import and menu items' }).first().waitFor();
+        await checkPageURL(page, '/menuwright/data-import');
         await page.goBack();
         await page.waitForURL(base + route);
         await next.waitFor();
+        await checkPageURL(page, canonical);
       }
       if (route === '/faq') {
         await nextPage('/menuwright/changelog').waitFor();

@@ -17,12 +17,21 @@
       "ledger"
     ],
     "app/(home)/page.tsx": [
-      "current-state"
+      "current-state",
+      "ledger"
     ],
     "app/[...slug]/layout.tsx": [
       "ledger"
     ],
+    "app/[...slug]/page.tsx": [
+      "current-state",
+      "ledger"
+    ],
     "app/global.css": [
+      "current-state",
+      "ledger"
+    ],
+    "app/sitemap.ts": [
       "current-state",
       "ledger"
     ],
@@ -42,7 +51,15 @@
     "lib/sample-dishes.ts": [
       "ledger"
     ],
+    "menuwright/changelog.mdx": [
+      "current-state",
+      "ledger"
+    ],
     "menuwright/csv-import.mdx": [
+      "ledger"
+    ],
+    "menuwright/data-import.mdx": [
+      "current-state",
       "ledger"
     ],
     "menuwright/getting-started.mdx": [
@@ -53,6 +70,7 @@
       "ledger"
     ],
     "menuwright/menu-matrix.mdx": [
+      "current-state",
       "ledger"
     ],
     "next.config.mjs": [
@@ -85,6 +103,7 @@
       "ledger"
     ],
     "scripts/guide-smoke.cjs": [
+      "current-state",
       "ledger"
     ],
     "scripts/look.test.mjs": [
@@ -96,18 +115,22 @@
     "DESIGN.md": "38f4d39f47cc50bb8d276fe05e98668ad9b44681c01331ea878c5c90cf17546a",
     "README.md": "cbb9a374125962333e50dc4ecc6ea70e11405a1387672a7ff50017279353d01d",
     "_migration/tools/lib/shared.mjs": "d688253f2e5eddc449b1cf5b9f5d4f1ee20b894ca9eb98ec634627f093916310",
-    "app/(home)/page.tsx": "0cf95219885dee33746ca842f8da2a8bb360294c54573c1da3e30f8780dfa81e",
+    "app/(home)/page.tsx": "0508d1f63ba6f186f629ec19a2d62358a250ac8381bc206b94ab81d574e76b60",
     "app/[...slug]/layout.tsx": "d5417f7929599c9287bfffd7c194ad48d67dd6752252b13d45b136ffa8141b54",
+    "app/[...slug]/page.tsx": "87b32bc906e495d68e21f0eeeb39464d165ad1857dea493314283198180d7cfe",
     "app/global.css": "fce63e46c569ddfa4ad536bb0c285b34f8223b78e2ecd4f33e755c768c844d7c",
+    "app/sitemap.ts": "1543793708d52f4aa410b55b568f1978ddb9ea2d8262f4d727d088d00499ab32",
     "components/brand/products.ts": "fdced3fce76bfcc9ba3f94f0345a6a3615633882dfd13e26d8dd7a77addfd702",
     "components/guide-navigation.tsx": "d564d4874fac8be6e592930d6a3ad3862122aa13a3107f7f04c4681c3a1be43f",
     "docs.json": "95a841af2a5028abf484a4be4d828459380305d199ceda60d652782c9049516e",
     "lib/brand.ts": "e2fb92500c2df79e4375d88017ae4f503c02d2c490f422de11cc55ccdcf51f4b",
     "lib/sample-dishes.ts": "59c05d682b43ee919e405ef768a5e3cd1be325e0875b059aa8ef4050af85b4fb",
+    "menuwright/changelog.mdx": "1b718f33b4272dfcc159720b0bd61af1a275fb43809589f695691c5cfa061ebf",
     "menuwright/csv-import.mdx": "0e480ce03929514e9f724a10e222cca9bf2e6234900ab1cb9f01e196828af8a7",
+    "menuwright/data-import.mdx": "a94604b36f58e9c9f48df05d36b9219bac9efbd015f5f19b8ebc18e34bebfea5",
     "menuwright/getting-started.mdx": "299b4784a19539aee06dfbe6e1bd666bc514d70dd186837e01ba142315836165",
     "menuwright/index.mdx": "7ce92d6a02959486e29291d27c0a5df1f9e39876db0d786ed507340b01d83ea1",
-    "menuwright/menu-matrix.mdx": "6c4e0ee292f490bb92581f182e3bd90780bacac4ffab8482cf376bd5966ab1f4",
+    "menuwright/menu-matrix.mdx": "728346c1a9409e8d5f39ea7df407a30a923b439836ee4b65c04fabed5323e15b",
     "next.config.mjs": "e829914a5f83fab8d38b7b9ef99a623d691c38790bf0be21c0fd2a07874c7fd4",
     "package.json": "8aab4971e3ef9ace3eeb781f58e0ae415aebc592a9fc75d211e00cbeac4b6e39",
     "pipeline/docs-agent.mjs": "9241e73748aeb66e94aaee43c1bf463c0da05fdc2ccd1e818b4340b79443094c",
@@ -116,7 +139,7 @@
     "pipeline/recap.mjs": "7d2332076936b3d0c27ad8cd940472cfec1f210fb122177817ea6161357c4331",
     "pipeline/test/regression.test.mjs": "5016d9f86b6ee7d3fb3deadf31324525875f36906edd583e8c50fad43492a870",
     "public/logo.svg": "23ad948ce98e93c9c525543eb2ac891807422cabc9b5277b0bcb970abc9e3e3d",
-    "scripts/guide-smoke.cjs": "b6d20223843b65cf4646becac28cedc8746b7345655a0e230ae62805d2063fe6",
+    "scripts/guide-smoke.cjs": "58ff46977c6db205b5d9458470d827c4feb7be6cda011e434e8ec3611277a396",
     "scripts/look.test.mjs": "17d1299573a7f0ce7a6d36fbda27938d4b08bcd72a6fd7c3f419604847e17e61"
   }
 }
