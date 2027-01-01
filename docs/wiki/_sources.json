@@ -142,7 +142,7 @@
     "app/(home)/page.tsx": "0508d1f63ba6f186f629ec19a2d62358a250ac8381bc206b94ab81d574e76b60",
     "app/[...slug]/layout.tsx": "d5417f7929599c9287bfffd7c194ad48d67dd6752252b13d45b136ffa8141b54",
     "app/[...slug]/page.tsx": "87b32bc906e495d68e21f0eeeb39464d165ad1857dea493314283198180d7cfe",
-    "app/global.css": "d2fb99c82cdee854413da1e59380cbed0090ea8cfcaf73f352985d6882436fbf",
+    "app/global.css": "41d99ac473e40b8445441d29b4b9b8f88a46582d1b5f5e53ef127492635d7bf8",
     "app/not-found.tsx": "e035396ca7266b8ed0c52e42eb74d775c032eff9f9010177d82fb934c20b8f77",
     "app/sitemap.ts": "1543793708d52f4aa410b55b568f1978ddb9ea2d8262f4d727d088d00499ab32",
     "components/brand/dish-map.tsx": "3478ae102c2bbf7cc9eb05258d0dd2a9ff44787a3f50d17326b1884c56725569",
@@ -169,7 +169,7 @@
     "pipeline/recap.mjs": "7d2332076936b3d0c27ad8cd940472cfec1f210fb122177817ea6161357c4331",
     "pipeline/test/regression.test.mjs": "5016d9f86b6ee7d3fb3deadf31324525875f36906edd583e8c50fad43492a870",
     "public/logo.svg": "23ad948ce98e93c9c525543eb2ac891807422cabc9b5277b0bcb970abc9e3e3d",
-    "scripts/guide-smoke.cjs": "c9c35a41c9ab120970582406a59003fefcc9b683c2b6b4e5b50708671ba9e8c7",
+    "scripts/guide-smoke.cjs": "c219412f95c0fae586846ad1a2e8941ccda38cf37fa96620cdffebb2ddc54760",
     "scripts/look.test.mjs": "17d1299573a7f0ce7a6d36fbda27938d4b08bcd72a6fd7c3f419604847e17e61"
   }
 }

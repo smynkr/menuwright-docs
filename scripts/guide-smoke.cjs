@@ -46,6 +46,7 @@ async function checkEnlargedGuide(page, width) {
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
   await checkGuideControls(page, width);
   if (width === 320) {
+    await checkProductName(page.locator('.mw-guides a[href="/menuwright"] .mw-guide-title'));
     const nav = page.locator('#nd-subnav');
     await nav.getByRole('button', { name: 'Open Sidebar' }).click();
     const drawer = page.locator('#nd-sidebar-mobile');
@@ -119,7 +120,7 @@ async function checkNarrowContent(page, base) {
 async function check(browser, base, width) {
   const page = await browser.newPage({
     viewport: { width, height: width === 390 ? 850 : 900 },
-    reducedMotion: width === 390 ? 'reduce' : 'no-preference',
+    reducedMotion: width <= 390 ? 'reduce' : 'no-preference',
   });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

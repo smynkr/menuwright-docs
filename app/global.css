@@ -210,7 +210,8 @@ body {
 }
 @media (max-width: 639px) {
   #nd-page {
-    padding-inline: min(1rem, 5vw);
+    /* Leave room for the guide width to respond when text grows at 320px. */
+    padding-inline: min(1rem, 6vw);
   }
 }
 #nd-page h1 {
