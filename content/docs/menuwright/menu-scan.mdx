@@ -60,6 +60,8 @@ The redesign plan needs an analysis, because it compares the layout with each it
 
 If you have no analysis yet, the selector says **No analysis yet**. Run one before you build a plan, preview, or download.
 
+Switching to a different analysis after building a plan starts that plan over. Menu Design keeps the photo and the extracted dishes, clears the built plan and your match choices, and shows **The sales period changed. Plan the layout again using this photo.** The export actions come back once you build the plan again.
+
 ### 4. Review what will change
 
 Select **Show what will change** to build the plan. It shows **Matched X of Y items on this menu to your sales data**, and each extracted item gets a label:
@@ -80,6 +82,8 @@ Names match on their own when they differ only in capitals, spacing, accents, pu
 
 Other dishes are listed under **Not found in your sales data**. Where there are unused sales items to choose from, pick the right one from the list beside a dish, then select **Update plan**. The **Use suggestions** button (it shows how many) fills in likely matches for you to check; nothing is applied until you update the plan. **Undo my matches** (it also shows the count) removes them. Matches are not remembered for your next scan.
 
+A choice you pick stays a draft until **Update plan** succeeds. While a choice is a draft, or an update has failed, **Preview redesigned menu** and **Download PDF** are unavailable and your choices are kept — retry the update to confirm them. If the confirmed plan differs from a choice you made, a message asks you to check those dishes and select a different match.
+
 ### 5. Design and print
 
 Under **Design & print**, choose a **Menu style**:
@@ -93,7 +97,7 @@ Then choose an action:
 - **Preview redesigned menu** opens it in a new tab.
 - **Download PDF** downloads `redesigned-menu.pdf`.
 
-Your checked edits and your dish matches are applied. If you have not built the plan, all suggested edits apply.
+Your checked edits and the dish matches confirmed by your last successful **Update plan** are applied. Preview and download run only on a current plan: if you have not built the plan yet, or you changed a match or the analysis afterwards, the export section asks you to update or build the plan again first. If PDF rendering fails, the message suggests **Preview redesigned menu**; the plan stays, so you can preview now and try the PDF again with the same photo.
 
 The redesigned menu does not include dish descriptions. Prices are printed with a `$` sign and two decimals. If the photo showed no restaurant name, the title is **Menu**. Proofread it before printing.
 
@@ -103,20 +107,24 @@ Scan a competitor's menu, then select **Compare against my prices** to set its p
 
 ## Troubleshooting
 
-| Symptom                                                 | What to do                                                                                                                                        |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The file is rejected                                    | Use a readable PNG, JPEG, or WebP photo, or a PDF under 24 MB. A large photo that still cannot be brought under 8 MB is also rejected.            |
-| The PDF page is rejected                                | Enter a page number that exists in the PDF, or export the page as a JPEG.                                                                         |
-| **Menu reading isn't available right now**              | The problem is on MenuWright's side, not your photo. Try again in a few minutes.                                                                  |
-| **This menu is too long to read from one photo**        | Photograph and scan one page or section at a time.                                                                                                |
-| **We couldn't find any menu items in this photo**       | Upload a menu page that lists dishes.                                                                                                             |
-| **The menu could not be read**                          | Retake the photo so it is sharp, with the full menu in frame.                                                                                     |
-| **We read this photo but couldn't turn it into a menu** | Try again. If it happens twice, photograph one page at a time.                                                                                    |
-| The plan cannot be built                                | Run a menu analysis, then select it in the plan section.                                                                                          |
-| The plan shows no changes                               | Read the message. Either no items matched your sales data, or the matched items have no changes to suggest. Match any dishes listed as not found. |
-| **Menu plan changed. Build the plan again.**            | Select **Show what will change** again, then preview or download.                                                                                 |
-| The preview does not open                               | Allow popups for the MenuWright site and try again.                                                                                               |
-| PDF generation fails                                    | Use **Preview redesigned menu** or **Compare layouts** while PDF rendering is unavailable.                                                        |
+When a step fails, its message appears beside that step's controls, so you can tell which action needs a retry.
+
+| Symptom                                                                       | What to do                                                                                                                                                  |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The file is rejected                                                          | Use a readable PNG, JPEG, or WebP photo, or a PDF under 24 MB. A large photo that still cannot be brought under 8 MB is also rejected.                      |
+| The PDF page is rejected                                                      | Enter a page number that exists in the PDF, or export the page as a JPEG.                                                                                   |
+| **Menu reading isn't available right now**                                    | The problem is on MenuWright's side, not your photo. Try again in a few minutes.                                                                            |
+| **This menu is too long to read from one photo**                              | Photograph and scan one page or section at a time.                                                                                                          |
+| **We couldn't find any menu items in this photo**                             | Upload a menu page that lists dishes.                                                                                                                       |
+| **The menu could not be read**                                                | Retake the photo so it is sharp, with the full menu in frame.                                                                                               |
+| **We read this photo but couldn't turn it into a menu**                       | Try again. If it happens twice, photograph one page at a time.                                                                                              |
+| The plan cannot be built                                                      | Run a menu analysis, then select it in the plan section.                                                                                                    |
+| The plan shows no changes                                                     | Read the message. Either no items matched your sales data, or the matched items have no changes to suggest. Match any dishes listed as not found.           |
+| **Update the plan to review your matches before previewing or saving a PDF.** | You picked or changed a match after the plan was built. Select **Update plan** to confirm your choices, then preview or download.                           |
+| **The sales period changed. Plan the layout again using this photo.**         | You selected another matrix analysis. Your photo and extracted dishes stay; select **Show what will change** to build the plan again.                       |
+| **Menu plan changed. Build the plan again.**                                  | Select **Show what will change** again, then preview or download.                                                                                           |
+| The preview does not open                                                     | Allow popups for the MenuWright site and try again.                                                                                                         |
+| PDF generation fails                                                          | Use **Preview redesigned menu** or **Compare layouts** while PDF rendering is unavailable. The plan stays, so retry the PDF afterwards with the same photo. |
 
 ## Related
 
