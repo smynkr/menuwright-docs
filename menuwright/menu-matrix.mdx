@@ -68,6 +68,28 @@ a proxy while popularity still uses sales mix. This can identify relative
 sales patterns, but it does not provide contribution margins or a true
 profitability classification.
 
+## Test a price change
+
+On the website, open **Overview**, choose **More**, then **Simulate Prices**.
+Enter a new price and select **Preview impact**. MenuWright uses your current
+prices and food costs with the quantities from your latest completed analysis.
+The first comparison assumes you sell the same number of dishes.
+
+Expand a changed dish to see what happens if you sell fewer. The break-even
+count tells you how many orders you need to keep the same amount after food
+costs. It can't tell you how customers will respond. For a dish without a food
+cost, you can compare revenue only.
+
+In the [public example](https://menuwright.com/#demo), a restaurant sells 420
+pizzas at $16 each. At $17, it can lose 32 pizza orders and still cover the
+original contribution. If each lost order also costs a sale of garlic bread,
+it can lose only 22. Check what else usually sells with the dish.
+
+Use **Save scenario A** and **Save scenario B** to compare two previews while
+the window is open. Only **Apply prices to menu** changes your MenuWright
+prices. If someone edits the menu, reopen the price test. If you import new
+sales, run a fresh analysis before applying a change.
+
 ## Analysis snapshots
 
 Every analysis run writes an immutable `MenuAnalysis` snapshot with per-item results. Snapshots let you:
