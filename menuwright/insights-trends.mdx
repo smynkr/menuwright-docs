@@ -59,28 +59,46 @@ The forecast needs daily or weekly sales for at least two finished weeks. Monthl
 
 ## Trends
 
-Open **Performance** (**Trends** on phones) to compare sales across menu analyses. For individual dishes, go to **Menu Insights** (**Insights** on phones), open **Forecast** and look for **Item Trends** when you have enough weekly sales.
+Open **Performance** to review historical performance across menu analyses. MenuWright loads the analysis list, orders it from oldest to newest by analysis date, and then chooses the appropriate state for how much completed history is available.
 
 ### No analysis history
 
-Choose **Run Your First Analysis** to open setup. Add your menu and sales, then run an analysis.
+With no analyses at all, the page asks you to finish your first analysis and links back to onboarding. It notes that two completed analyses with sales totals are what let you compare periods.
 
-### One analysis
+### Fewer than two completed results
 
-**Analysis History** appears after the first attempt. Check **Status** and **Period** there. To add another period, open **Menu & Sales** (**Data** on phones), find **Sales** and choose **Run Analysis**.
+The chart needs two completed analyses that have sales totals. Until then, the page explains this instead of drawing a chart, and the wording follows your latest attempt:
 
-Compare periods of similar length that cover the same days of the week. Friday dinner and a full week can have very different totals even when demand stays the same.
+- If the latest analysis failed, the page asks you to check the sales period in **Menu & Sales** before trying again.
+- If it is pending or running, the page asks you to refresh the page to check its status.
 
-### Two or more analyses
+Analysis History still lists every attempt, including failed and unfinished runs, so your history stays readable. The page also points to **Menu Insights** and its **Forecast** tab for individual dishes; **Item Trends** appears there once enough weekly sales data is available.
 
-The chart appears once you have two completed analyses with sales totals. The dates along the bottom show when you ran each analysis.
+### Two or more completed results
 
-- On **Revenue and Margin Over Time**, read total revenue on the left and average contribution margin on the right.
-- If there’s no margin data, the chart is called **Revenue Over Time**. Read revenue on the left.
+With at least two completed analyses that have sales totals, the page displays:
 
-**Analysis History** lists the most recent run first. Use **Period** to check which sales dates each point covers. On a small screen, swipe across the table or press Tab to focus it and use the arrow keys to reach **Status**.
+- **Revenue and Margin Over Time** — total revenue for each completed analysis and average contribution margin when margin data is available. When no analysis has margin data, the chart is titled **Revenue Over Time** and omits the margin series and its scale. A legend below the plot labels the left and right scales.
+- **Analysis History** — the analysis date, analyzed period, item count, total revenue, average margin, and status.
 
-Pending, running and failed attempts stay in the table. Their totals are unavailable and stay off the chart. A completed analysis with $0 in sales still counts.
+<Note>
+  Only completed analyses with sales totals are plotted. A failed or unfinished run is left off the chart instead of looking like a drop to zero, and missing revenue stays missing rather than reading as `$0`. A measured `$0` total still counts.
+</Note>
+
+On narrow plots, the popup for a selected point stacks its labels above whole amounts so long figures stay on screen, and `Escape` dismisses it.
+
+### Reading Analysis History
+
+The table keeps every attempt from the first run, including failures and in-progress runs, without turning them into zero sales:
+
+- Items, revenue, and margin show **Not available** when an attempt did not produce them; a completed run with a real zero shows `$0`.
+- Sales totals keep their cents.
+- A sales period that crosses January 1 shows the year on both sides.
+- Dates show the time when two runs happened on the same day.
+
+When the table is wider than the screen, the table area accepts swipes and left/right arrow keys so every column is reachable, with a hint above the table. Once the window is wide enough for the table to fit, that extra keyboard stop is removed.
+
+Analysis statuses are displayed as returned by the analysis history. Completed statuses are shown as completed; pending and other statuses remain visible so you can distinguish unfinished work from completed analyses.
 
 ## Interpreting an empty or failed view
 
