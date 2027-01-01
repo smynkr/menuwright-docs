@@ -192,6 +192,25 @@ test("migration maps semantic generic card icons", () => {
 });
 
 for (const folder of ["menuwright", "content/docs/menuwright"]) {
+  test(folder + " directs Square sellers to their item report before sandbox setup", () => {
+    const read = name => fs.readFileSync(path.join(root, folder, name + ".mdx"), "utf8");
+    const square = read("square");
+    const intro = square.split(/^## /m)[0];
+    assert.match(intro, /sandbox/i);
+    assert.match(intro, /item sales report/i);
+    assert.match(intro, /\/menuwright\/csv-import/);
+    assert.match(square, /Connect Square sandbox/);
+    assert.match(square, /Connect sandbox/);
+    assert.match(square, /restaurant owner/);
+    const row = read("billing").split("\n").find(line => line.startsWith("|") && /Square/i.test(line));
+    assert.ok(row, "state the current Square connection limit in the plan table");
+    assert.deepEqual(row.split("|").slice(2, -1).map(cell => cell.trim()), Array(3).fill("Sandbox only"));
+    for (const page of ["index", "getting-started", "faq", "square"]) {
+      assert.doesNotMatch(read(page), /fastest way to bring a real menu|sync your catalog and sales automatically/i);
+      assert.doesNotMatch(read(page), /while Square reviews|production app is under review|approval from Square is pending|until Square approves/i);
+    }
+  });
+
   test(folder + " import guide reconciles a discounted receipt and explains the saved rows", () => {
     const guide = fs.readFileSync(path.join(root, folder, "csv-import.mdx"), "utf8");
     const example = guide.match(/```csv\n([\s\S]+?)\n```/);
