@@ -192,6 +192,24 @@ test("migration maps semantic generic card icons", () => {
 });
 
 for (const folder of ["menuwright", "content/docs/menuwright"]) {
+  test(folder + " helps an owner resume setup without a second import", () => {
+    const read = name => fs.readFileSync(path.join(root, folder, name + ".mdx"), "utf8");
+    const start = read("getting-started");
+    const choices = start.split("## 2.")[1].split("## 3.")[0];
+    assert.match(choices, /Continue with saved sales/);
+    assert.match(choices, /Check saved sales again/);
+    assert.match(choices, /empty restaurant/i);
+    assert.match(choices, /Open your analysis/);
+    assert.match(choices, /USD template[^.]*can save immediately/i);
+    assert.match(read("square"), /empty restaurant[^.]*Try it instantly with sample data/i);
+    assert.doesNotMatch(start, /under ten minutes|wizard offers three paths/i);
+    const sample = read("data-import").split("## Explore with sample data")[1].split("## Remove")[0];
+    assert.match(sample, /archived dishes/i);
+    assert.match(sample, /Continue with saved sales/);
+    assert.match(sample, /Open your analysis/);
+    assert.doesNotMatch(sample, /onboarding error directs you|endpoint returns a conflict/i);
+    assert.match(read("changelog"), /\[Continue with saved sales\]\(\/menuwright\/getting-started\)/);
+  });
   test(folder + " distinguishes an analysis attempt from a zero-sales result", () => {
     const page = fs.readFileSync(path.join(root, folder, "insights-trends.mdx"), "utf8");
     const trends = page.split("## Trends\n")[1].split("\n## ")[0];

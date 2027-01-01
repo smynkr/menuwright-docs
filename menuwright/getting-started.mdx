@@ -1,14 +1,14 @@
 ---
 title: "Get started with MenuWright"
-description: "Sign up, bring your menu and sales data, and run your first menu engineering analysis in under ten minutes."
+description: "Start with a sales file or sample menu, pick up saved sales, and check the first analysis for your restaurant."
 ---
 
-MenuWright classifies every menu item by popularity and profitability, using revenue share where a food cost is missing, then turns the result into prioritized recommendations — reprice, promote, bundle, or cut — with an estimated monthly contribution change where your sales and costs support one. In this guide you'll sign up, load data, and run your first analysis.
+Start with one question about the menu. For example, which popular dish brings in less per serving than you expected? MenuWright compares how often a dish sells with what it contributes after food costs. If a cost is missing, the matrix uses revenue share for that dish.
 
 ## Prerequisites
 
 - An email address to create your account
-- A **CSV or Excel file** of sales by dish, or no data at all (sample data). A real Square account cannot connect yet
+- A **CSV or Excel file** of sales by dish, sales you already saved, or an empty restaurant for trying the sample menu
 
 ## 1. Create your account
 
@@ -20,13 +20,18 @@ Sign up at [menuwright.com](https://menuwright.com). After you register, you lan
 
 ## 2. Choose how to bring your data
 
-On **Connect Data**, choose the path that fits your sales data.
+On the web, **Connect Data** checks this restaurant for saved sales. If you uploaded a report on another device, check the dates before choosing a file.
 
 | Path | What it does |
 |---|---|
-| **Upload a sales report** | Choose the columns for **Item name**, **Number sold** and **Sales total** (net dish sales after discounts, before tax and tips). Choose a **Date** column, or enter the days the file covers. See the [CSV import guide](/menuwright/csv-import). |
-| **Try it instantly with sample data** | Load a realistic demo restaurant instantly — useful for exploring the workflow before connecting real data. |
+| **Continue with saved sales** | Review the dishes and food costs already on file. You can change the suggested dates before you run the analysis. |
+| **Upload a sales report** | If you see a preview, check **Item name**, **Number sold** and **Sales total** (net dish sales after discounts, before tax and tips). Choose a **Date** column, or enter the days the file covers. See the [CSV import guide](/menuwright/csv-import). |
+| **Try it instantly with sample data** | Start with an empty restaurant. MenuWright creates a practice menu, runs the analysis and takes you to the results. |
 | **Square** (when available) | The sandbox preview is for test accounts only. Use **Upload a sales report** for your restaurant’s Square sales. See the [Square guide](/menuwright/square). |
+
+**Before uploading**, remove customer, staff and payment details. A clean USD template that matches your existing dishes can save immediately.
+
+If the saved sales check fails, select **Check saved sales again**. You can also upload a report or **Skip for now**. If another tab finished the sample while this one was open, choose **Open your analysis** to see the result.
 
 You can upload more sales later in **Menu & Sales**. When your own data arrives, use **Remove sample menu** there, or leave **Remove the sample menu first** ticked when you upload your sales. This also deletes your edits to the sample dishes, their sample sales, and analyses that include them, and it cannot be undone. Dishes with your own sales stay.
 
@@ -47,7 +52,7 @@ Choose an analysis period and run. The dates are filled in with your most recent
 3. Generates AI recommendations, with an estimated monthly contribution change where the data supports one
 4. Saves an immutable snapshot so you can track changes over time
 
-Your first analysis is the moment the product earns its keep: you'll see which items may be losing you money and which changes to test.
+Pick one dish and check its price, number sold and cost per serving against your records before acting on a recommendation.
 
 ## 6. Act on the recommendations
 
@@ -79,7 +84,7 @@ Accepting records your decision. To track results, open the accepted card, choos
   caption="From sign-up to actionable menu engineering: load sales data, classify every item on the menu matrix (popularity × profitability, or revenue share where a food cost is missing), and act on prioritized recommendations. Square is currently a sandbox preview."
   steps={[
     { title: "Create your account", description: "Register and enter the onboarding wizard." },
-    { title: "Bring your data", description: "Upload a CSV or Excel sales report, or load sample data." },
+    { title: "Bring your data", description: "Review saved sales, upload a CSV or Excel report, or start with a sample menu." },
     { title: "Review items and costs", description: "Fix category mismatches and enter food costs to drive contribution margins." },
     { title: "Run your first analysis", description: "Classify every item as Star, Crowd Pleaser, Hidden Gem, or Leftover." },
     { title: "Act on recommendations", description: "Accept, defer, or dismiss actions, then log the date a change goes on the menu." },
