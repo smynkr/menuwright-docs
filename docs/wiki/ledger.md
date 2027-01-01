@@ -1,13 +1,29 @@
 ---
 title: Durable ledger
 category: current-state
-updated: 2026-12-28
+updated: 2026-12-31
 summary: Dated durable facts and their source anchors
 nav_order: 130
-sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "scripts/look.test.mjs", "DESIGN.md", "app/global.css", "lib/brand.ts", "lib/sample-dishes.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json"]
+sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "scripts/look.test.mjs", "DESIGN.md", "app/global.css", "lib/brand.ts", "lib/sample-dishes.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json", "app/(home)/page.tsx", "app/[...slug]/page.tsx", "app/sitemap.ts", "menuwright/data-import.mdx", "menuwright/changelog.mdx"]
 ---
 
 # Durable ledger
+
+## 2026-12-31 — Price comparisons and links to the guides
+
+- The menu matrix guide follows the web price simulator, including the temporary
+  A/B comparison and the difference between a preview and applying prices.
+  The import guide explains why a practice cost needs confirmation. The worked
+  example uses the same pizza and side order as the public demo.
+- The home page and 12 short guide URLs have equivalent product-prefixed pages.
+  Each pair points to its existing sitemap URL in both canonical and Open Graph
+  metadata. This keeps bookmarks and the shorter paths working. The browser
+  check in `scripts/guide-smoke.cjs` covers direct loads, navigation and Back
+  on a production build.
+- Basis checked December 31, 2026. [Google's canonical URL guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+  recommends consistent signals across links and sitemaps.
+  [Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+  supports page-specific canonical and Open Graph URLs.
 
 ## 2026-12-28 — The help site takes MenuWright's current look
 

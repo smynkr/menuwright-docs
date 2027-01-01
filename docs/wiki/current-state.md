@@ -1,10 +1,10 @@
 ---
 title: Current state
 category: current-state
-updated: 2026-12-28
+updated: 2026-12-31
 summary: Current repository-owned topology and content boundary
 nav_order: 20
-sources: ["README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "app/(home)/page.tsx", "menuwright/index.mdx", "app/global.css", "DESIGN.md", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs"]
+sources: ["README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "app/(home)/page.tsx", "menuwright/index.mdx", "app/global.css", "DESIGN.md", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "app/[...slug]/page.tsx", "app/sitemap.ts", "scripts/guide-smoke.cjs", "menuwright/menu-matrix.mdx", "menuwright/data-import.mdx", "menuwright/changelog.mdx"]
 ---
 
 # Current state
@@ -23,6 +23,12 @@ it at `/` (a real page, so the logo's soft navigation works), while
 `next.config.mjs` rewrites the clean page URLs (`/getting-started`, `/menu-matrix`, `/square`,
 `/csv-import`, `/billing`, `/reports`, `/faq`) onto the `menuwright/*` routes
 so the address bar stays product-prefix-free.
+
+The home page and guide aliases use the same canonical and Open Graph URL as
+their product-prefixed sitemap entry. Both metadata generators use the page
+URL from Fumadocs. The menu matrix guide explains how to compare two prices,
+account for lost side orders and refresh a preview after importing sales.
+See [[ledger]] for the decision and production-build checks.
 
 Both layouts show the guide list directly (`lib/guides.ts`), without the source
 tree's single "MenuWright" folder. Guides end in a source-derived "Keep reading"

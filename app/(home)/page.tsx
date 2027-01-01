@@ -26,7 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: page.data.title,
     description: page.data.description,
+    alternates: { canonical: page.url },
     openGraph: {
+      url: page.url,
       type: 'website',
       siteName: 'MenuWright Docs',
       title: page.data.title,
