@@ -1,24 +1,15 @@
 ---
-title: "Square sales and sandbox"
-description: "Upload an item sales report from Square for your restaurant. The direct connection can only sync test data."
+title: "Connect Square"
+description: "Sync your Square catalog and sales history into MenuWright with OAuth, encrypted token storage, and daily refresh."
 ---
 
-For your restaurant, export an **item sales report** from Square and [upload the CSV or Excel file](/menuwright/csv-import). Square’s direct connection is a **sandbox** for test data. A real seller account cannot sign in there, even on a paid plan.
-
-## Bring in your sales
-
-1. Keep dish names, quantities sold, sales totals and dates. Remove customer, staff and payment details. Check one discounted receipt against the dish totals after discounts and before tax and tips.
-2. On **Connect Data**, choose **Upload a sales report**. If you already use the dashboard, open **Menu & Sales** and find **Sales**.
-3. If the preview shows both **Gross Sales** and **Net Sales**, check that the sales total reflects discounts. Match **Net Sales** for a margin check. If the file has no dates, select **My file has no dates** and enter the report period.
-4. Look for skipped rows in the result. For the next period, export a new report. Uploading a file does not start a daily sync.
+Connecting Square is the fastest way to sync a menu and sales history into MenuWright. The connection is strictly read-only: MenuWright never writes to your Square account.
 
 <Warning>
-  Keep a copy of the original file. A matching USD template can save immediately. If the app offers to replace overlapping sales, check the affected dishes and dates first.
+  MenuWright's Square integration currently runs against the **sandbox environment**, which accepts **test accounts only**. A real Square account cannot sign in, so the connection cannot bring in your restaurant's own sales — upload a sales report instead. That upload stays available on **Connect Data**, in **Settings** and in **Menu & Sales**, including when a sandbox connection exists or has expired.
 </Warning>
 
-## What the sandbox syncs
-
-Only use the connection below with a Square test account. To explore MenuWright without a Square login, choose **Try it instantly with sample data** during setup.
+## What you get
 
 | Capability | Detail |
 |---|---|
@@ -27,14 +18,12 @@ Only use the connection below with a Square test account. To explore MenuWright 
 | **Initial sync** | On first connection: full catalog plus ~90 days of orders. You run the analysis afterward |
 | **Ongoing sync** | Daily background sync keeps catalog and sales current |
 
-## Connect a test account on the web
+## The connection flow
 
-Only the restaurant owner can connect Square. If the sandbox is unavailable, use a file or sample data instead.
-
-1. During setup, choose the **Square** sandbox preview on **Connect Data**. Later, choose **Connect sandbox** under **Settings** → **Integrations** or **Connect Square sandbox** under **Menu & Sales** → **POS Integration**.
+1. During onboarding, on the **Connect Data** step, choose the **Square** card. Later, start from **Integrations** in **Settings** or **POS Integration** in **Menu & Sales**. Only the restaurant owner can connect Square.
 2. MenuWright redirects you to Square's authorization page.
 3. You authorize read access to your Square merchant profile, catalog, orders and payments.
-4. Square sends you back to MenuWright, which exchanges the code and stores the tokens.
+4. Square redirects back; MenuWright exchanges the code and stores the tokens.
 5. The initial sync starts in the background, and the onboarding review step waits for the items to arrive.
 
 Once you've run your first analysis, connecting or reconnecting from **Settings** or **Menu & Sales** ends on a short **Finishing your Square connection** screen, then shows **Square connected** or the reason it failed — for example, if you declined on Square's page or the session expired — with a **Go to Menu & Sales** button. If the first sync doesn't start, the screen tells you to choose **Sync Now** in **Menu & Sales**.
@@ -48,9 +37,9 @@ The exchange runs under your signed-in session, so connected tokens always bind 
 - Tokens are **encrypted at rest** (Fernet) before they touch the database.
 - Square access expires from time to time. When a sync finds it has expired, MenuWright renews it automatically.
 - If Square says the connection can no longer be renewed, **Menu & Sales** shows **Square connection needs attention** and **Settings** shows **Reconnect needed**. Your sales stop updating from Square until the owner chooses **Reconnect Square** in **Menu & Sales** or **Reconnect** in **Settings**. You can upload a sales report in the meantime.
-- The web dashboard has no **Disconnect** button. Email [support@menuwright.com](mailto:support@menuwright.com) for help disconnecting your test account. Leave passwords and access tokens out of your message.
+- MenuWright does not have a disconnect button today. To disconnect Square, email [support@menuwright.com](mailto:support@menuwright.com).
 
-## How test sales are counted
+## The sync contract
 
 | Item | Detail |
 |---|---|
@@ -62,7 +51,7 @@ The exchange runs under your signed-in session, so connected tokens always bind 
 
 ## Limitations
 
-- **Test data only.** The scheduled sync and **Sync Now** apply to the connected sandbox. To bring in new sales from your register, upload a fresh report.
+- **Sandbox-only today.** The connection runs against a Square sandbox that accepts test accounts only, so it cannot bring in a real restaurant's sales; the OAuth flow itself is implemented and tested against sandbox.
 - **Read-only.** MenuWright syncs catalog and sales aggregates; it never modifies your Square data.
 - **Locations are combined.** Sales from all locations in the connected Square account are added together.
 
