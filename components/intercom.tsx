@@ -16,7 +16,7 @@ declare global {
   }
 }
 
-const placed = 'fixed bottom-5 right-5 z-30 text-white shadow-lg print:hidden';
+const placed = 'fixed bottom-[min(1.25rem,20px)] right-[min(1.25rem,5vw)] z-30 text-white shadow-lg print:hidden';
 const focusRing =
   'transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fd-ring focus-visible:ring-offset-2 focus-visible:ring-offset-fd-background motion-reduce:transition-none';
 
@@ -59,7 +59,7 @@ export function Intercom() {
         href="mailto:support@menuwright.com"
         ref={takeOverFocus}
         style={{ backgroundColor: TOMATO }}
-        className={`${placed} ${focusRing} rounded-full px-5 py-3 text-sm font-medium`}
+        className={`${placed} ${focusRing} max-w-[90vw] rounded-2xl px-5 py-3 text-sm font-medium`}
       >
         The chat didn’t load. Email us instead.
       </a>
@@ -73,9 +73,9 @@ export function Intercom() {
       disabled={chat === 'opening'}
       aria-label={chat === 'opening' ? 'Opening the chat' : 'Chat with us'}
       style={{ backgroundColor: TOMATO }}
-      className={`${placed} ${focusRing} flex size-12 items-center justify-center rounded-full enabled:hover:scale-105`}
+      className={`${placed} ${focusRing} flex size-[48px] items-center justify-center rounded-full enabled:hover:scale-105`}
     >
-      <Icon aria-hidden="true" className={chat === 'opening' ? 'size-5 animate-spin motion-reduce:animate-none' : 'size-5'} />
+      <Icon aria-hidden="true" className={chat === 'opening' ? 'size-[20px] animate-spin motion-reduce:animate-none' : 'size-[20px]'} />
     </button>
   );
 }

@@ -5,7 +5,7 @@ import { FocusDeadEndHeading } from '@/components/focus-dead-end-heading';
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col px-6 py-8">
+    <main className="mw-missing mx-auto flex min-h-dvh max-w-2xl flex-col px-[min(1.5rem,5vw)] py-8">
       <Link href="/" aria-label="MenuWright help, front page" className="self-start">
         <Wordmark />
       </Link>

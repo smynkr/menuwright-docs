@@ -4,7 +4,7 @@ category: current-state
 updated: 2026-12-31
 summary: Current repository-owned topology and content boundary
 nav_order: 20
-sources: ["README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "app/(home)/page.tsx", "menuwright/index.mdx", "app/global.css", "DESIGN.md", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "app/[...slug]/page.tsx", "app/sitemap.ts", "scripts/guide-smoke.cjs", "menuwright/menu-matrix.mdx", "menuwright/data-import.mdx", "menuwright/changelog.mdx"]
+sources: ["README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "app/(home)/page.tsx", "menuwright/index.mdx", "app/global.css", "DESIGN.md", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "app/[...slug]/page.tsx", "app/sitemap.ts", "scripts/guide-smoke.cjs", "menuwright/menu-matrix.mdx", "menuwright/data-import.mdx", "menuwright/changelog.mdx", "app/not-found.tsx", "components/brand/dish-map.tsx", "components/brand/wordmark.tsx", "components/docs-search-dialog.tsx", "components/guide-scroller.tsx", "components/intercom.tsx", "components/mdx.tsx"]
 ---
 
 # Current state
@@ -29,6 +29,14 @@ their product-prefixed sitemap entry. Both metadata generators use the page
 URL from Fumadocs. The menu matrix guide explains how to compare two prices,
 account for lost side orders and refresh a preview after importing sales.
 See [[ledger]] for the decision and production-build checks.
+
+When the available space shrinks, guide actions and related links stack.
+Wide tables and the dish map accept keyboard scrolling. After the page
+loads, only areas with room to scroll stay in the tab order. The map
+includes a table for screen readers. To check a production build, start
+`next start` on loopback, set `PORT` to that port and run
+`node scripts/guide-smoke.cjs` with Playwright and its three browsers
+available. Follow the light and dark review in `DESIGN.md` as well.
 
 Both layouts show the guide list directly (`lib/guides.ts`), without the source
 tree's single "MenuWright" folder. Guides end in a source-derived "Keep reading"

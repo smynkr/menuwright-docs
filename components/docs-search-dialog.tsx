@@ -43,7 +43,7 @@ const shortcutClass =
 function SearchEmpty({ query, searching }: { query: string; searching: boolean }) {
   const { onOpenChange } = useSearch();
   return (
-    <div className="flex flex-col items-center px-4 py-10 text-center">
+    <div className="flex flex-col items-center px-[min(1rem,4vw)] py-10 text-center [overflow-wrap:anywhere]">
       <p className="text-sm leading-6 text-fd-muted-foreground">
         {searching && query ? (
           'Searching…'
@@ -59,7 +59,7 @@ function SearchEmpty({ query, searching }: { query: string; searching: boolean }
       </p>
       {searching && query ? null : (
         <>
-          <div className="mt-4 flex max-w-md flex-wrap justify-center gap-2">
+          <div className="mt-4 flex w-full max-w-md flex-wrap justify-center gap-2">
             {COMMON_GUIDES.map((guide) => (
               <Link key={guide.href} href={guide.href} onClick={() => onOpenChange(false)} className={shortcutClass}>
                 {guide.title}

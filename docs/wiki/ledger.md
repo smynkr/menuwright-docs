@@ -4,10 +4,30 @@ category: current-state
 updated: 2026-12-31
 summary: Dated durable facts and their source anchors
 nav_order: 130
-sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "scripts/look.test.mjs", "DESIGN.md", "app/global.css", "lib/brand.ts", "lib/sample-dishes.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json", "app/(home)/page.tsx", "app/[...slug]/page.tsx", "app/sitemap.ts", "menuwright/data-import.mdx", "menuwright/changelog.mdx"]
+sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "scripts/look.test.mjs", "DESIGN.md", "app/global.css", "lib/brand.ts", "lib/sample-dishes.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json", "app/(home)/page.tsx", "app/[...slug]/page.tsx", "app/sitemap.ts", "menuwright/data-import.mdx", "menuwright/changelog.mdx", "app/not-found.tsx", "components/brand/dish-map.tsx", "components/brand/wordmark.tsx", "components/docs-search-dialog.tsx", "components/guide-scroller.tsx", "components/intercom.tsx", "components/mdx.tsx"]
 ---
 
 # Durable ledger
+
+## 2026-12-31 — Reading guides with large text
+
+- At 320 CSS pixels the page actions ran past the edge of the guide.
+  At double text size, readers could also lose search, navigation and
+  parts of the chart. A long search with no matches clipped its explanation.
+  Fit the controls to the available space and wrap long strings. Keep the
+  dish positions and table columns intact in local scroll areas. Measure
+  overflow on resize and label scrollable tables by their column headings
+  so keyboard users can skip tables that fit.
+- Exercise search, sidebar, Markdown actions, keyboard scrolling and the
+  missing-page recovery control in `scripts/guide-smoke.cjs`. Resize from
+  phone to tablet while viewing related links. Loading the wide page directly
+  missed a split product name in WebKit.
+- Guidance checked December 31, 2026 includes W3C notes on
+  [text resizing](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html),
+  [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) and
+  [long strings](https://www.w3.org/WAI/WCAG22/Techniques/css/C33), and
+  [MDN container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries).
+  The tests cover these examples. They do not certify conformance.
 
 ## 2026-12-31 — Price comparisons and links to the guides
 

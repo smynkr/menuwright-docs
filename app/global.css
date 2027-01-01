@@ -203,9 +203,20 @@ body {
  * Reading
  * ------------------------------------------------------------------------- */
 
+#nd-page,
+.mw-missing {
+  container: guide / inline-size;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  #nd-page {
+    /* Leave room for the guide width to respond when text grows at 320px. */
+    padding-inline: min(1rem, 6vw);
+  }
+}
 #nd-page h1 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 1.55rem + 1.9vw, 2.75rem);
+  font-size: min(16cqi, clamp(2rem, 1.55rem + 1.9vw, 2.75rem));
   font-weight: 560;
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -230,7 +241,7 @@ body {
   border-top: 1px solid var(--color-fd-border);
   padding-top: 1.75rem;
   font-family: var(--font-display);
-  font-size: 1.625rem;
+  font-size: min(1.625rem, 13cqi);
   font-weight: 560;
   letter-spacing: -0.02em;
   line-height: 1.2;
@@ -300,6 +311,8 @@ body {
 
 /* Tables: ruled like a price list, without a box around them. */
 .prose :where(table):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  /* Scroll the table within its frame instead of breaking a price between digits. */
+  overflow-wrap: normal;
   border: 0;
   border-block: 2px solid var(--mw-rule);
   border-radius: 0;
@@ -322,6 +335,19 @@ body {
   border-inline: 0;
   padding: 0.75rem 1rem 0.75rem 0;
   vertical-align: top;
+}
+/* Count both the field name and its padded border when sizing a column. */
+.prose .mw-table code {
+  display: inline-block;
+  white-space: nowrap;
+}
+@container guide (width < 30rem) {
+  .prose .mw-table :is(th, td) {
+    padding-inline-end: 0.4375rem;
+  }
+  .prose .mw-table :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
 }
 
 /* Formulas and samples sit flat on the same light paper as the dish map. */
@@ -357,6 +383,12 @@ body {
 }
 .prose div[style*='--callout-color'] > svg {
   margin-top: 0.15rem;
+}
+@container guide (width < 20rem) {
+  .prose div[style*='--callout-color'] {
+    gap: 0.4rem;
+    padding-inline: 0.5rem;
+  }
 }
 
 /* Questions: hairlines, like the list on menuwright.com. */
@@ -407,9 +439,31 @@ body {
   color: var(--color-fd-muted-foreground);
 }
 
-/* Compact mobile controls keep a 44 px touch target. The selectors use the
-   library's stable attributes, so its header and drawer stay as they are. */
+/* Fit the logo into the space left by the navigation buttons in either header. */
+:is(#nd-subnav, #nd-sidebar) a:has(> .mw-wordmark) {
+  min-width: 0;
+  flex: 1 1 100%;
+  container-type: inline-size;
+}
+.mw-wordmark {
+  font-size: min(1.45rem, 14cqi);
+}
+#nd-subnav {
+  padding-inline: min(1rem, 4vw);
+}
+#nd-sidebar [data-search-full] {
+  flex-wrap: wrap;
+}
 @media (max-width: 767px) {
+  /* Target the Fumadocs header and drawer controls, leaving the desktop
+     search field alone. DESIGN.md sets a 44px touch target on phones. */
+  :is(#nd-subnav, #nd-sidebar-mobile) button {
+    flex-shrink: 0;
+  }
+  #nd-sidebar-mobile :is(a, button) {
+    min-height: 44px;
+    overflow-wrap: anywhere;
+  }
   #nd-subnav [data-search],
   #nd-subnav button[aria-controls='nd-sidebar-mobile'],
   #nd-sidebar-mobile [data-search],
@@ -434,6 +488,7 @@ body {
 .mw-page-actions {
   margin-top: 1.4rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 .mw-page-actions::before {
   transform: none;
@@ -441,9 +496,13 @@ body {
 .mw-page-actions > :last-child {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 0.25rem;
 }
 .mw-page-actions :is(a, button) {
+  white-space: normal;
+  max-width: 100%;
   min-height: 2.75rem;
   border-color: transparent;
   background: none;
@@ -455,6 +514,18 @@ body {
 @media (min-width: 640px) {
   .mw-page-actions :is(a, button) {
     min-height: 2.25rem;
+  }
+}
+@container guide (width < 27rem) {
+  .mw-page-actions {
+    align-items: start;
+    flex-direction: column;
+  }
+  .mw-page-actions::before {
+    display: none;
+  }
+  .mw-page-actions :is(a, button) {
+    padding-inline: min(0.5rem, 2cqi);
   }
 }
 
@@ -483,27 +554,24 @@ body {
  * Front page
  * ------------------------------------------------------------------------- */
 
+/* The sidebar changes how much room the guide has. Keep equal columns
+   only when each can hold an 18rem title or list, including at large text. */
 .mw-home-intro {
   display: grid;
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 2.5rem 3.5rem;
   align-items: center;
   border-bottom: 3px double var(--mw-rule);
   padding-bottom: 2.5rem;
 }
 #nd-page .mw-home-intro h1 {
   margin-top: 1.1rem;
-  font-size: clamp(2.4rem, 1.9rem + 2vw, 3.3rem);
+  font-size: min(16cqi, clamp(2.4rem, 1.9rem + 2vw, 3.3rem));
   line-height: 1.02;
 }
 .mw-home-intro .mw-lead {
   margin-top: 1.25rem;
   max-width: 34rem;
-}
-@media (min-width: 1100px) {
-  .mw-home-intro {
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
-    gap: 3.5rem;
-  }
 }
 
 /* The front page has no side column, so its running text keeps a readable width. */
@@ -517,12 +585,8 @@ body {
 
 .mw-guide-menu {
   margin-block: 0.5rem 3rem;
-}
-@media (min-width: 900px) {
-  .mw-guide-menu {
-    columns: 2;
-    column-gap: 3.5rem;
-  }
+  columns: 18rem 2;
+  column-gap: 3.5rem;
 }
 .mw-guide-menu .mw-guides {
   break-inside: avoid;
@@ -531,6 +595,7 @@ body {
 }
 
 .mw-guides {
+  container: guide-list / inline-size;
   margin-block: 1.25rem 2rem;
 }
 .mw-guides ul {
@@ -565,6 +630,30 @@ a.mw-guide:focus-visible .mw-guide-title {
 }
 a.mw-guide:hover .mw-leader::before {
   border-color: var(--color-fd-primary);
+}
+@container guide-list (width < 18rem) {
+  .mw-guide .mw-leader {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .mw-guide .mw-leader::before {
+    display: none;
+  }
+  .mw-minutes {
+    max-width: 100%;
+  }
+}
+@container guide (width < 18rem) {
+  .mw-button {
+    padding-inline: 0.75rem;
+  }
+  .mw-eyebrow {
+    gap: 0.5rem;
+  }
+  .mw-eyebrow::before {
+    width: 1rem;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -625,6 +714,23 @@ a.mw-guide:hover .mw-leader::before {
 
 .mw-map {
   min-width: 0;
+  container: dish-map / inline-size;
+}
+.mw-map-window {
+  overflow-x: auto;
+}
+:is(.mw-map-window, .mw-table):focus-visible {
+  outline: 2px solid var(--color-fd-primary);
+  outline-offset: 2px;
+}
+.mw-map-hint {
+  display: none;
+  font-size: 0.8125rem;
+}
+@container dish-map (width < 18rem) {
+  .mw-map-hint {
+    display: block;
+  }
 }
 .mw-map-y,
 .mw-map-x {
@@ -640,9 +746,9 @@ a.mw-guide:hover .mw-leader::before {
 }
 .mw-map-plot {
   position: relative;
-  /* On a phone the names need the minimum height to stay clear of each other.
-     Without a set width, that height would widen the map past its column. */
+  /* Reserve space for every label. Only the plot scrolls when text grows. */
   width: 100%;
+  min-width: 18rem;
   min-height: 22rem;
   aspect-ratio: 8 / 7;
   overflow: hidden;
