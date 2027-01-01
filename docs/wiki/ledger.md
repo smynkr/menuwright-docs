@@ -4,10 +4,25 @@ category: current-state
 updated: 2026-12-31
 summary: Dated durable facts and their source anchors
 nav_order: 130
-sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "scripts/look.test.mjs", "DESIGN.md", "app/global.css", "lib/brand.ts", "lib/sample-dishes.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json", "app/(home)/page.tsx", "app/[...slug]/page.tsx", "app/sitemap.ts", "menuwright/data-import.mdx", "menuwright/changelog.mdx", "app/not-found.tsx", "components/brand/dish-map.tsx", "components/brand/wordmark.tsx", "components/docs-search-dialog.tsx", "components/guide-scroller.tsx", "components/intercom.tsx", "components/mdx.tsx"]
+sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "scripts/look.test.mjs", "DESIGN.md", "app/global.css", "lib/brand.ts", "lib/sample-dishes.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json", "app/(home)/page.tsx", "app/[...slug]/page.tsx", "app/sitemap.ts", "menuwright/data-import.mdx", "menuwright/changelog.mdx", "app/not-found.tsx", "components/brand/dish-map.tsx", "components/brand/wordmark.tsx", "components/docs-search-dialog.tsx", "components/guide-scroller.tsx", "components/intercom.tsx", "components/mdx.tsx", "menuwright/square.mdx", "menuwright/billing.mdx", "menuwright/faq.mdx", "scripts/docs-contracts.test.mjs"]
 ---
 
 # Durable ledger
+
+## 2026-12-31 — Importing item sales reports from Square
+
+- The direct connection can read test data. Restaurant owners can upload
+  a report from Square on any plan. Explain how to check discounts and
+  choose a period for undated rows before describing the sandbox.
+- Check the web labels on Connect Data, Settings and Menu & Sales. The
+  connection controls may be absent when the integration is unavailable.
+  Keep the sales upload path visible in the guide. Verify live availability
+  separately before making a claim about real seller accounts.
+- Only describe confirmed product behavior. The status of a provider review
+  cannot be inferred from a sandbox label or the availability of a button.
+- The web dashboard shows sync or reconnect actions but no Disconnect button.
+  Check connected and expired accounts in both Settings and Menu & Sales.
+  Keep the support instructions specific to the web dashboard.
 
 ## 2026-12-31 — Reading guides with large text
 

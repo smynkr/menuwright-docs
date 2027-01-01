@@ -4,7 +4,7 @@ category: current-state
 updated: 2026-12-31
 summary: Current repository-owned topology and content boundary
 nav_order: 20
-sources: ["README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "app/(home)/page.tsx", "menuwright/index.mdx", "app/global.css", "DESIGN.md", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "app/[...slug]/page.tsx", "app/sitemap.ts", "scripts/guide-smoke.cjs", "menuwright/menu-matrix.mdx", "menuwright/data-import.mdx", "menuwright/changelog.mdx", "app/not-found.tsx", "components/brand/dish-map.tsx", "components/brand/wordmark.tsx", "components/docs-search-dialog.tsx", "components/guide-scroller.tsx", "components/intercom.tsx", "components/mdx.tsx"]
+sources: ["README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "app/(home)/page.tsx", "menuwright/index.mdx", "app/global.css", "DESIGN.md", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "app/[...slug]/page.tsx", "app/sitemap.ts", "scripts/guide-smoke.cjs", "menuwright/menu-matrix.mdx", "menuwright/data-import.mdx", "menuwright/changelog.mdx", "app/not-found.tsx", "components/brand/dish-map.tsx", "components/brand/wordmark.tsx", "components/docs-search-dialog.tsx", "components/guide-scroller.tsx", "components/intercom.tsx", "components/mdx.tsx", "menuwright/square.mdx", "menuwright/getting-started.mdx", "menuwright/billing.mdx", "menuwright/faq.mdx", "menuwright/csv-import.mdx", "scripts/docs-contracts.test.mjs"]
 ---
 
 # Current state
@@ -29,6 +29,11 @@ their product-prefixed sitemap entry. Both metadata generators use the page
 URL from Fumadocs. The menu matrix guide explains how to compare two prices,
 account for lost side orders and refresh a preview after importing sales.
 See [[ledger]] for the decision and production-build checks.
+
+The Square guide starts with an item sales report for real restaurant data.
+The direct connection is for sandbox accounts where available. Keep the setup
+guide, plan table, FAQ and home page consistent when this changes. Check
+the source and generated pages with `npm run test:links`.
 
 When the available space shrinks, guide actions and related links stack.
 Wide tables and the dish map accept keyboard scrolling. After the page
