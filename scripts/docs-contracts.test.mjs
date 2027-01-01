@@ -196,7 +196,8 @@ for (const folder of ["menuwright", "content/docs/menuwright"]) {
     const page = fs.readFileSync(path.join(root, folder, "insights-trends.mdx"), "utf8");
     const trends = page.split("## Trends\n")[1].split("\n## ")[0];
     assert.match(trends, /two completed analyses with sales totals/i);
-    assert.match(trends, /failed[\s\S]+?\$0/i);
+    assert.match(trends, /failed attempts stay in the table\. Their totals are unavailable and stay off the chart\./i);
+    assert.match(trends, /completed analysis with \$0 in sales still counts\./i);
     assert.match(trends, /Insights[\s\S]+?Forecast[\s\S]+?Item Trends/);
     assert.doesNotMatch(trends, /Item-level trends|line for each analysis/);
   });

@@ -15,7 +15,9 @@ sources: [".codex/harness-memory.json", "README.md", "package.json", "next.confi
   date the analysis ran. Check two completed runs with sales, a real zero
   and a failed attempt. Only the completed results belong on the chart.
 - Use `scripts/docs-contracts.test.mjs` for both copies of the guide.
-  Verify the phone navigation and keyboard directions in the dashboard.
+  On the companion dashboard build, followed Menu & Sales to Run Analysis
+  and Menu Insights to Forecast. The table appeared after a single attempt.
+  Tab and the arrow keys reached Status at 320 and 390 pixels.
 
 ## 2026-12-31 — Importing item sales reports from Square
 
