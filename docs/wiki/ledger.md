@@ -20,6 +20,9 @@ sources: [".codex/harness-memory.json", "README.md", "package.json", "next.confi
   separately before making a claim about real seller accounts.
 - Only describe confirmed product behavior. The status of a provider review
   cannot be inferred from a sandbox label or the availability of a button.
+- The web dashboard shows sync or reconnect actions but no Disconnect button.
+  Check connected and expired accounts in both Settings and Menu & Sales.
+  Keep the support instructions specific to the web dashboard.
 
 ## 2026-12-31 — Reading guides with large text
 

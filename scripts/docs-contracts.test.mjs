@@ -202,6 +202,10 @@ for (const folder of ["menuwright", "content/docs/menuwright"]) {
     assert.match(square, /Connect Square sandbox/);
     assert.match(square, /Connect sandbox/);
     assert.match(square, /restaurant owner/);
+    for (const page of ["square", "faq"]) {
+      assert.match(read(page), /web dashboard has no .*Disconnect.*button/i);
+      assert.match(read(page), /mailto:support@menuwright\.com/);
+    }
     const row = read("billing").split("\n").find(line => line.startsWith("|") && /Square/i.test(line));
     assert.ok(row, "state the current Square connection limit in the plan table");
     assert.deepEqual(row.split("|").slice(2, -1).map(cell => cell.trim()), Array(3).fill("Sandbox only"));
