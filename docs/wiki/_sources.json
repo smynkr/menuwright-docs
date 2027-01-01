@@ -107,6 +107,10 @@
       "current-state",
       "ledger"
     ],
+    "menuwright/insights-trends.mdx": [
+      "current-state",
+      "ledger"
+    ],
     "menuwright/menu-matrix.mdx": [
       "current-state",
       "ledger"
@@ -185,6 +189,7 @@
     "menuwright/faq.mdx": "f4f2b5caa786a4d80ebebd2ac03d2d3c58655b30fe4c3a942e434dc6e24661f7",
     "menuwright/getting-started.mdx": "e610d9db2a8ef9dfe76bffacacfc6f94b3410ef09c20285c5302e1ea0afc7448",
     "menuwright/index.mdx": "50f1b3533183a6cd86ab1e072c0e3063593a121767c17cdf230c419f64edcd82",
+    "menuwright/insights-trends.mdx": "4c59ee4945157b23df555ed0e50e52a23134bd63be4e9a1d4fe5e82c1f9882d0",
     "menuwright/menu-matrix.mdx": "728346c1a9409e8d5f39ea7df407a30a923b439836ee4b65c04fabed5323e15b",
     "menuwright/square.mdx": "9f534b1b861aec6ca5ed1111499ec24f21d708ee5ec6ebdaf56aa75495c80e86",
     "next.config.mjs": "e829914a5f83fab8d38b7b9ef99a623d691c38790bf0be21c0fd2a07874c7fd4",
@@ -195,7 +200,7 @@
     "pipeline/recap.mjs": "7d2332076936b3d0c27ad8cd940472cfec1f210fb122177817ea6161357c4331",
     "pipeline/test/regression.test.mjs": "5016d9f86b6ee7d3fb3deadf31324525875f36906edd583e8c50fad43492a870",
     "public/logo.svg": "23ad948ce98e93c9c525543eb2ac891807422cabc9b5277b0bcb970abc9e3e3d",
-    "scripts/docs-contracts.test.mjs": "7758bb5c5d1f0cd954ec995e73505476725af1bdca382067daf5c3b3b5c39392",
+    "scripts/docs-contracts.test.mjs": "0c254cf9fdd467314cbc8c0d3bc4d8669fe1464672c71e2609fbf2478d698a8c",
     "scripts/guide-smoke.cjs": "2c4f789ed0feebfde53fadae143fd42bff4c58bdd0f44794a8704ec3bf8ab808",
     "scripts/look.test.mjs": "17d1299573a7f0ce7a6d36fbda27938d4b08bcd72a6fd7c3f419604847e17e61"
   }

@@ -192,6 +192,18 @@ test("migration maps semantic generic card icons", () => {
 });
 
 for (const folder of ["menuwright", "content/docs/menuwright"]) {
+  test(folder + " distinguishes an analysis attempt from a zero-sales result", () => {
+    const page = fs.readFileSync(path.join(root, folder, "insights-trends.mdx"), "utf8");
+    const trends = page.split("## Trends\n")[1].split("\n## ")[0];
+    assert.match(trends, /two completed analyses with sales totals/i);
+    assert.match(trends, /\*\*Revenue and Margin Over Time\*\*/);
+    assert.match(trends, /no margin data[^.]*\*\*Revenue Over Time\*\*/i);
+    assert.match(trends, /failed attempts stay in the table\. Their totals are unavailable and stay off the chart\./i);
+    assert.match(trends, /completed analysis with \$0 in sales still counts\./i);
+    assert.match(trends, /Insights[\s\S]+?Forecast[\s\S]+?Item Trends/);
+    assert.doesNotMatch(trends, /Item-level trends|line for each analysis/);
+  });
+
   test(folder + " directs Square sellers to their item report before sandbox setup", () => {
     const read = name => fs.readFileSync(path.join(root, folder, name + ".mdx"), "utf8");
     const square = read("square");

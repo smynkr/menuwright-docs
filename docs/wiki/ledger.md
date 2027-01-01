@@ -4,10 +4,20 @@ category: current-state
 updated: 2026-12-31
 summary: Dated durable facts and their source anchors
 nav_order: 130
-sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "scripts/look.test.mjs", "DESIGN.md", "app/global.css", "lib/brand.ts", "lib/sample-dishes.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json", "app/(home)/page.tsx", "app/[...slug]/page.tsx", "app/sitemap.ts", "menuwright/data-import.mdx", "menuwright/changelog.mdx", "app/not-found.tsx", "components/brand/dish-map.tsx", "components/brand/wordmark.tsx", "components/docs-search-dialog.tsx", "components/guide-scroller.tsx", "components/intercom.tsx", "components/mdx.tsx", "menuwright/square.mdx", "menuwright/billing.mdx", "menuwright/faq.mdx", "scripts/docs-contracts.test.mjs"]
+sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "scripts/look.test.mjs", "DESIGN.md", "app/global.css", "lib/brand.ts", "lib/sample-dishes.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json", "app/(home)/page.tsx", "app/[...slug]/page.tsx", "app/sitemap.ts", "menuwright/data-import.mdx", "menuwright/changelog.mdx", "app/not-found.tsx", "components/brand/dish-map.tsx", "components/brand/wordmark.tsx", "components/docs-search-dialog.tsx", "components/guide-scroller.tsx", "components/intercom.tsx", "components/mdx.tsx", "menuwright/square.mdx", "menuwright/billing.mdx", "menuwright/faq.mdx", "scripts/docs-contracts.test.mjs", "menuwright/insights-trends.mdx"]
 ---
 
 # Durable ledger
+
+## 2026-12-31 — Comparing completed analyses
+
+- In `menuwright/insights-trends.mdx`, keep **Period** separate from the
+  date the analysis ran. Check two completed runs with sales, a real zero
+  and a failed attempt. Only the completed results belong on the chart.
+- Use `scripts/docs-contracts.test.mjs` for both copies of the guide.
+  On the companion dashboard build, followed Menu & Sales to Run Analysis
+  and Menu Insights to Forecast. The table appeared after a single attempt.
+  Tab and the arrow keys reached Status at 320 and 390 pixels.
 
 ## 2026-12-31 — Importing item sales reports from Square
 
