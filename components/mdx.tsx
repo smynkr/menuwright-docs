@@ -8,6 +8,7 @@ import { DishMap } from './brand/dish-map';
 import { Card, Cards, GuideMenu } from './brand/guide-menu';
 import { Mermaid } from './brand/mermaid';
 import { ProcessFlow } from './brand/process-flow';
+import { GuideScroller } from './guide-scroller';
 
 // defaultMdxComponents already registers Callout (see
 // fumadocs-ui/dist/mdx.js) — the migration codemod (tools/mintlify-to-fumadocs.mjs)
@@ -19,10 +20,9 @@ export function getMDXComponents(extra: MDXComponents = {}): MDXComponents {
     ...defaultMdxComponents,
     // Keep Fumadocs' scroll area reachable in browsers that require an explicit tab stop.
     table: (props) => (
-      <div className="mw-table relative overflow-auto prose-no-margin my-6"
-        tabIndex={0} role="group" aria-label="Guide table">
+      <GuideScroller className="mw-table relative overflow-auto prose-no-margin my-6">
         <table {...props} />
-      </div>
+      </GuideScroller>
     ),
     ...extra,
     Accordion,

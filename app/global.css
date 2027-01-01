@@ -455,6 +455,8 @@ body {
   flex-wrap: wrap;
 }
 @media (max-width: 767px) {
+  /* Target the Fumadocs header and drawer controls, leaving the desktop
+     search field alone. DESIGN.md sets a 44px touch target on phones. */
   :is(#nd-subnav, #nd-sidebar-mobile) button {
     flex-shrink: 0;
   }
@@ -552,6 +554,8 @@ body {
  * Front page
  * ------------------------------------------------------------------------- */
 
+/* The sidebar changes how much room the guide has. Keep equal columns
+   only when each can hold an 18rem title or list, including at large text. */
 .mw-home-intro {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));

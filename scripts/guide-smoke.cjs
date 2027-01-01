@@ -84,14 +84,31 @@ async function checkEnlargedGuide(page, width) {
 }
 
 async function checkNarrowContent(page, base) {
-  for (const [path, name] of [['/menu-matrix', 'Dish map'], ['/billing', 'Guide table']]) {
+  for (const [path, name] of [['/menu-matrix', 'Dish map'], ['/billing', 'Table with columns What you get, Free, Core, Pro']]) {
     await page.goto(base + path, { waitUntil: 'networkidle' });
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
     const scroller = page.getByRole('group', { name, exact: true }).first();
+    await scroller.waitFor();
     if (name === 'Dish map') {
-      await page.getByText('Scroll sideways to see all twelve dishes.').waitFor();
+      await page.getByText('Scroll sideways to see the full dish map.').waitFor();
       assert.equal(await scroller.locator('.mw-map-dish').count(), 12);
+      const table = scroller.getByRole('table', { name: 'The same dishes as a table' });
+      assert.equal(await table.locator('tbody tr').count(), 12);
     }
+    const clipped = await scroller.evaluate(async el => {
+      await document.fonts.ready;
+      const plot = el.firstElementChild;
+      const content = plot.getBoundingClientRect();
+      return [...plot.querySelectorAll('.mw-map-dish > span, .mw-map-group, th, td')]
+        .filter(cell => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          return [...range.getClientRects()].some(rect =>
+            rect.left < content.left - 1 || rect.right > content.right + 1 ||
+            rect.top < content.top - 1 || rect.bottom > content.bottom + 1);
+        }).map(cell => cell.textContent);
+    });
+    assert.deepEqual(clipped, [], 'Labels must fit inside the scrollable content');
     assert.equal(await scroller.evaluate(el => el.tabIndex), 0);
     await scroller.scrollIntoViewIfNeeded();
     await scroller.focus();
@@ -101,6 +118,13 @@ async function checkNarrowContent(page, base) {
     await page.keyboard.press('ArrowRight', { delay: 100 });
     await page.waitForFunction(el => el.scrollLeft > 0, await scroller.elementHandle());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.evaluate(() => { document.documentElement.style.fontSize = '100%'; });
+    await page.waitForFunction(() => {
+      const areas = [...document.querySelectorAll('.mw-map-window, .mw-table')];
+      return areas.length && areas.every(el => el.scrollWidth <= el.clientWidth && el.tabIndex === -1);
+    });
+    await page.setViewportSize({ width: 320, height: 800 });
   }
   await page.goto(base + '/data-import', { waitUntil: 'networkidle' });
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });

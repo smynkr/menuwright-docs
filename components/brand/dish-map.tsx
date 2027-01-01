@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { GuideScroller } from '../guide-scroller';
 import { averageMargin, type DishGroup, popularShare, sampleDishes } from '@/lib/sample-dishes';
 
 const GROUPS: Record<DishGroup, { one: string; many: string; corner: string }> = {
@@ -30,8 +31,8 @@ export function DishMap({ caption }: { caption?: string }) {
   return (
     <figure className="mw-map not-prose">
       <p className="mw-map-y">Earns more per order ↑</p>
-      <p className="mw-map-hint">Scroll sideways to see all twelve dishes.</p>
-      <div className="mw-map-window" role="group" aria-label="Dish map" tabIndex={0}>
+      <p className="mw-map-hint">Scroll sideways to see the full dish map.</p>
+      <GuideScroller className="mw-map-window" label="Dish map">
         <div
           aria-hidden="true"
           className="mw-map-plot"
@@ -55,33 +56,33 @@ export function DishMap({ caption }: { caption?: string }) {
             </span>
           ))}
         </div>
-      </div>
+        {/* A table ignores the sr-only width, so the wrapper carries the class. */}
+        <div className="sr-only">
+          <table>
+            <caption>The same dishes as a table</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dish</th>
+                <th scope="col">Sold in a month</th>
+                <th scope="col">Left per order after food cost</th>
+                <th scope="col">Group</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sampleDishes.map((dish) => (
+                <tr key={dish.name}>
+                  <th scope="row">{dish.name}</th>
+                  <td>{dish.sold}</td>
+                  <td>${dish.margin.toFixed(2)}</td>
+                  <td>{GROUPS[dish.group].one}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </GuideScroller>
       <p className="mw-map-x">Sells more →</p>
       {caption ? <figcaption>{caption}</figcaption> : null}
-      {/* A table ignores the sr-only width, so the wrapper carries the class. */}
-      <div className="sr-only">
-        <table>
-          <caption>The same dishes as a table</caption>
-          <thead>
-            <tr>
-              <th scope="col">Dish</th>
-              <th scope="col">Sold in a month</th>
-              <th scope="col">Left per order after food cost</th>
-              <th scope="col">Group</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sampleDishes.map((dish) => (
-              <tr key={dish.name}>
-                <th scope="row">{dish.name}</th>
-                <td>{dish.sold}</td>
-                <td>${dish.margin.toFixed(2)}</td>
-                <td>{GROUPS[dish.group].one}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
     </figure>
   );
 }
