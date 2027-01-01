@@ -1,13 +1,26 @@
 ---
 title: Durable ledger
 category: current-state
-updated: 2026-12-31
+updated: 2027-01-01
 summary: Dated durable facts and their source anchors
 nav_order: 130
 sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "app/[...slug]/layout.tsx", "components/guide-navigation.tsx", "scripts/guide-smoke.cjs", "scripts/look.test.mjs", "DESIGN.md", "app/global.css", "lib/brand.ts", "lib/sample-dishes.ts", "public/logo.svg", "pipeline/docs-agent.mjs", "pipeline/docs-agent.yml", "pipeline/test/regression.test.mjs", "menuwright/csv-import.mdx", "menuwright/getting-started.mdx", "menuwright/index.mdx", "menuwright/menu-matrix.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json", "app/(home)/page.tsx", "app/[...slug]/page.tsx", "app/sitemap.ts", "menuwright/data-import.mdx", "menuwright/changelog.mdx", "app/not-found.tsx", "components/brand/dish-map.tsx", "components/brand/wordmark.tsx", "components/docs-search-dialog.tsx", "components/guide-scroller.tsx", "components/intercom.tsx", "components/mdx.tsx", "menuwright/square.mdx", "menuwright/billing.mdx", "menuwright/faq.mdx", "scripts/docs-contracts.test.mjs", "menuwright/insights-trends.mdx"]
 ---
 
 # Durable ledger
+
+## 2027-01-01 — Continuing with saved sales
+
+- The web setup in `menuwright/getting-started.mdx`, `data-import.mdx`
+  and `square.mdx` checks the selected restaurant. With sales on the current
+  menu, review those dishes and dates. With only dishes, upload sales.
+  An archived dish also prevents loading a practice menu. If a lookup
+  fails, try again or choose a file. An error does not mean the menu is empty.
+- Check both guide copies with `scripts/docs-contracts.test.mjs`. In the
+  companion web app, import sales from one browser and open setup in a
+  second one. Check that one report uses the original sales and cost totals.
+  Also open setup in two tabs of an empty restaurant. Starting the sample
+  twice should give both tabs a way to reach the same analysis.
 
 ## 2026-12-31 — Comparing completed analyses
 
