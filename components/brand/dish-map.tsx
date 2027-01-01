@@ -30,28 +30,31 @@ export function DishMap({ caption }: { caption?: string }) {
   return (
     <figure className="mw-map not-prose">
       <p className="mw-map-y">Earns more per order ↑</p>
-      <div
-        aria-hidden="true"
-        className="mw-map-plot"
-        style={{ '--x': left(popularShare), '--y': bottom(averageMargin) } as CSSProperties}
-      >
-        {(Object.keys(GROUPS) as DishGroup[]).map((group) => (
-          <span key={group} className={`mw-map-group ${GROUPS[group].corner}`}>
-            {GROUPS[group].many}
-          </span>
-        ))}
-        {sampleDishes.map((dish) => (
-          <span
-            key={dish.name}
-            className="mw-map-dish"
-            data-group={dish.group}
-            data-side={NAME_SIDE[dish.name]}
-            style={{ left: left(dish.share), bottom: bottom(dish.margin) }}
-            title={`${dish.name}: ${dish.sold} sold, $${dish.margin.toFixed(2)} left per order after food cost`}
-          >
-            <span>{dish.name}</span>
-          </span>
-        ))}
+      <p className="mw-map-hint">Scroll sideways to see all twelve dishes.</p>
+      <div className="mw-map-window" role="group" aria-label="Dish map" tabIndex={0}>
+        <div
+          aria-hidden="true"
+          className="mw-map-plot"
+          style={{ '--x': left(popularShare), '--y': bottom(averageMargin) } as CSSProperties}
+        >
+          {(Object.keys(GROUPS) as DishGroup[]).map((group) => (
+            <span key={group} className={`mw-map-group ${GROUPS[group].corner}`}>
+              {GROUPS[group].many}
+            </span>
+          ))}
+          {sampleDishes.map((dish) => (
+            <span
+              key={dish.name}
+              className="mw-map-dish"
+              data-group={dish.group}
+              data-side={NAME_SIDE[dish.name]}
+              style={{ left: left(dish.share), bottom: bottom(dish.margin) }}
+              title={`${dish.name}: ${dish.sold} sold, $${dish.margin.toFixed(2)} left per order after food cost`}
+            >
+              <span>{dish.name}</span>
+            </span>
+          ))}
+        </div>
       </div>
       <p className="mw-map-x">Sells more →</p>
       {caption ? <figcaption>{caption}</figcaption> : null}

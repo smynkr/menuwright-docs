@@ -31,14 +31,38 @@
       "current-state",
       "ledger"
     ],
+    "app/not-found.tsx": [
+      "current-state",
+      "ledger"
+    ],
     "app/sitemap.ts": [
+      "current-state",
+      "ledger"
+    ],
+    "components/brand/dish-map.tsx": [
       "current-state",
       "ledger"
     ],
     "components/brand/products.ts": [
       "ledger"
     ],
+    "components/brand/wordmark.tsx": [
+      "current-state",
+      "ledger"
+    ],
+    "components/docs-search-dialog.tsx": [
+      "current-state",
+      "ledger"
+    ],
     "components/guide-navigation.tsx": [
+      "ledger"
+    ],
+    "components/intercom.tsx": [
+      "current-state",
+      "ledger"
+    ],
+    "components/mdx.tsx": [
+      "current-state",
       "ledger"
     ],
     "docs.json": [
@@ -118,10 +142,16 @@
     "app/(home)/page.tsx": "0508d1f63ba6f186f629ec19a2d62358a250ac8381bc206b94ab81d574e76b60",
     "app/[...slug]/layout.tsx": "d5417f7929599c9287bfffd7c194ad48d67dd6752252b13d45b136ffa8141b54",
     "app/[...slug]/page.tsx": "87b32bc906e495d68e21f0eeeb39464d165ad1857dea493314283198180d7cfe",
-    "app/global.css": "fce63e46c569ddfa4ad536bb0c285b34f8223b78e2ecd4f33e755c768c844d7c",
+    "app/global.css": "d2fb99c82cdee854413da1e59380cbed0090ea8cfcaf73f352985d6882436fbf",
+    "app/not-found.tsx": "e035396ca7266b8ed0c52e42eb74d775c032eff9f9010177d82fb934c20b8f77",
     "app/sitemap.ts": "1543793708d52f4aa410b55b568f1978ddb9ea2d8262f4d727d088d00499ab32",
+    "components/brand/dish-map.tsx": "3478ae102c2bbf7cc9eb05258d0dd2a9ff44787a3f50d17326b1884c56725569",
     "components/brand/products.ts": "fdced3fce76bfcc9ba3f94f0345a6a3615633882dfd13e26d8dd7a77addfd702",
+    "components/brand/wordmark.tsx": "14b8f92a85914d4ba53edd2899f9f6f891aca088929a36faebe78f911c321526",
+    "components/docs-search-dialog.tsx": "cceac28990e4f9a4156f2115987ae2bbe2d0832f2ff80bdc33858b855879e05e",
     "components/guide-navigation.tsx": "d564d4874fac8be6e592930d6a3ad3862122aa13a3107f7f04c4681c3a1be43f",
+    "components/intercom.tsx": "62f4cf2e604e52773857a941f9b68fdb6dcd5ea25a62dc8a4bbb4798668730ce",
+    "components/mdx.tsx": "77d32d6b51f82d49cf09119b68cef6686acc582a651770169048d03af55a6379",
     "docs.json": "95a841af2a5028abf484a4be4d828459380305d199ceda60d652782c9049516e",
     "lib/brand.ts": "e2fb92500c2df79e4375d88017ae4f503c02d2c490f422de11cc55ccdcf51f4b",
     "lib/sample-dishes.ts": "59c05d682b43ee919e405ef768a5e3cd1be325e0875b059aa8ef4050af85b4fb",
@@ -139,7 +169,7 @@
     "pipeline/recap.mjs": "7d2332076936b3d0c27ad8cd940472cfec1f210fb122177817ea6161357c4331",
     "pipeline/test/regression.test.mjs": "5016d9f86b6ee7d3fb3deadf31324525875f36906edd583e8c50fad43492a870",
     "public/logo.svg": "23ad948ce98e93c9c525543eb2ac891807422cabc9b5277b0bcb970abc9e3e3d",
-    "scripts/guide-smoke.cjs": "58ff46977c6db205b5d9458470d827c4feb7be6cda011e434e8ec3611277a396",
+    "scripts/guide-smoke.cjs": "c9c35a41c9ab120970582406a59003fefcc9b683c2b6b4e5b50708671ba9e8c7",
     "scripts/look.test.mjs": "17d1299573a7f0ce7a6d36fbda27938d4b08bcd72a6fd7c3f419604847e17e61"
   }
 }

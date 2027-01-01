@@ -17,6 +17,13 @@ import { ProcessFlow } from './brand/process-flow';
 export function getMDXComponents(extra: MDXComponents = {}): MDXComponents {
   return {
     ...defaultMdxComponents,
+    // Keep Fumadocs' scroll area reachable in browsers that require an explicit tab stop.
+    table: (props) => (
+      <div className="mw-table relative overflow-auto prose-no-margin my-6"
+        tabIndex={0} role="group" aria-label="Guide table">
+        <table {...props} />
+      </div>
+    ),
     ...extra,
     Accordion,
     Accordions,
